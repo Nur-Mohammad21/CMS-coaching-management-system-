@@ -1,0 +1,9 @@
+function t(r) {
+  return r instanceof Error
+    ? r
+    : Error(typeof r == "string" ? r : JSON.stringify(r));
+}
+function e(r, o) {
+  if (!r) throw Error(o || "Assertion failed.");
+}
+export { e as a, t as c };

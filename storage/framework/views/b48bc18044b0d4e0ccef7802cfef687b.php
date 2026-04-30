@@ -1,0 +1,226 @@
+<?php $__env->startSection('style'); ?>
+  <style>
+      table.dataTable.nowrap th, table.dataTable.nowrap td {
+            white-space: inherit;
+        }
+  </style>
+<?php $__env->stopSection(); ?>
+<?php $__env->startSection('title','Dashboard'); ?>
+<?php $__env->startSection('content'); ?>
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="card bg-dark text-white border shadow text-center">
+                <div class="card-body">
+                    <h1>Ensiner Educare1</h1>
+                    <h5>You are at <span class="text-capitalize"><?php echo e(auth()->user()->type); ?></span> Mode for creating Full Course</h5>
+                </div>
+            </div>
+        </div>
+    </div>
+    <?php echo $__env->make('backend.admin.components.module.dashboard.dashboard_course_table', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
+    <?php echo $__env->make('backend.admin.components.module.dashboard.admin_tools', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
+    
+   
+
+   <?php if(Auth::user()->type == 'super_admin'): ?>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card bg-dark border">
+                    <div class="card-header">
+                        <h3>Disk Information</h3>
+                    </div>
+                    <div class="card-body text-white">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <h4>Total Disk : <?php echo e($arr['total_limit']); ?> GB</h4>
+                            </div>
+                            <div class="col-md-4">
+                                <h4>Total Disk Used: <?php echo e($arr['total_using']); ?> GB</h4>
+                            </div>
+                            <div class="col-md-4">
+                                <h4>Disk Remaining Space: <?php echo e($arr['total_limit'] - $arr['total_using']); ?> GB</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+        <div class="col-md-8 mb-3">
+            <div class="row">
+                <div class="col-md-12 mb-3">
+                    <div class="col-12">
+                        <div class="card border shadow">
+                            <div class="card-header bg-dark">
+                                <h4 class="header-title text-white">Total website visitors</h4>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="visitorCountChart" style="width: 100%;height: 200px;"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="card border shadow">
+                        <div class="card-header bg-dark">
+                            <h4 class="header-title text-white">Registered Student </h4>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="userChart" style="width: 100%;height: 200px;"></canvas>
+                        </div>
+                    </div>
+                </div>
+                
+
+
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="row mb-4">
+                <div class="col-12">
+                    <div class="card border shadow">
+                        <div class="card-header bg-dark">
+                            <h4 class="header-title text-white">Total website visitors</h4>
+                        </div>
+                        <div class="card-body">
+                            <h1><?php echo e($totalVisitor ?? '0'); ?></h1>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row mb-4">
+                <div class="col-12">
+                    <div class="card border shadow">
+                        <div class="card-header bg-dark">
+                            <h4 class="header-title text-white">Top Course</h4>
+                        </div>
+                        <div class="card-body">
+                            <?php $__currentLoopData = $topCourse; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $course): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <div class="mr-3" style="width: 100px;height: 50px;overflow:hidden">
+                                        <img style="width:100%;height: 100%" src="<?php echo e(asset($course->image) ?? defaultImage()); ?>" alt="">
+                                    </div> &nbsp;
+                                    <div class="ml-2 text-left"><?php echo e($course->title ?? ''); ?></div>
+                                    <div class=""><?php echo e($course->view_count); ?></div>
+                                </div>
+                            <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <?php endif; ?>
+</div>
+<?php $__env->stopSection(); ?>
+<?php $__env->startSection('script'); ?>
+
+   
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        var ctx = document.getElementById('userChart').getContext('2d');
+        var userChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: <?= json_encode($months) ?>,
+                datasets: [{
+                    label: 'Number of Users',
+                    data: <?= json_encode($userCounts) ?>,
+                    backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                    borderColor: 'rgba(75, 192, 192, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+
+
+
+        var visitorData = <?= json_encode($visitorData) ?>;
+        var dateLabels = [];
+        var visitorCounts = [];
+
+        visitorData.forEach(function(item) {
+            dateLabels.push(item.date);
+            visitorCounts.push(item.count);
+        });
+
+        var ctx = document.getElementById('visitorCountChart').getContext('2d');
+        var visitorCountChart = new Chart(ctx, {
+            type: 'line', // Line chart is suitable for displaying trends over time
+            data: {
+                labels: dateLabels,
+                datasets: [{
+                    label: 'Visitor Count',
+                    data: visitorCounts,
+                    borderColor: 'rgba(75, 192, 192, 1)',
+                    borderWidth: 1,
+                    fill: false
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    </script>
+<?php $__env->stopSection(); ?>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<?php echo $__env->make('backend.admin.layouts.app', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?><?php /**PATH C:\laragon\www\aaaaa\resources\views/backend/admin/pages/dashboard/dashboard.blade.php ENDPATH**/ ?>

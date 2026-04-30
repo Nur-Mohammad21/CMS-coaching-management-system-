@@ -1,0 +1,9606 @@
+import {
+  i as P,
+  a as nt,
+  c as pt,
+  u as j,
+  D as B,
+  C as v,
+  V as tt,
+  s as $,
+  e as l,
+  b as Qt,
+  o as x,
+  l as p,
+  d as et,
+  p as u,
+  f as $e,
+  w as ia,
+  g as ls,
+  t as ft,
+  h as kt,
+  j as cs,
+  k as aa,
+  m,
+  n as K,
+  q as yt,
+  r as na,
+  v as ra,
+  x as st,
+  y as it,
+  z as k,
+  A as I,
+  B as Ut,
+  E as ds,
+  S as wt,
+  F as Tt,
+  G as Kt,
+  H as oa,
+  I as X,
+  J as ha,
+  K as qt,
+  L as la,
+  M as ca,
+  N as da,
+  O as us,
+  P as ke,
+  Q as ua,
+  R as ps,
+  T as we,
+  U as _,
+  W as M,
+  X as pa,
+  Y as ma,
+  Z as ms,
+  _ as ga,
+  $ as gs,
+  a0 as Xt,
+  a1 as ba,
+  a2 as T,
+  a3 as fa,
+  a4 as bs,
+  a5 as ya,
+  a6 as va,
+} from "./vidstack-HBV4wejy.js";
+import { L as fs, s as Te, m as Pe } from "./vidstack-Cs5YLt0o.js";
+import {
+  i as W,
+  T as Q,
+  a as Lt,
+  p as Ot,
+  g as Yt,
+  w as Jt,
+  b as ys,
+  c as $a,
+} from "./vidstack-D2jMHqr3.js";
+import { f as _o, d as qo, e as Lo } from "./vidstack-D2jMHqr3.js";
+import {
+  i as xe,
+  a as Pt,
+  g as zt,
+  b as vs,
+  T as $s,
+  s as S,
+  h as ka,
+  r as It,
+  c as ks,
+  o as vt,
+  d as $t,
+  e as ws,
+  f as Ts,
+  j as Ps,
+  k as wa,
+  l as Ta,
+  m as Pa,
+  n as xa,
+} from "./vidstack-7JTfamyM.js";
+import { L as R } from "./vidstack-ClIUVQwo.js";
+import { Q as rt } from "./vidstack-dclo3F73.js";
+import {
+  c as Sa,
+  I as Aa,
+  a as Ca,
+  b as Ea,
+  d as Ma,
+  e as _a,
+  i as qa,
+  f as La,
+  g as Oa,
+  h as xs,
+  j as Ia,
+  k as Se,
+  l as Ss,
+  m as Ae,
+} from "./vidstack-B9K5wbCk.js";
+import { c as Ce, a as mt } from "./vidstack-BkhPaOZP.js";
+import { c as Ee, r as G, g as Da } from "./vidstack-Bxv1Qnxe.js";
+function Zt(n) {
+  return !P(n) && "width" in n && "height" in n && nt(n.width) && nt(n.height);
+}
+const Me = pt();
+function y() {
+  return j(Me);
+}
+class As {
+  constructor(t = void 0) {
+    (this.bc = t), (this.G = null), (this.f = null), (this.Rd = -1);
+  }
+  setTarget(t) {
+    this.G = t;
+  }
+  getPlayer(t) {
+    return this.f
+      ? this.f
+      : ((t ?? this.G)?.dispatchEvent(
+          new B("find-media-player", {
+            detail: (e) => void (this.f = e),
+            bubbles: !0,
+            composed: !0,
+          })
+        ),
+        this.f);
+  }
+  setPlayer(t) {
+    this.f = t;
+  }
+  startLoading(t) {
+    this.s("media-start-loading", t);
+  }
+  startLoadingPoster(t) {
+    this.s("media-poster-start-loading", t);
+  }
+  requestAirPlay(t) {
+    this.s("media-airplay-request", t);
+  }
+  requestGoogleCast(t) {
+    this.s("media-google-cast-request", t);
+  }
+  play(t) {
+    this.s("media-play-request", t);
+  }
+  pause(t) {
+    this.s("media-pause-request", t);
+  }
+  mute(t) {
+    this.s("media-mute-request", t);
+  }
+  unmute(t) {
+    this.s("media-unmute-request", t);
+  }
+  enterFullscreen(t, e) {
+    this.s("media-enter-fullscreen-request", e, t);
+  }
+  exitFullscreen(t, e) {
+    this.s("media-exit-fullscreen-request", e, t);
+  }
+  lockScreenOrientation(t, e) {
+    this.s("media-orientation-lock-request", e, t);
+  }
+  unlockScreenOrientation(t) {
+    this.s("media-orientation-unlock-request", t);
+  }
+  enterPictureInPicture(t) {
+    this.s("media-enter-pip-request", t);
+  }
+  exitPictureInPicture(t) {
+    this.s("media-exit-pip-request", t);
+  }
+  seeking(t, e) {
+    this.s("media-seeking-request", e, t);
+  }
+  seek(t, e) {
+    this.s("media-seek-request", e, t);
+  }
+  seekToLiveEdge(t) {
+    this.s("media-live-edge-request", t);
+  }
+  changeVolume(t, e) {
+    this.s("media-volume-change-request", e, Math.max(0, Math.min(1, t)));
+  }
+  changeAudioTrack(t, e) {
+    this.s("media-audio-track-change-request", e, t);
+  }
+  changeQuality(t, e) {
+    this.s("media-quality-change-request", e, t);
+  }
+  requestAutoQuality(t) {
+    this.changeQuality(-1, t);
+  }
+  changeTextTrackMode(t, e, s) {
+    this.s("media-text-track-change-request", s, { index: t, mode: e });
+  }
+  changePlaybackRate(t, e) {
+    this.s("media-rate-change-request", e, t);
+  }
+  changeAudioGain(t, e) {
+    this.s("media-audio-gain-change-request", e, t);
+  }
+  resumeControls(t) {
+    this.s("media-resume-controls-request", t);
+  }
+  pauseControls(t) {
+    this.s("media-pause-controls-request", t);
+  }
+  togglePaused(t) {
+    const e = this.getPlayer(t?.target);
+    e && (e.state.paused ? this.play(t) : this.pause(t));
+  }
+  toggleControls(t) {
+    const e = this.getPlayer(t?.target);
+    e && (e.controls.showing ? e.controls.hide(0, t) : e.controls.show(0, t));
+  }
+  toggleMuted(t) {
+    const e = this.getPlayer(t?.target);
+    e && (e.state.muted ? this.unmute(t) : this.mute(t));
+  }
+  toggleFullscreen(t, e) {
+    const s = this.getPlayer(e?.target);
+    s &&
+      (s.state.fullscreen
+        ? this.exitFullscreen(t, e)
+        : this.enterFullscreen(t, e));
+  }
+  togglePictureInPicture(t) {
+    const e = this.getPlayer(t?.target);
+    e &&
+      (e.state.pictureInPicture
+        ? this.exitPictureInPicture(t)
+        : this.enterPictureInPicture(t));
+  }
+  showCaptions(t) {
+    const e = this.getPlayer(t?.target);
+    if (!e) return;
+    let s = e.state.textTracks,
+      i = this.Rd;
+    (!s[i] || !W(s[i])) && (i = -1),
+      i === -1 && (i = s.findIndex((a) => W(a) && a.default)),
+      i === -1 && (i = s.findIndex((a) => W(a))),
+      i >= 0 && this.changeTextTrackMode(i, "showing", t),
+      (this.Rd = -1);
+  }
+  disableCaptions(t) {
+    const e = this.getPlayer(t?.target);
+    if (!e) return;
+    const s = e.state.textTracks,
+      i = e.state.textTrack;
+    if (i) {
+      const a = s.indexOf(i);
+      this.changeTextTrackMode(a, "disabled", t), (this.Rd = a);
+    }
+  }
+  toggleCaptions(t) {
+    const e = this.getPlayer(t?.target);
+    e && (e.state.textTrack ? this.disableCaptions() : this.showCaptions());
+  }
+  userPrefersLoopChange(t, e) {
+    this.s("media-user-loop-change-request", e, t);
+  }
+  s(t, e, s) {
+    const i = new B(t, {
+      bubbles: !0,
+      composed: !0,
+      cancelable: !0,
+      detail: s,
+      trigger: e,
+    });
+    let a = e?.target || null;
+    a && a instanceof v && (a = a.el),
+      (a =
+        !a ||
+        a === document ||
+        a === window ||
+        a === document.body ||
+        (this.f?.el && a instanceof Node && !this.f.el.contains(a))
+          ? this.G ?? this.getPlayer()?.el
+          : a ?? this.G),
+      this.f
+        ? t === "media-play-request" && !this.f.state.canLoad
+          ? a?.dispatchEvent(i)
+          : this.f.canPlayQueue.k(t, () => a?.dispatchEvent(i))
+        : a?.dispatchEvent(i);
+  }
+  Va(t) {}
+}
+class xt extends tt {}
+class Cs extends xt {
+  constructor() {
+    super(...arguments),
+      (this.Sd = -2),
+      (this.Gb = !1),
+      (this.Sf = $(!1)),
+      (this.Td = $(!1)),
+      (this.ec = null),
+      (this.Ud = $(!0)),
+      (this.defaultDelay = 2e3);
+  }
+  get canIdle() {
+    return this.Ud();
+  }
+  set canIdle(t) {
+    this.Ud.set(t);
+  }
+  get hideOnMouseLeave() {
+    const { hideControlsOnMouseLeave: t } = this.$props;
+    return this.Sf() || t();
+  }
+  set hideOnMouseLeave(t) {
+    this.Sf.set(t);
+  }
+  get showing() {
+    return this.$state.controlsVisible();
+  }
+  show(t = 0, e) {
+    this.Vd(), this.Gb || this.ad(!0, t, e);
+  }
+  hide(t = this.defaultDelay, e) {
+    this.Vd(), this.Gb || this.ad(!1, t, e);
+  }
+  pause(t) {
+    (this.Gb = !0), this.Vd(), this.ad(!0, 0, t);
+  }
+  resume(t) {
+    (this.Gb = !1), !this.$state.paused() && this.ad(!1, this.defaultDelay, t);
+  }
+  onConnect() {
+    l(this.Hb.bind(this));
+  }
+  Hb() {
+    const { viewType: t } = this.$state;
+    if (!this.Ud()) return;
+    if (t() === "audio") {
+      this.show();
+      return;
+    }
+    l(this.$h.bind(this)), l(this.fc.bind(this));
+    const e = this.gc.bind(this),
+      s = this.ib.bind(this);
+    this.listen("can-play", (i) => this.show(0, i)),
+      this.listen("play", e),
+      this.listen("pause", s),
+      this.listen("auto-play-fail", s);
+  }
+  $h() {
+    const { started: t, pointer: e, paused: s } = this.$state;
+    if (!t() || e() !== "fine") return;
+    const i = this.hideOnMouseLeave;
+    (!i || !this.Td()) &&
+      l(() => {
+        s() || this.listen("pointermove", this.Tf.bind(this));
+      }),
+      i &&
+        (this.listen("mouseenter", this.ai.bind(this)),
+        this.listen("mouseleave", this.bi.bind(this)));
+  }
+  fc() {
+    const { paused: t, started: e, autoPlayError: s } = this.$state;
+    if (t() || (s() && !e())) return;
+    const i = this.Tf.bind(this);
+    l(() => {
+      const a = this.$state.pointer(),
+        r = a === "coarse",
+        o = [r ? "touchend" : "pointerup", "keydown"];
+      for (const h of o) this.listen(h, i, { passive: !1 });
+    });
+  }
+  gc(t) {
+    this.show(0, t), this.hide(void 0, t);
+  }
+  ib(t) {
+    this.show(0, t);
+  }
+  ai(t) {
+    this.Td.set(!1), this.show(0, t), this.hide(void 0, t);
+  }
+  bi(t) {
+    this.Td.set(!0), this.hide(0, t);
+  }
+  Vd() {
+    window.clearTimeout(this.Sd), (this.Sd = -1);
+  }
+  Tf(t) {
+    t.MEDIA_GESTURE ||
+      this.Gb ||
+      xe(t) ||
+      (Qt(t) &&
+        (t.key === "Escape"
+          ? (this.el?.focus(), (this.ec = null))
+          : this.ec &&
+            (t.preventDefault(),
+            requestAnimationFrame(() => {
+              this.ec?.focus(), (this.ec = null);
+            }))),
+      this.show(0, t),
+      this.hide(this.defaultDelay, t));
+  }
+  ad(t, e, s) {
+    if (e === 0) {
+      this.E(t, s);
+      return;
+    }
+    this.Sd = window.setTimeout(() => {
+      this.scope && this.E(t && !this.Gb, s);
+    }, e);
+  }
+  E(t, e) {
+    this.$state.controlsVisible() !== t &&
+      (this.$state.controlsVisible.set(t),
+      !t &&
+        document.activeElement &&
+        this.el?.contains(document.activeElement) &&
+        ((this.ec = document.activeElement),
+        requestAnimationFrame(() => {
+          this.el?.focus({ preventScroll: !0 });
+        })),
+      this.dispatch("controls-change", { detail: t, trigger: e }));
+  }
+}
+var St = ja;
+function ja(n, t, e) {
+  var s = null,
+    i = null,
+    a = e && e.leading,
+    r = e && e.trailing;
+  a == null && (a = !0), r == null && (r = !a), a == !0 && (r = !1);
+  var o = function () {
+      s && (clearTimeout(s), (s = null));
+    },
+    h = function () {
+      var d = i;
+      o(), d && d();
+    },
+    c = function () {
+      var d = a && !s,
+        g = this,
+        b = arguments;
+      if (
+        ((i = function () {
+          return n.apply(g, b);
+        }),
+        s ||
+          (s = setTimeout(function () {
+            if (((s = null), r)) return i();
+          }, t)),
+        d)
+      )
+        return (d = !1), i();
+    };
+  return (c.cancel = o), (c.flush = h), c;
+}
+class Es {
+  constructor() {
+    (this.playerId = "vds-player"),
+      (this.mediaId = null),
+      (this.H = {
+        volume: null,
+        muted: null,
+        audioGain: null,
+        time: null,
+        lang: null,
+        captions: null,
+        rate: null,
+        quality: null,
+      }),
+      (this.saveTimeThrottled = St(this.saveTime.bind(this), 1e3));
+  }
+  async getVolume() {
+    return this.H.volume;
+  }
+  async setVolume(t) {
+    (this.H.volume = t), this.save();
+  }
+  async getMuted() {
+    return this.H.muted;
+  }
+  async setMuted(t) {
+    (this.H.muted = t), this.save();
+  }
+  async getTime() {
+    return this.H.time;
+  }
+  async setTime(t, e) {
+    const s = t < 0;
+    (this.H.time = s ? null : t),
+      s || e ? this.saveTime() : this.saveTimeThrottled();
+  }
+  async getLang() {
+    return this.H.lang;
+  }
+  async setLang(t) {
+    (this.H.lang = t), this.save();
+  }
+  async getCaptions() {
+    return this.H.captions;
+  }
+  async setCaptions(t) {
+    (this.H.captions = t), this.save();
+  }
+  async getPlaybackRate() {
+    return this.H.rate;
+  }
+  async setPlaybackRate(t) {
+    (this.H.rate = t), this.save();
+  }
+  async getAudioGain() {
+    return this.H.audioGain;
+  }
+  async setAudioGain(t) {
+    (this.H.audioGain = t), this.save();
+  }
+  async getVideoQuality() {
+    return this.H.quality;
+  }
+  async setVideoQuality(t) {
+    (this.H.quality = t), this.save();
+  }
+  onChange(t, e, s = "vds-player") {
+    const i = s ? localStorage.getItem(s) : null,
+      a = e ? localStorage.getItem(e) : null;
+    (this.playerId = s),
+      (this.mediaId = e),
+      (this.H = {
+        volume: null,
+        muted: null,
+        audioGain: null,
+        lang: null,
+        captions: null,
+        rate: null,
+        quality: null,
+        ...(i ? JSON.parse(i) : {}),
+        time: a ? +a : null,
+      });
+  }
+  save() {
+    if (!this.playerId) return;
+    const t = JSON.stringify({ ...this.H, time: void 0 });
+    localStorage.setItem(this.playerId, t);
+  }
+  saveTime() {
+    if (!this.mediaId) return;
+    const t = (this.H.time ?? 0).toString();
+    localStorage.setItem(this.mediaId, t);
+  }
+}
+class Ha {
+  constructor() {
+    (this.priority = 0),
+      (this.Uf = !0),
+      (this.m = null),
+      (this.J = null),
+      (this.va = new Set());
+  }
+  canRender(t, e) {
+    return !!e;
+  }
+  attach(t) {
+    (this.m = t), t && (t.textTracks.onchange = this.E.bind(this));
+  }
+  addTrack(t) {
+    this.va.add(t), this.ci(t);
+  }
+  removeTrack(t) {
+    t[Q._]?.remove?.(), (t[Q._] = null), this.va.delete(t);
+  }
+  changeTrack(t) {
+    const e = t?.[Q._];
+    e && e.track.mode !== "showing" && (e.track.mode = "showing"), (this.J = t);
+  }
+  setDisplay(t) {
+    (this.Uf = t), this.E();
+  }
+  detach() {
+    this.m && (this.m.textTracks.onchange = null);
+    for (const t of this.va) this.removeTrack(t);
+    this.va.clear(), (this.m = null), (this.J = null);
+  }
+  ci(t) {
+    var e;
+    if (!this.m) return;
+    const s = t[(e = Q._)] ?? (t[e] = this.di(t));
+    Pt(s) &&
+      (this.m.append(s), (s.track.mode = s.default ? "showing" : "disabled"));
+  }
+  di(t) {
+    const e = document.createElement("track"),
+      s = t.default || t.mode === "showing",
+      i = t.src && t.type === "vtt";
+    return (
+      (e.id = t.id),
+      (e.src = i ? t.src : ""),
+      (e.label = t.label),
+      (e.kind = t.kind),
+      (e.default = s),
+      t.language && (e.srclang = t.language),
+      s && !i && this.Vf(t, e.track),
+      e
+    );
+  }
+  Vf(t, e) {
+    if (!((t.src && t.type === "vtt") || e.cues?.length))
+      for (const s of t.cues) e.addCue(s);
+  }
+  E(t) {
+    for (const e of this.va) {
+      const s = e[Q._];
+      if (!s) continue;
+      if (!this.Uf) {
+        s.track.mode = s.managed ? "hidden" : "disabled";
+        continue;
+      }
+      const i = s.track.mode === "showing";
+      i && this.Vf(e, s.track), e.setMode(i ? "showing" : "disabled", t);
+    }
+  }
+}
+class Ms {
+  constructor(t) {
+    (this.a = t),
+      (this.m = null),
+      (this.bd = []),
+      (this.Wf = !1),
+      (this.wa = null),
+      (this.jb = null);
+    const e = t.textTracks;
+    (this.Wd = e),
+      l(this.Xd.bind(this)),
+      x(this.ei.bind(this)),
+      p(e, "add", this.Yd.bind(this)),
+      p(e, "remove", this.fi.bind(this)),
+      p(e, "mode-change", this.Ha.bind(this));
+  }
+  Xd() {
+    const { nativeControls: t } = this.a.$state;
+    (this.Wf = t()), this.Ha();
+  }
+  add(t) {
+    this.bd.push(t), this.Ha();
+  }
+  remove(t) {
+    t.detach(), this.bd.splice(this.bd.indexOf(t), 1), this.Ha();
+  }
+  Xf(t) {
+    requestAnimationFrame(() => {
+      if (((this.m = t), t)) {
+        (this.wa = new Ha()), this.wa.attach(t);
+        for (const e of this.Wd) this.Yf(e);
+      }
+      this.Ha();
+    });
+  }
+  Yf(t) {
+    W(t) && this.wa?.addTrack(t);
+  }
+  gi(t) {
+    W(t) && this.wa?.removeTrack(t);
+  }
+  Yd(t) {
+    this.Yf(t.detail);
+  }
+  fi(t) {
+    this.gi(t.detail);
+  }
+  Ha() {
+    const t = this.Wd.selected;
+    if (this.m && (this.Wf || t?.[Q.Mf])) {
+      this.jb?.changeTrack(null),
+        this.wa?.setDisplay(!0),
+        this.wa?.changeTrack(t);
+      return;
+    }
+    if ((this.wa?.setDisplay(!1), this.wa?.changeTrack(null), !t)) {
+      this.jb?.changeTrack(null);
+      return;
+    }
+    const e = this.bd
+      .sort((s, i) => s.priority - i.priority)
+      .find((s) => s.canRender(t, this.m));
+    this.jb !== e &&
+      (this.jb?.detach(), e?.attach(this.m), (this.jb = e ?? null)),
+      e?.changeTrack(t);
+  }
+  ei() {
+    this.wa?.detach(), (this.wa = null), this.jb?.detach(), (this.jb = null);
+  }
+}
+class Ra {
+  constructor(t, e) {
+    (this.loader = t),
+      (this.config = e),
+      (this.priority = 1),
+      (this.d = null),
+      (this.J = null),
+      (this.Zf = /(ssa|ass)$/);
+  }
+  canRender(t, e) {
+    return (
+      !!e &&
+      !!t.src &&
+      ((P(t.type) && this.Zf.test(t.type)) || this.Zf.test(t.src))
+    );
+  }
+  attach(t) {
+    t &&
+      this.loader().then(async (e) => {
+        (this.d = new e.default({
+          ...this.config,
+          video: t,
+          subUrl: this.J?.src || "",
+        })),
+          p(this.d, "ready", () => {
+            const s = this.d?.Nm;
+            s && (s.style.pointerEvents = "none");
+          }),
+          p(this.d, "error", (s) => {
+            this.J &&
+              ((this.J[Q.ma] = 3),
+              this.J.dispatchEvent(
+                new B("error", { trigger: s, detail: s.error })
+              ));
+          });
+      });
+  }
+  changeTrack(t) {
+    !t || t.readyState === 3
+      ? this._f()
+      : this.J !== t && (this.d?.setTrackByUrl(t.src), (this.J = t));
+  }
+  detach() {
+    this._f();
+  }
+  _f() {
+    this.d?.freeTrack(), (this.J = null);
+  }
+}
+var _e = Na;
+function Na(n, t, e) {
+  var s = null,
+    i = null,
+    a = function () {
+      s && (clearTimeout(s), (i = null), (s = null));
+    },
+    r = function () {
+      var h = i;
+      a(), h && h();
+    },
+    o = function () {
+      if (!t) return n.apply(this, arguments);
+      var h = this,
+        c = arguments,
+        d = e && !s;
+      if (
+        (a(),
+        (i = function () {
+          n.apply(h, c);
+        }),
+        (s = setTimeout(function () {
+          if (((s = null), !d)) {
+            var g = i;
+            return (i = null), g();
+          }
+        }, t)),
+        d)
+      )
+        return i();
+    };
+  return (o.cancel = a), (o.flush = r), o;
+}
+class _s extends fs {
+  constructor() {
+    super(),
+      (this.Z = !1),
+      (this.kb = {}),
+      (this.lb = null),
+      (this.mb = null),
+      (this.bg = _e(async () => {
+        if (!this.Z) return;
+        !this.mb && this.lb && (this.mb = await this.lb.getLang());
+        const t = await this.lb?.getCaptions(),
+          e = [
+            ["captions", "subtitles"],
+            "chapters",
+            "descriptions",
+            "metadata",
+          ];
+        for (const s of e) {
+          const i = this.getByKind(s);
+          if (i.find((c) => c.mode === "showing")) continue;
+          const a = this.mb ? i.find((c) => c.language === this.mb) : null,
+            r = et(s) ? this.kb[s.find((c) => this.kb[c]) || ""] : this.kb[s],
+            o = a ?? r,
+            h = o && W(o);
+          o && (!h || t !== !1) && ((o.mode = "showing"), h && this.cg(o));
+        }
+      }, 300)),
+      (this.Zd = null),
+      (this.ag = this.hi.bind(this));
+  }
+  get selected() {
+    return this.A.find((t) => t.mode === "showing" && W(t)) ?? null;
+  }
+  get selectedIndex() {
+    const t = this.selected;
+    return t ? this.indexOf(t) : -1;
+  }
+  get preferredLang() {
+    return this.mb;
+  }
+  set preferredLang(t) {
+    (this.mb = t), this.$f(t);
+  }
+  add(t, e) {
+    const s = t instanceof Lt,
+      i = s ? t : new Lt(t),
+      a = t.kind === "captions" || t.kind === "subtitles" ? "captions" : t.kind;
+    return (
+      this.kb[a] && t.default && delete t.default,
+      i.addEventListener("mode-change", this.ag),
+      this[R.da](i, e),
+      (i[Q.Db] = this[Q.Db]),
+      this.Z && i[Q.Z](),
+      t.default && (this.kb[a] = i),
+      this.bg(),
+      this
+    );
+  }
+  remove(t, e) {
+    if (((this.Zd = t), !!this.A.includes(t)))
+      return (
+        t === this.kb[t.kind] && delete this.kb[t.kind],
+        (t.mode = "disabled"),
+        (t[Q.hb] = null),
+        t.removeEventListener("mode-change", this.ag),
+        this[R.cc](t, e),
+        (this.Zd = null),
+        this
+      );
+  }
+  clear(t) {
+    for (const e of [...this.A]) this.remove(e, t);
+    return this;
+  }
+  getByKind(t) {
+    const e = Array.isArray(t) ? t : [t];
+    return this.A.filter((s) => e.includes(s.kind));
+  }
+  [Q.Z]() {
+    if (!this.Z) {
+      for (const t of this.A) t[Q.Z]();
+      (this.Z = !0), this.bg();
+    }
+  }
+  hi(t) {
+    const e = t.detail;
+    if (
+      (this.lb && W(e) && e !== this.Zd && this.cg(e), e.mode === "showing")
+    ) {
+      const s = W(e) ? ["captions", "subtitles"] : [e.kind];
+      for (const i of this.A)
+        i.mode === "showing" &&
+          i != e &&
+          s.includes(i.kind) &&
+          (i.mode = "disabled");
+    }
+    this.dispatchEvent(new B("mode-change", { detail: t.detail, trigger: t }));
+  }
+  cg(t) {
+    t.mode !== "disabled" && this.$f(t.language),
+      this.lb?.setCaptions?.(t.mode === "showing");
+  }
+  $f(t) {
+    this.lb?.setLang?.((this.mb = t));
+  }
+  setStorage(t) {
+    this.lb = t;
+  }
+}
+const Dt = Symbol(0);
+class qs extends fs {
+  get selected() {
+    return this.A.find((t) => t.selected) ?? null;
+  }
+  get selectedIndex() {
+    return this.A.findIndex((t) => t.selected);
+  }
+  [R.Hf](t, e) {
+    this[R.ea](t, !1, e);
+  }
+  [R.da](t, e) {
+    (t[Dt] = !1),
+      Object.defineProperty(t, "selected", {
+        get() {
+          return this[Dt];
+        },
+        set: (s) => {
+          this.readonly || (this[R.If]?.(), this[R.ea](t, s));
+        },
+      }),
+      super[R.da](t, e);
+  }
+  [R.ea](t, e, s) {
+    if (e === t?.[Dt]) return;
+    const i = this.selected;
+    t && (t[Dt] = e),
+      (e ? i !== t : i === t) &&
+        (i && (i[Dt] = !1),
+        this.dispatchEvent(
+          new B("change", {
+            detail: { prev: i, current: this.selected },
+            trigger: s,
+          })
+        ));
+  }
+}
+class Ls extends qs {}
+class Os extends qs {
+  constructor() {
+    super(...arguments), (this.cd = !1), (this.switch = "current");
+  }
+  get auto() {
+    return this.cd || this.readonly;
+  }
+  [R.If]() {
+    this[rt.Wa](!1);
+  }
+  [R.Gf](t) {
+    (this[rt.Ia] = void 0), this[rt.Wa](!1, t);
+  }
+  autoSelect(t) {
+    this.readonly ||
+      this.cd ||
+      !this[rt.Ia] ||
+      (this[rt.Ia]?.(t), this[rt.Wa](!0, t));
+  }
+  getBySrc(t) {
+    return this.A.find((e) => e.src === t);
+  }
+  [rt.Wa](t, e) {
+    this.cd !== t &&
+      ((this.cd = t),
+      this.dispatchEvent(new B("auto-change", { detail: t, trigger: e })));
+  }
+}
+function qe(n, t) {
+  return [...n].sort(t ? Va : Ga);
+}
+function Ga(n, t) {
+  return n.height === t.height
+    ? (n.bitrate ?? 0) - (t.bitrate ?? 0)
+    : n.height - t.height;
+}
+function Va(n, t) {
+  return t.height === n.height
+    ? (t.bitrate ?? 0) - (n.bitrate ?? 0)
+    : t.height - n.height;
+}
+function Is(n) {
+  return n instanceof HTMLAudioElement;
+}
+function Ds(n) {
+  return n instanceof HTMLVideoElement;
+}
+function Fa(n) {
+  return Is(n) || Ds(n);
+}
+function Ba(n) {
+  return n instanceof HTMLIFrameElement;
+}
+const js = {
+    togglePaused: "k Space",
+    toggleMuted: "m",
+    toggleFullscreen: "f",
+    togglePictureInPicture: "i",
+    toggleCaptions: "c",
+    seekBackward: "j J ArrowLeft",
+    seekForward: "l L ArrowRight",
+    volumeUp: "ArrowUp",
+    volumeDown: "ArrowDown",
+    speedUp: ">",
+    slowDown: "<",
+  },
+  Hs = new Set(["Shift", "Alt", "Meta", "Control"]),
+  Wa = 'button, [role="button"]',
+  Rs =
+    'input, textarea, select, [contenteditable], [role^="menuitem"], [role="timer"]';
+class Qa extends xt {
+  constructor(t) {
+    super(), (this.a = t), (this.Ib = null);
+  }
+  onConnect() {
+    l(this.ii.bind(this));
+  }
+  ii() {
+    const { keyDisabled: t, keyTarget: e } = this.$props;
+    if (t()) return;
+    const s = e() === "player" ? this.el : document,
+      i = $(!1);
+    s === this.el
+      ? (this.listen("focusin", () => i.set(!0)),
+        this.listen("focusout", (a) => {
+          this.el.contains(a.target) || i.set(!1);
+        }))
+      : (u(i) ||
+          i.set(document.querySelector("[data-media-player]") === this.el),
+        p(document, "focusin", (a) => {
+          const r = a
+            .composedPath()
+            .find(
+              (o) => o instanceof Element && o.localName === "media-player"
+            );
+          r !== void 0 && i.set(this.el === r);
+        })),
+      l(() => {
+        i() &&
+          (p(s, "keyup", this.hc.bind(this)),
+          p(s, "keydown", this.ic.bind(this)),
+          p(s, "keydown", this.ji.bind(this), { capture: !0 }));
+      });
+  }
+  hc(t) {
+    const e = document.activeElement;
+    if (!t.key || !this.$state.canSeek() || e?.matches(Rs)) return;
+    let { method: s, value: i } = this._d(t);
+    if (!P(i) && !et(i)) {
+      i?.onKeyUp?.({ event: t, player: this.a.player, remote: this.a.remote }),
+        i?.callback?.(t, this.a.remote);
+      return;
+    }
+    s?.startsWith("seek") &&
+      (t.preventDefault(),
+      t.stopPropagation(),
+      this.Ib
+        ? (this.dg(t, s === "seekForward"), (this.Ib = null))
+        : (this.a.remote.seek(this.dd, t), (this.dd = void 0))),
+      s?.startsWith("volume") &&
+        this.el.querySelector("[data-media-volume-slider]")?.dispatchEvent(
+          new KeyboardEvent("keyup", {
+            key: s === "volumeUp" ? "Up" : "Down",
+            shiftKey: t.shiftKey,
+            trigger: t,
+          })
+        );
+  }
+  ic(t) {
+    if (!t.key || Hs.has(t.key)) return;
+    const e = document.activeElement;
+    if (e?.matches(Rs) || ($e(t) && e?.matches(Wa))) return;
+    let { method: s, value: i } = this._d(t),
+      a = !t.metaKey && /^[0-9]$/.test(t.key);
+    if (!P(i) && !et(i) && !a) {
+      i?.onKeyDown?.({
+        event: t,
+        player: this.a.player,
+        remote: this.a.remote,
+      }),
+        i?.callback?.(t, this.a.remote);
+      return;
+    }
+    if (!s && a) {
+      t.preventDefault(),
+        t.stopPropagation(),
+        this.a.remote.seek((this.$state.duration() / 10) * Number(t.key), t);
+      return;
+    }
+    if (s) {
+      switch ((t.preventDefault(), t.stopPropagation(), s)) {
+        case "seekForward":
+        case "seekBackward":
+          this.Ja(t, s, s === "seekForward");
+          break;
+        case "volumeUp":
+        case "volumeDown":
+          const r = this.el.querySelector("[data-media-volume-slider]");
+          if (r)
+            r.dispatchEvent(
+              new KeyboardEvent("keydown", {
+                key: s === "volumeUp" ? "Up" : "Down",
+                shiftKey: t.shiftKey,
+                trigger: t,
+              })
+            );
+          else {
+            const h = t.shiftKey ? 0.1 : 0.05;
+            this.a.remote.changeVolume(
+              this.$state.volume() + (s === "volumeUp" ? +h : -h),
+              t
+            );
+          }
+          break;
+        case "toggleFullscreen":
+          this.a.remote.toggleFullscreen("prefer-media", t);
+          break;
+        case "speedUp":
+        case "slowDown":
+          const o = this.$state.playbackRate();
+          this.a.remote.changePlaybackRate(
+            Math.max(0.25, Math.min(2, o + (s === "speedUp" ? 0.25 : -0.25))),
+            t
+          );
+          break;
+        default:
+          this.a.remote[s]?.(t);
+      }
+      this.$state.lastKeyboardAction.set({ action: s, event: t });
+    }
+  }
+  ji(t) {
+    Fa(t.target) && this._d(t).method && t.preventDefault();
+  }
+  _d(t) {
+    const e = { ...this.$props.keyShortcuts(), ...this.a.ariaKeys },
+      s = Object.keys(e).find((i) => {
+        const a = e[i],
+          r = et(a) ? a.join(" ") : P(a) ? a : a?.keys;
+        return (et(r) ? r : r?.split(" "))?.some((o) =>
+          Ka(o)
+            .replace(/Control/g, "Ctrl")
+            .split("+")
+            .every((h) =>
+              Hs.has(h)
+                ? t[h.toLowerCase() + "Key"]
+                : t.key === h.replace("Space", " ")
+            )
+        );
+      });
+    return { method: s, value: s ? e[s] : null };
+  }
+  ki(t, e) {
+    const s = t.shiftKey ? 10 : 5;
+    return (this.dd = Math.max(
+      0,
+      Math.min(
+        (this.dd ?? this.$state.currentTime()) +
+          (e === "seekForward" ? +s : -s),
+        this.$state.duration()
+      )
+    ));
+  }
+  dg(t, e) {
+    this.Ib?.dispatchEvent(
+      new KeyboardEvent(t.type, {
+        key: e ? "Right" : "Left",
+        shiftKey: t.shiftKey,
+        trigger: t,
+      })
+    );
+  }
+  Ja(t, e, s) {
+    this.$state.canSeek() &&
+      (this.Ib || (this.Ib = this.el.querySelector("[data-media-time-slider]")),
+      this.Ib ? this.dg(t, s) : this.a.remote.seeking(this.ki(t, e), t));
+  }
+}
+const Ua = ["!", "@", "#", "$", "%", "^", "&", "*", "(", ")"];
+function Ka(n) {
+  return n.replace(/Shift\+(\d)/g, (t, e) => Ua[e - 1]);
+}
+class Ns extends tt {
+  constructor(t) {
+    super(), (this.$d = t);
+  }
+  onAttach(t) {
+    const { $props: e, ariaKeys: s } = y(),
+      i = t.getAttribute("aria-keyshortcuts");
+    if (i) {
+      (s[this.$d] = i),
+        x(() => {
+          delete s[this.$d];
+        });
+      return;
+    }
+    const a = e.keyShortcuts()[this.$d];
+    if (a) {
+      const r = et(a) ? a.join(" ") : P(a) ? a : a?.keys;
+      t.setAttribute("aria-keyshortcuts", et(r) ? r.join(" ") : r);
+    }
+  }
+}
+const Le = Symbol(0),
+  Xa = [
+    "autoPlay",
+    "canAirPlay",
+    "canFullscreen",
+    "canGoogleCast",
+    "canLoad",
+    "canLoadPoster",
+    "canPictureInPicture",
+    "canPlay",
+    "canSeek",
+    "ended",
+    "fullscreen",
+    "isAirPlayConnected",
+    "isGoogleCastConnected",
+    "live",
+    "liveEdge",
+    "loop",
+    "mediaType",
+    "muted",
+    "paused",
+    "pictureInPicture",
+    "playing",
+    "playsInline",
+    "remotePlaybackState",
+    "remotePlaybackType",
+    "seeking",
+    "started",
+    "streamType",
+    "viewType",
+    "waiting",
+  ],
+  Ya = {
+    artist: "",
+    artwork: null,
+    autoplay: !1,
+    autoPlay: !1,
+    clipStartTime: 0,
+    clipEndTime: 0,
+    controls: !1,
+    currentTime: 0,
+    crossorigin: null,
+    crossOrigin: null,
+    duration: -1,
+    fullscreenOrientation: "landscape",
+    googleCast: {},
+    load: "visible",
+    posterLoad: "visible",
+    logLevel: "silent",
+    loop: !1,
+    muted: !1,
+    paused: !0,
+    playsinline: !1,
+    playsInline: !1,
+    playbackRate: 1,
+    poster: "",
+    preload: "metadata",
+    preferNativeHLS: !1,
+    src: "",
+    title: "",
+    controlsDelay: 2e3,
+    hideControlsOnMouseLeave: !1,
+    viewType: "unknown",
+    streamType: "unknown",
+    volume: 1,
+    liveEdgeTolerance: 10,
+    minLiveDVRWindow: 60,
+    keyDisabled: !1,
+    keyTarget: "player",
+    keyShortcuts: js,
+    storage: null,
+  };
+class Gs extends xt {
+  constructor(t, e) {
+    super(), (this.la = t), (this.La = e);
+  }
+  async onAttach(t) {
+    const e = this.$props[this.la]();
+    if (e === "eager") requestAnimationFrame(this.La);
+    else if (e === "idle") ia(this.La);
+    else if (e === "visible") {
+      let s,
+        i = new IntersectionObserver((a) => {
+          this.scope && a[0].isIntersecting && (s?.(), (s = void 0), this.La());
+        });
+      i.observe(t), (s = x(() => i.disconnect()));
+    }
+  }
+  
+}
+class Ja {
+  constructor(t, e) {
+    (this.V = t),
+      (this.a = e),
+      (this.c = (s, ...i) => {
+        this.V(new B(s, { detail: i?.[0], trigger: i?.[1] }));
+      });
+  }
+  async Ga(t, e) {
+    return ls(async () => {
+      this.a;
+      const {
+        autoPlay: s,
+        canPlay: i,
+        started: a,
+        duration: r,
+        seekable: o,
+        buffered: h,
+        remotePlaybackInfo: c,
+        playsInline: d,
+        savedState: g,
+        source: b,
+      } = this.a.$state;
+      if (i()) return;
+      const f = {
+        duration: t?.duration ?? r(),
+        seekable: t?.seekable ?? o(),
+        buffered: t?.buffered ?? h(),
+        provider: this.a.$provider(),
+      };
+      this.c("can-play", f, e), ft();
+      let w = this.a.$provider(),
+        { storage: D, qualities: H } = this.a,
+        {
+          muted: J,
+          volume: bt,
+          clipStartTime: lt,
+          playbackRate: z,
+        } = this.a.$props;
+      await D?.onLoad?.(b());
+      const O = g()?.currentTime,
+        F = g()?.paused,
+        ct = await D?.getTime(),
+        at = O ?? ct ?? lt(),
+        dt = F || (F !== !1 && !a() && s());
+      if (w) {
+        w.setVolume((await D?.getVolume()) ?? bt()),
+          w.setMuted(J() || !!(await D?.getMuted()));
+        const ut = (await D?.getAudioGain()) ?? 1;
+        ut > 1 && w.audioGain?.setGain?.(ut),
+          w.setPlaybackRate?.((await D?.getPlaybackRate()) ?? z()),
+          w.setPlaysInline?.(d()),
+          at > 0 && w.setCurrentTime(at);
+      }
+      const Z = await D?.getVideoQuality();
+      if (Z && H.length) {
+        let ut = null,
+          os = 1 / 0;
+        for (const Wt of H) {
+          const hs =
+            Math.abs(Z.width - Wt.width) +
+            Math.abs(Z.height - Wt.height) +
+            (Z.bitrate ? Math.abs(Z.bitrate - (Wt.bitrate ?? 0)) : 0);
+          hs < os && ((ut = Wt), (os = hs));
+        }
+        ut && (ut.selected = !0);
+      }
+      i() && dt
+        ? await this.kj(e)
+        : ct && ct > 0 && this.c("started", void 0, e),
+        c.set(null);
+    });
+  }
+  async kj(t) {
+    const {
+      player: e,
+      $state: { autoPlaying: s, muted: i },
+    } = this.a;
+    s.set(!0);
+    const a = new B("auto-play-attempt", { trigger: t });
+    try {
+      await e.play(a);
+    } catch {}
+  }
+}
+const Oe = kt.fullscreenEnabled;
+class za extends tt {
+  // constructor() {
+  //   super(...arguments), (this.dc = !1), (this.Pd = !1);
+  // }
+  constructor() {
+    super();
+    this.dc = false;
+    this.originalViewport = null;
+    this.originalOverflow = null;
+  }
+
+  get active() {
+    return this.Pd;
+  }
+  get supported() {
+    return Oe;
+  }
+  onConnect() {
+    p(kt, "fullscreenchange", this.Qd.bind(this)),
+      p(kt, "fullscreenerror", this.Zc.bind(this)),
+      x(this.Fa.bind(this));
+  }
+  async Fa() {
+    Oe && (await this.exit());
+  }
+  Qd(t) {
+    const e = Ie(this.el);
+    e !== this.Pd &&
+      (e || (this.dc = !1),
+      (this.Pd = e),
+      this.dispatch("fullscreen-change", { detail: e, trigger: t }));
+  }
+  Zc(t) {
+    this.dc &&
+      (this.dispatch("fullscreen-error", { detail: null, trigger: t }),
+      (this.dc = !1));
+  }
+  async enter() {
+    try {
+      if (!this.el || Ie(this.el) || document.fullscreenElement) return;
+
+      this.dc = true;
+      Vs();
+
+      if (this.el.requestFullscreen) {
+        // Add fullscreen styles before entering fullscreen
+        this.applyFullscreenStyles();
+        await this.el.requestFullscreen();
+      } else if (this.el.webkitRequestFullscreen) {
+        this.applyFullscreenStyles();
+        await this.el.webkitRequestFullscreen();
+      } else if (this.el.mozRequestFullScreen) {
+        this.applyFullscreenStyles();
+        await this.el.mozRequestFullScreen();
+      } else if (this.el.msRequestFullscreen) {
+        this.applyFullscreenStyles();
+        await this.el.msRequestFullscreen();
+      }
+    } catch (t) {
+      this.dc = false;
+      console.error("Fullscreen request failed:", t);
+    }
+  }
+  applyFullscreenStyles() {
+    const videoEl = this.el.querySelector("video");
+
+    //  console.log(videoEl);
+    //  alert( this.el.style.cssText)
+    if (videoEl) {
+      videoEl.style.cssText = `
+       width: 100% !important;
+        height: 100% !important;
+        max-width: 100% !important;
+        max-height: 100% !important;
+        object-fit: contain !important;
+        position: fixed !important;
+        top: 50% !important;
+        left: 50% !important;
+        transform: translate(-50%, -50%) !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        z-index: 2147483647 !important;
+        background: #000 !important;
+        touch-action: manipulation !important;
+        -webkit-user-select: none !important;
+        user-select: none !important;
+      `;
+    }
+
+    // Add styles for the fullscreen container
+    this.el.style.cssText = `
+      width: 100% !important;
+      height: 100% !important;
+      max-width: 100% !important;
+      max-height: 100% !important;
+      background: #000 !important;
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      right: 0 !important;
+      bottom: 0 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      z-index: 2147483647 !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      touch-action: manipulation !important;
+      -webkit-user-select: none !important;
+      user-select: none !important;
+      -webkit-transform: translate3d(0,0,0) !important;
+      transform: translate3d(0,0,0) !important;
+      -webkit-backface-visibility: hidden !important;
+      backface-visibility: hidden !important;
+    `;
+
+    const wrapper = this.el;
+    const provider = wrapper.querySelector("[data-media-provider]");
+
+    const media = provider?.querySelector("video, iframe");
+
+    if(media){
+      media.style.display = 'none'
+    }
+
+    if (media) {
+          media.style.cssText = `
+            width: 100% !important;
+            height: 100% !important;
+            max-width: 100% !important;
+            max-height: 100% !important;
+            object-fit: contain !important;
+            position: absolute !important;
+            top: 50% !important;
+            left: 50% !important;
+            transform: translate(-50%, -50%) !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            border: 0 !important;
+          `;
+        }
+        
+
+        if (media) {
+          media.style.cssText = `
+            width: 100% !important;
+            height: 1000% !important;
+            padding: 900px !important;
+          `;
+        }
+
+
+  }
+
+  async exit() {
+    
+    const wrapper = this.el;
+    const provider = wrapper.querySelector("[data-media-provider]");
+    const media = provider?.querySelector("video, iframe");
+    
+    if (media) {
+      media.style.cssText = `
+        width: 100% !important;
+        height: 1000% !important;
+      `;
+    }
+    
+    if (!(!this.el || !Ie(this.el))) {
+      // Remove fullscreen styles
+      const videoEl = this.el.querySelector("video");
+      if (videoEl) {
+        videoEl.style.cssText = "";
+        videoEl.style.width = "100%";
+        videoEl.style.height = "100%";
+        videoEl.style.maxWidth = "100%";
+        videoEl.style.maxHeight = "100%";
+        videoEl.style.objectFit = "contain";
+      }
+      this.el.style.cssText = "";
+
+      return Vs(), kt.exitFullscreen();
+    }
+  }
+}
+function Ie(n) {
+  if (kt.fullscreenElement === n) return !0;
+  try {
+    return n.matches(kt.fullscreenPseudoClass);
+  } catch {
+    return !1;
+  }
+}
+function Vs() {
+  if (!Oe) throw Error("[vidstack] no fullscreen API");
+}
+const Fs = class ta extends tt {
+  constructor() {
+    super(...arguments), (this.la = $(this.Jf())), (this.Cb = $(!1));
+  }
+  get type() {
+    return this.la();
+  }
+  get locked() {
+    return this.Cb();
+  }
+  get portrait() {
+    return this.la().startsWith("portrait");
+  }
+  get landscape() {
+    return this.la().startsWith("landscape");
+  }
+  get supported() {
+    return ta.supported;
+  }
+  onConnect() {
+    if (this.supported) p(screen.orientation, "change", this.Kf.bind(this));
+    else {
+      const t = window.matchMedia("(orientation: landscape)");
+      (t.onchange = this.Kf.bind(this)), x(() => (t.onchange = null));
+    }
+    x(this.Fa.bind(this));
+  }
+  async Fa() {
+    this.supported && this.Cb() && (await this.unlock());
+  }
+  Kf(t) {
+    this.la.set(this.Jf()),
+      this.dispatch("orientation-change", {
+        detail: { orientation: u(this.la), lock: this._c },
+        trigger: t,
+      });
+  }
+  async lock(t) {
+    u(this.Cb) ||
+      this._c === t ||
+      (this.Lf(),
+      await screen.orientation.lock(t),
+      this.Cb.set(!0),
+      (this._c = t));
+  }
+  async unlock() {
+    u(this.Cb) &&
+      (this.Lf(),
+      (this._c = void 0),
+      await screen.orientation.unlock(),
+      this.Cb.set(!1));
+  }
+  Lf() {
+    if (!this.supported) throw Error("[vidstack] no orientation API");
+  }
+  Jf() {
+    return this.supported
+      ? window.screen.orientation.type
+      : window.innerWidth >= window.innerHeight
+      ? "landscape-primary"
+      : "portrait-primary";
+  }
+};
+Fs.supported = Sa();
+let Bs = Fs;
+class Za {
+  constructor() {
+    this.i = new Map();
+  }
+  k(t, e) {
+    this.i.set(t, e);
+  }
+  xe(t) {
+    const e = this.rg(t);
+    return this.i.delete(t), e;
+  }
+  rg(t) {
+    return this.i.get(t);
+  }
+  ub(t) {
+    this.i.delete(t);
+  }
+  Pm() {
+    this.i.clear();
+  }
+}
+class Ws {
+  constructor() {
+    (this.wc = !1), (this.ye = cs()), (this.i = new Map());
+  }
+  get Qm() {
+    return this.i.size;
+  }
+  get Rm() {
+    return this.wc;
+  }
+  async Sm() {
+    this.wc || (await this.ye.promise);
+  }
+  k(t, e) {
+    if (this.wc) {
+      e();
+      return;
+    }
+    this.i.delete(t), this.i.set(t, e);
+  }
+  xe(t) {
+    this.i.get(t)?.(), this.i.delete(t);
+  }
+  Xa() {
+    this.sg(), (this.wc = !0), this.i.size > 0 && this.sg();
+  }
+  $() {
+    this.wc = !1;
+  }
+  z() {
+    this.$(), this.i.clear(), this.tg();
+  }
+  sg() {
+    for (const t of this.i.keys()) this.xe(t);
+    this.tg();
+  }
+  tg() {
+    this.ye.resolve(), (this.ye = cs());
+  }
+}
+class tn extends xt {
+  constructor(t, e, s) {
+    super(),
+      (this.Ba = t),
+      (this.g = e),
+      (this.a = s),
+      (this.zc = new Ws()),
+      (this.Fe = !1),
+      (this.C = s.$provider),
+      (this.yc = new Cs()),
+      (this.pd = new za()),
+      (this.bb = new Bs());
+  }
+  onAttach() {
+    this.listen("fullscreen-change", this.Qd.bind(this));
+  }
+  onConnect() {
+    const t = Object.getOwnPropertyNames(Object.getPrototypeOf(this)),
+      e = this.Hj.bind(this);
+    for (const s of t) s.startsWith("media-") && this.listen(s, e);
+    this.Ij(),
+      l(this.Jj.bind(this)),
+      l(this.Kj.bind(this)),
+      l(this.Lj.bind(this)),
+      l(this.Mj.bind(this)),
+      l(this.Nj.bind(this)),
+      l(this.Oj.bind(this)),
+      l(this.Pj.bind(this));
+  }
+  onDestroy() {
+    try {
+      const t = this.createEvent("destroy"),
+        { pictureInPicture: e, fullscreen: s } = this.$state;
+      s() && this.Lg("prefer-media", t), e() && this.Ge(t);
+    } catch {}
+    this.zc.z();
+  }
+  Ij() {
+    const { load: t } = this.$props,
+      { canLoad: e } = this.$state;
+    if (t() !== "play" || e()) return;
+    const s = this.listen("media-play-request", (i) => {
+      this.Gg(i), s();
+    });
+  }
+  Jj() {
+    const t = this.C(),
+      e = this.$state.canPlay();
+    return (
+      t && e && this.zc.Xa(),
+      () => {
+        this.zc.$();
+      }
+    );
+  }
+  Hj(t) {
+    t.stopPropagation(),
+      !t.defaultPrevented &&
+        this[t.type] &&
+        (u(this.C)
+          ? this[t.type](t)
+          : this.zc.k(t.type, () => {
+              u(this.C) && this[t.type](t);
+            }));
+  }
+  async Ac(t) {
+    const { canPlay: e, paused: s, autoPlaying: i } = this.$state;
+    if (!this.Gg(t) && u(s)) {
+      t && this.g.i.k("media-play-request", t);
+      try {
+        const a = u(this.C);
+        return De(a, u(e)), await a.play();
+      } catch (a) {
+        const r = this.createEvent("play-fail", { detail: Ce(a), trigger: t });
+        throw ((r.autoPlay = i()), this.Ba.V(r), a);
+      }
+    }
+  }
+  Gg(t) {
+    const { load: e } = this.$props,
+      { canLoad: s } = this.$state;
+    if (e() === "play" && !s()) {
+      const i = this.createEvent("media-start-loading", { trigger: t });
+      return (
+        this.dispatchEvent(i),
+        this.zc.k("media-play-request", async () => {
+          try {
+            await this.Ac(i);
+          } catch {}
+        }),
+        !0
+      );
+    }
+    return !1;
+  }
+  async Ee(t) {
+    const { canPlay: e, paused: s } = this.$state;
+    if (!u(s)) {
+      t && this.g.i.k("media-pause-request", t);
+      try {
+        const i = u(this.C);
+        return De(i, u(e)), await i.pause();
+      } catch (i) {
+        throw (this.g.i.ub("media-pause-request"), i);
+      }
+    }
+  }
+  Hg(t, e) {
+    const { audioGain: s, canSetAudioGain: i } = this.$state;
+    if (s() === t) return;
+    const a = this.C();
+    if (!a?.audioGain || !i())
+      throw Error("[vidstack] audio gain api not available");
+    e && this.g.i.k("media-audio-gain-change-request", e),
+      a.audioGain.setGain(t);
+  }
+  Ig(t) {
+    const {
+      canPlay: e,
+      live: s,
+      liveEdge: i,
+      canSeek: a,
+      liveSyncPosition: r,
+      seekableEnd: o,
+      userBehindLiveEdge: h,
+    } = this.$state;
+    if ((h.set(!1), u(() => !s() || i() || !a()))) return;
+    const c = u(this.C);
+    De(c, u(e)), t && this.g.i.k("media-seek-request", t);
+    const d = o() - 2;
+    c.setCurrentTime(Math.min(d, r() ?? d));
+  }
+  async Jg(t = "prefer-media", e) {
+    const s = this.Kg(t);
+    if ((Qs(t, s), !s.active))
+      return (
+        u(this.$state.pictureInPicture) && ((this.Fe = !0), await this.Ge(e)),
+        e && this.g.i.k("media-enter-fullscreen-request", e),
+        s.enter()
+      );
+  }
+  async Lg(t = "prefer-media", e) {
+    const s = this.Kg(t);
+    if ((Qs(t, s), !!s.active)) {
+      e && this.g.i.k("media-exit-fullscreen-request", e);
+      try {
+        const i = await s.exit();
+        return (
+          this.Fe && u(this.$state.canPictureInPicture) && (await this.He()), i
+        );
+      } finally {
+        this.Fe = !1;
+      }
+    }
+  }
+  Kg(t) {
+    const e = u(this.C);
+    return (t === "prefer-media" && this.pd.supported) || t === "media"
+      ? this.pd
+      : e?.fullscreen;
+  }
+  async He(t) {
+    if ((this.Mg(), !this.$state.pictureInPicture()))
+      return (
+        t && this.g.i.k("media-enter-pip-request", t),
+        await this.C().pictureInPicture.enter()
+      );
+  }
+  async Ge(t) {
+    if ((this.Mg(), !!this.$state.pictureInPicture()))
+      return (
+        t && this.g.i.k("media-exit-pip-request", t),
+        await this.C().pictureInPicture.exit()
+      );
+  }
+  Mg() {
+    if (!this.$state.canPictureInPicture())
+      throw Error("[vidstack] no pip support");
+  }
+  Kj() {
+    this.yc.defaultDelay = this.$props.controlsDelay();
+  }
+  Lj() {
+    const { canSetAudioGain: t } = this.$state,
+      e = !!this.C()?.audioGain?.supported;
+    t.set(e);
+  }
+  Mj() {
+    const { canAirPlay: t } = this.$state,
+      e = !!this.C()?.airPlay?.supported;
+    t.set(e);
+  }
+  Nj() {
+    const { canGoogleCast: t, source: e } = this.$state,
+      s = Aa && !Ca && Ea(e());
+    t.set(s);
+  }
+  Oj() {
+    const { canFullscreen: t } = this.$state,
+      e = this.pd.supported || !!this.C()?.fullscreen?.supported;
+    t.set(e);
+  }
+  Pj() {
+    const { canPictureInPicture: t } = this.$state,
+      e = !!this.C()?.pictureInPicture?.supported;
+    t.set(e);
+  }
+  async "media-airplay-request"(t) {
+    try {
+      await this.Ng(t);
+    } catch {}
+  }
+  async Ng(t) {
+    try {
+      const e = this.C()?.airPlay;
+      if (!e?.supported) throw Error("No AirPlay adapter.");
+      return t && this.g.i.k("media-airplay-request", t), await e.prompt();
+    } catch (e) {
+      throw (this.g.i.ub("media-airplay-request"), e);
+    }
+  }
+  async "media-google-cast-request"(t) {
+    try {
+      await this.Og(t);
+    } catch {}
+  }
+  async Og(t) {
+    try {
+      const { canGoogleCast: e } = this.$state;
+      if (!u(e)) {
+        const i = Error("Cast not available.");
+        throw ((i.code = "CAST_NOT_AVAILABLE"), i);
+      }
+      if ((Ot("https://www.gstatic.com"), !this.qd)) {
+        const i = await import("./vidstack-BhyyJVPt.js");
+        this.qd = new i.GoogleCastLoader();
+      }
+      await this.qd.prompt(this.a),
+        t && this.g.i.k("media-google-cast-request", t);
+      const s = u(this.$state.remotePlaybackState) !== "disconnected";
+      s &&
+        this.$state.savedState.set({
+          paused: u(this.$state.paused),
+          currentTime: u(this.$state.currentTime),
+        }),
+        this.$state.remotePlaybackLoader.set(s ? this.qd : null);
+    } catch (e) {
+      throw (this.g.i.ub("media-google-cast-request"), e);
+    }
+  }
+  "media-audio-track-change-request"(t) {
+    const { logger: e, audioTracks: s } = this.a;
+    if (s.readonly) return;
+    const i = t.detail,
+      a = s[i];
+    if (a) {
+      const r = t.type;
+      this.g.i.k(r, t), (a.selected = !0);
+    }
+  }
+  async "media-enter-fullscreen-request"(t) {
+    try {
+      await this.Jg(t.detail, t);
+    } catch (e) {
+      this.Zc(e, t);
+    }
+  }
+  async "media-exit-fullscreen-request"(t) {
+    try {
+      await this.Lg(t.detail, t);
+    } catch (e) {
+      this.Zc(e, t);
+    }
+  }
+  async Qd(t) {
+    const e = u(this.$props.fullscreenOrientation),
+      s = t.detail;
+    if (!(aa(e) || e === "none" || !this.bb.supported))
+      if (s) {
+        if (this.bb.locked) return;
+        this.dispatch("media-orientation-lock-request", {
+          detail: e,
+          trigger: t,
+        });
+      } else
+        this.bb.locked &&
+          this.dispatch("media-orientation-unlock-request", { trigger: t });
+  }
+  Zc(t, e) {
+    this.Ba.V(this.createEvent("fullscreen-error", { detail: Ce(t) }));
+  }
+  async "media-orientation-lock-request"(t) {
+    const e = t.type;
+    try {
+      this.g.i.k(e, t), await this.bb.lock(t.detail);
+    } catch {
+      this.g.i.ub(e);
+    }
+  }
+  async "media-orientation-unlock-request"(t) {
+    const e = t.type;
+    try {
+      this.g.i.k(e, t), await this.bb.unlock();
+    } catch {
+      this.g.i.ub(e);
+    }
+  }
+  async "media-enter-pip-request"(t) {
+    try {
+      await this.He(t);
+    } catch (e) {
+      this.Pg(e, t);
+    }
+  }
+  async "media-exit-pip-request"(t) {
+    try {
+      await this.Ge(t);
+    } catch (e) {
+      this.Pg(e, t);
+    }
+  }
+  Pg(t, e) {
+    this.Ba.V(this.createEvent("picture-in-picture-error", { detail: Ce(t) }));
+  }
+  "media-live-edge-request"(t) {
+    const { live: e, liveEdge: s, canSeek: i } = this.$state;
+    if (!(!e() || s() || !i())) {
+      this.g.i.k("media-seek-request", t);
+      try {
+        this.Ig();
+      } catch {
+        this.g.i.ub("media-seek-request");
+      }
+    }
+  }
+  async "media-loop-request"(t) {
+    try {
+      (this.g.Ob = !0), (this.g.Bc = !0), await this.Ac(t);
+    } catch {
+      this.g.Ob = !1;
+    }
+  }
+  "media-user-loop-change-request"(t) {
+    this.$state.userPrefersLoop.set(t.detail);
+  }
+  async "media-pause-request"(t) {
+    if (!this.$state.paused())
+      try {
+        await this.Ee(t);
+      } catch {}
+  }
+  async "media-play-request"(t) {
+    if (this.$state.paused())
+      try {
+        await this.Ac(t);
+      } catch {}
+  }
+  "media-rate-change-request"(t) {
+    const { playbackRate: e, canSetPlaybackRate: s } = this.$state;
+    if (e() === t.detail || !s()) return;
+    const i = this.C();
+    i?.setPlaybackRate &&
+      (this.g.i.k("media-rate-change-request", t), i.setPlaybackRate(t.detail));
+  }
+  "media-audio-gain-change-request"(t) {
+    try {
+      this.Hg(t.detail, t);
+    } catch {}
+  }
+  "media-quality-change-request"(t) {
+    const { qualities: e, storage: s, logger: i } = this.a;
+    if (e.readonly) return;
+    this.g.i.k("media-quality-change-request", t);
+    const a = t.detail;
+    if (a < 0) e.autoSelect(t), t.isOriginTrusted && s?.setVideoQuality?.(null);
+    else {
+      const r = e[a];
+      r &&
+        ((r.selected = !0),
+        t.isOriginTrusted &&
+          s?.setVideoQuality?.({
+            id: r.id,
+            width: r.width,
+            height: r.height,
+            bitrate: r.bitrate,
+          }));
+    }
+  }
+  "media-pause-controls-request"(t) {
+    const e = t.type;
+    this.g.i.k(e, t), this.yc.pause(t);
+  }
+  "media-resume-controls-request"(t) {
+    const e = t.type;
+    this.g.i.k(e, t), this.yc.resume(t);
+  }
+  "media-seek-request"(t) {
+    const {
+        seekableStart: e,
+        seekableEnd: s,
+        ended: i,
+        canSeek: a,
+        live: r,
+        userBehindLiveEdge: o,
+        clipStartTime: h,
+      } = this.$state,
+      c = t.detail;
+    i() && (this.g.Bc = !0);
+    const d = t.type;
+    (this.g.Ja = !1), this.g.i.ub(d);
+    const g = c + h(),
+      b = Math.floor(g) === Math.floor(s()),
+      f = b ? s() : Math.min(Math.max(e() + 0.1, g), s() - 0.1);
+    !Number.isFinite(f) ||
+      !a() ||
+      (this.g.i.k(d, t),
+      this.C().setCurrentTime(f),
+      r() && t.isOriginTrusted && Math.abs(s() - f) >= 2 && o.set(!0));
+  }
+  "media-seeking-request"(t) {
+    const e = t.type;
+    this.g.i.k(e, t), this.$state.seeking.set(!0), (this.g.Ja = !0);
+  }
+  "media-start-loading"(t) {
+    if (this.$state.canLoad()) return;
+    const e = t.type;
+    this.g.i.k(e, t), this.Ba.V(this.createEvent("can-load"));
+  }
+  "media-poster-start-loading"(t) {
+    if (this.$state.canLoadPoster()) return;
+    const e = t.type;
+    this.g.i.k(e, t), this.Ba.V(this.createEvent("can-load-poster"));
+  }
+  "media-text-track-change-request"(t) {
+    const { index: e, mode: s } = t.detail,
+      i = this.a.textTracks[e];
+    if (i) {
+      const a = t.type;
+      this.g.i.k(a, t), i.setMode(s, t);
+    }
+  }
+  "media-mute-request"(t) {
+    if (this.$state.muted()) return;
+    const e = t.type;
+    this.g.i.k(e, t), this.C().setMuted(!0);
+  }
+  "media-unmute-request"(t) {
+    const { muted: e, volume: s } = this.$state;
+    if (!e()) return;
+    const i = t.type;
+    this.g.i.k(i, t),
+      this.a.$provider().setMuted(!1),
+      s() === 0 && (this.g.i.k(i, t), this.C().setVolume(0.25));
+  }
+  "media-volume-change-request"(t) {
+    const { muted: e, volume: s } = this.$state,
+      i = t.detail;
+    if (s() === i) return;
+    const a = t.type;
+    this.g.i.k(a, t),
+      this.C().setVolume(i),
+      i > 0 && e() && (this.g.i.k(a, t), this.C().setMuted(!1));
+  }
+  Qa(t, e, s) {}
+}
+function De(n, t) {
+  if (!(n && t)) throw Error("[vidstack] media not ready");
+}
+function Qs(n, t) {
+  if (!t?.supported) throw Error("[vidstack] no fullscreen support");
+}
+class en {
+  constructor() {
+    (this.Ja = !1), (this.Ob = !1), (this.Bc = !1), (this.i = new Za());
+  }
+}
+const sn = new Set([
+  "auto-play",
+  "auto-play-fail",
+  "can-load",
+  "sources-change",
+  "source-change",
+  "load-start",
+  "abort",
+  "error",
+  "loaded-metadata",
+  "loaded-data",
+  "can-play",
+  "play",
+  "play-fail",
+  "pause",
+  "playing",
+  "seeking",
+  "seeked",
+  "waiting",
+]);
+class an extends xt {
+  constructor(t, e) {
+    super(),
+      (this.g = t),
+      (this.a = e),
+      (this.u = new Map()),
+      (this.rd = !1),
+      (this.sd = !1),
+      (this.Cc = !1),
+      (this.Ke = null),
+      (this.seeking = St(
+        (s) => {
+          const { seeking: i, realCurrentTime: a, paused: r } = this.$state;
+          i.set(!0),
+            a.set(s.detail),
+            this.D("media-seeking-request", s),
+            r() && ((this.Pb = s), this.Le());
+        },
+        150,
+        { leading: !0 }
+      )),
+      (this.Le = _e(() => {
+        if (!this.Pb) return;
+        this.sd = !0;
+        const { waiting: s, playing: i } = this.$state;
+        s.set(!0), i.set(!1);
+        const a = this.createEvent("waiting", { trigger: this.Pb });
+        this.u.set("waiting", a),
+          this.dispatch(a),
+          (this.Pb = void 0),
+          (this.sd = !1);
+      }, 300));
+  }
+  onAttach(t) {
+    t.setAttribute("aria-busy", "true"),
+      this.listen("fullscreen-change", this["fullscreen-change"].bind(this)),
+      this.listen("fullscreen-error", this["fullscreen-error"].bind(this)),
+      this.listen("orientation-change", this["orientation-change"].bind(this));
+  }
+  onConnect(t) {
+    l(this.Qj.bind(this)),
+      this.Rj(),
+      this.Sj(),
+      this.Tj(),
+      this.Uj(),
+      x(this.Vj.bind(this));
+  }
+  onDestroy() {
+    const { audioTracks: t, qualities: e, textTracks: s } = this.a;
+    t[R.z](), e[R.z](), s[R.z](), this.Ie();
+  }
+  V(t) {
+    if (!this.scope) return;
+    const e = t.type;
+    ls(() => this[t.type]?.(t)),
+      sn.has(e) && this.u.set(e, t),
+      this.dispatch(t);
+  }
+  Uj() {
+    this.Cc &&
+      (requestAnimationFrame(() => {
+        this.scope && this.a.remote.play(new B("dom-connect"));
+      }),
+      (this.Cc = !1));
+  }
+  Vj() {
+    this.Cc || ((this.Cc = !this.$state.paused()), this.a.$provider()?.pause());
+  }
+  vb() {
+    this.Qg(),
+      (this.rd = !1),
+      (this.g.Bc = !1),
+      (this.g.Ob = !1),
+      (this.sd = !1),
+      (this.Pb = void 0),
+      this.u.clear();
+  }
+  D(t, e) {
+    const s = this.g.i.xe(t);
+    s && ((e.request = s), e.triggers.add(s));
+  }
+  Rj() {
+    this.Je(), this.Rg();
+    const t = this.a.textTracks;
+    p(t, "add", this.Je.bind(this)),
+      p(t, "remove", this.Je.bind(this)),
+      p(t, "mode-change", this.Rg.bind(this));
+  }
+  Sj() {
+    const t = this.a.qualities;
+    p(t, "add", this.ld.bind(this)),
+      p(t, "remove", this.ld.bind(this)),
+      p(t, "change", this.Za.bind(this)),
+      p(t, "auto-change", this.Wj.bind(this)),
+      p(t, "readonly-change", this.Xj.bind(this));
+  }
+  Tj() {
+    const t = this.a.audioTracks;
+    p(t, "add", this.Sg.bind(this)),
+      p(t, "remove", this.Sg.bind(this)),
+      p(t, "change", this.Yj.bind(this));
+  }
+  Je(t) {
+    const { textTracks: e } = this.$state;
+    e.set(this.a.textTracks.toArray()),
+      this.dispatch("text-tracks-change", { detail: e(), trigger: t });
+  }
+  Rg(t) {
+    t && this.D("media-text-track-change-request", t);
+    const e = this.a.textTracks.selected,
+      { textTrack: s } = this.$state;
+    s() !== e &&
+      (s.set(e), this.dispatch("text-track-change", { detail: e, trigger: t }));
+  }
+  Sg(t) {
+    const { audioTracks: e } = this.$state;
+    e.set(this.a.audioTracks.toArray()),
+      this.dispatch("audio-tracks-change", { detail: e(), trigger: t });
+  }
+  Yj(t) {
+    const { audioTrack: e } = this.$state;
+    e.set(this.a.audioTracks.selected),
+      t && this.D("media-audio-track-change-request", t),
+      this.dispatch("audio-track-change", { detail: e(), trigger: t });
+  }
+  ld(t) {
+    const { qualities: e } = this.$state;
+    e.set(this.a.qualities.toArray()),
+      this.dispatch("qualities-change", { detail: e(), trigger: t });
+  }
+  Za(t) {
+    const { quality: e } = this.$state;
+    e.set(this.a.qualities.selected),
+      t && this.D("media-quality-change-request", t),
+      this.dispatch("quality-change", { detail: e(), trigger: t });
+  }
+  Wj() {
+    const { qualities: t } = this.a,
+      e = t.auto;
+    this.$state.autoQuality.set(e), e || this.Ie();
+  }
+  Tg() {
+    this.Ie(),
+      (this.Ke = l(() => {
+        const { qualities: t } = this.a,
+          { mediaWidth: e, mediaHeight: s } = this.$state,
+          i = e(),
+          a = s();
+        if (i === 0 || a === 0) return;
+        let r = null,
+          o = 1 / 0;
+        for (const h of t) {
+          const c = Math.abs(h.width - i) + Math.abs(h.height - a);
+          c < o && ((o = c), (r = h));
+        }
+        r &&
+          t[R.ea](r, !0, new B("resize", { detail: { width: i, height: a } }));
+      }));
+  }
+  Ie() {
+    this.Ke?.(), (this.Ke = null);
+  }
+  Xj() {
+    this.$state.canSetQuality.set(!this.a.qualities.readonly);
+  }
+  Qj() {
+    const { canSetVolume: t, isGoogleCastConnected: e } = this.$state;
+    if (e()) {
+      t.set(!1);
+      return;
+    }
+    Ma().then(t.set);
+  }
+  "provider-change"(t) {
+    const e = this.a.$provider(),
+      s = t.detail;
+    e?.type !== s?.type &&
+      (e?.destroy?.(),
+      e?.scope?.dispose(),
+      this.a.$provider.set(t.detail),
+      e && t.detail === null && this.Ug(t));
+  }
+  "provider-loader-change"(t) {}
+  "auto-play"(t) {
+    this.$state.autoPlayError.set(null);
+  }
+  "auto-play-fail"(t) {
+    this.$state.autoPlayError.set(t.detail), this.vb();
+  }
+  "can-load"(t) {
+    this.$state.canLoad.set(!0),
+      this.u.set("can-load", t),
+      this.a.textTracks[Q.Z](),
+      this.D("media-start-loading", t);
+  }
+  "can-load-poster"(t) {
+    this.$state.canLoadPoster.set(!0),
+      this.u.set("can-load-poster", t),
+      this.D("media-poster-start-loading", t);
+  }
+  "media-type-change"(t) {
+    const e = this.u.get("source-change");
+    e && t.triggers.add(e);
+    const s = this.$state.viewType();
+    this.$state.mediaType.set(t.detail);
+    const i = this.$state.providedViewType(),
+      a = i === "unknown" ? t.detail : i;
+    s !== a &&
+      setTimeout(() => {
+        requestAnimationFrame(() => {
+          this.scope &&
+            (this.$state.inferredViewType.set(t.detail),
+            this.dispatch("view-type-change", { detail: a, trigger: t }));
+        });
+      }, 0);
+  }
+  "stream-type-change"(t) {
+    const e = this.u.get("source-change");
+    e && t.triggers.add(e);
+    const { streamType: s, inferredStreamType: i } = this.$state;
+    i.set(t.detail), (t.detail = s());
+  }
+  "rate-change"(t) {
+    const { storage: e } = this.a,
+      { canPlay: s } = this.$state;
+    this.$state.playbackRate.set(t.detail),
+      this.D("media-rate-change-request", t),
+      s() && e?.setPlaybackRate?.(t.detail);
+  }
+  "remote-playback-change"(t) {
+    const { remotePlaybackState: e, remotePlaybackType: s } = this.$state,
+      { type: i, state: a } = t.detail,
+      r = a === "connected";
+    s.set(i), e.set(a);
+    const o =
+      i === "airplay" ? "media-airplay-request" : "media-google-cast-request";
+    if (r) this.D(o, t);
+    else {
+      const h = this.g.i.rg(o);
+      h && ((t.request = h), t.triggers.add(h));
+    }
+  }
+  "sources-change"(t) {
+    const e = this.$state.sources(),
+      s = t.detail;
+    this.$state.sources.set(s), this.Zj(e, s, t);
+  }
+  Zj(t, e, s) {
+    let { qualities: i } = this.a,
+      a = !1,
+      r = !1;
+    for (const o of t)
+      if (Zt(o) && !e.some((h) => h.src === o.src)) {
+        const h = i.getBySrc(o.src);
+        h && (i[R.cc](h, s), (r = !0));
+      }
+    r && !i.length && (this.$state.savedState.set(null), i[R.z](s));
+    for (const o of e) {
+      if (!Zt(o) || i.getBySrc(o.src)) continue;
+      const h = {
+        id: o.id ?? o.height + "p",
+        bitrate: null,
+        codec: null,
+        ...o,
+        selected: !1,
+      };
+      i[R.da](h, s), (a = !0);
+    }
+    a &&
+      !i[rt.Ia] &&
+      (this.Tg(), (i[rt.Ia] = this.Tg.bind(this)), i[rt.Wa](!0, s));
+  }
+  "source-change"(t) {
+    t.isQualityChange = t.originEvent?.type === "quality-change";
+    const e = t.detail;
+    this.Ug(t, t.isQualityChange),
+      this.u.set(t.type, t),
+      this.$state.source.set(e),
+      this.el?.setAttribute("aria-busy", "true");
+  }
+  Ug(t, e = !1) {
+    const { audioTracks: s, qualities: i } = this.a;
+    if (!e) {
+      s[R.z](t), i[R.z](t), Te(this.$state, e), this.vb();
+      return;
+    }
+    Te(this.$state, e), this.vb();
+  }
+  abort(t) {
+    const e = this.u.get("source-change");
+    e && t.triggers.add(e);
+    const s = this.u.get("can-load");
+    s && !t.triggers.hasType("can-load") && t.triggers.add(s);
+  }
+  "load-start"(t) {
+    const e = this.u.get("source-change");
+    e && t.triggers.add(e);
+  }
+  error(t) {
+    this.$state.error.set(t.detail);
+    const e = this.u.get("abort");
+    e && t.triggers.add(e);
+  }
+  "loaded-metadata"(t) {
+    const e = this.u.get("load-start");
+    e && t.triggers.add(e);
+  }
+  "loaded-data"(t) {
+    const e = this.u.get("load-start");
+    e && t.triggers.add(e);
+  }
+  "can-play"(t) {
+    const e = this.u.get("loaded-metadata");
+    e && t.triggers.add(e),
+      this.Vg(t.detail),
+      this.el?.setAttribute("aria-busy", "false");
+  }
+  "can-play-through"(t) {
+    this.Vg(t.detail);
+    const e = this.u.get("can-play");
+    e && t.triggers.add(e);
+  }
+  Vg(t) {
+    const {
+      seekable: e,
+      buffered: s,
+      intrinsicDuration: i,
+      canPlay: a,
+    } = this.$state;
+    a.set(!0), s.set(t.buffered), e.set(t.seekable);
+    const r = zt(t.seekable) ?? 1 / 0;
+    i.set(r);
+  }
+  "duration-change"(t) {
+    const { live: e, intrinsicDuration: s, ended: i } = this.$state,
+      a = t.detail;
+    if (!e()) {
+      const r = Number.isNaN(a) ? 0 : a;
+      s.set(r), i() && this.Wg(t);
+    }
+  }
+  progress(t) {
+    const {
+        buffered: e,
+        bufferedEnd: s,
+        seekable: i,
+        seekableEnd: a,
+        live: r,
+        intrinsicDuration: o,
+      } = this.$state,
+      { buffered: h, seekable: c } = t.detail,
+      d = zt(h) ?? 1 / 0,
+      g = h.length !== e().length,
+      b = d > s(),
+      f = zt(c) ?? 1 / 0,
+      w = c.length !== i().length,
+      D = f > a();
+    (g || b) && e.set(h),
+      (w || D) && i.set(c),
+      r() &&
+        (o.set(f), this.dispatch("duration-change", { detail: f, trigger: t }));
+  }
+  play(t) {
+    const {
+      paused: e,
+      autoPlayError: s,
+      ended: i,
+      autoPlaying: a,
+      playsInline: r,
+      pointer: o,
+      muted: h,
+      viewType: c,
+      live: d,
+      userBehindLiveEdge: g,
+    } = this.$state;
+    if ((this._j(), !e())) {
+      t.stopImmediatePropagation();
+      return;
+    }
+    t.autoPlay = a();
+    const b = this.u.get("waiting");
+    b && t.triggers.add(b),
+      this.D("media-play-request", t),
+      this.u.set("play", t),
+      e.set(!1),
+      s.set(null),
+      t.autoPlay &&
+        (this.V(
+          this.createEvent("auto-play", { detail: { muted: h() }, trigger: t })
+        ),
+        a.set(!1)),
+      (i() || this.g.Bc) &&
+        ((this.g.Bc = !1),
+        i.set(!1),
+        this.V(this.createEvent("replay", { trigger: t }))),
+      !r() &&
+        c() === "video" &&
+        o() === "coarse" &&
+        this.a.remote.enterFullscreen("prefer-media", t),
+      d() && !g() && this.a.remote.seekToLiveEdge(t);
+  }
+  _j(t) {
+    if (!u(this.a.$provider)) return;
+    const {
+        ended: e,
+        seekableStart: s,
+        clipStartTime: i,
+        clipEndTime: a,
+        realCurrentTime: r,
+        duration: o,
+      } = this.$state,
+      h =
+        r() < i() ||
+        (a() > 0 && r() >= a()) ||
+        Math.abs(r() - o()) < 0.1 ||
+        e();
+    return (
+      h &&
+        this.dispatch("media-seek-request", {
+          detail: (i() > 0 ? 0 : s()) + 0.1,
+          trigger: t,
+        }),
+      h
+    );
+  }
+  "play-fail"(t) {
+    const { muted: e, autoPlaying: s } = this.$state,
+      i = this.u.get("play");
+    i && t.triggers.add(i), this.D("media-play-request", t);
+    const { paused: a, playing: r } = this.$state;
+    a.set(!0),
+      r.set(!1),
+      this.vb(),
+      this.u.set("play-fail", t),
+      t.autoPlay &&
+        (this.V(
+          this.createEvent("auto-play-fail", {
+            detail: { muted: e(), error: t.detail },
+            trigger: t,
+          })
+        ),
+        s.set(!1));
+  }
+  playing(t) {
+    const e = this.u.get("play"),
+      s = this.u.get("seeked");
+    e ? t.triggers.add(e) : s && t.triggers.add(s),
+      setTimeout(() => this.vb(), 0);
+    const {
+      paused: i,
+      playing: a,
+      live: r,
+      liveSyncPosition: o,
+      seekableEnd: h,
+      started: c,
+      currentTime: d,
+      seeking: g,
+      ended: b,
+    } = this.$state;
+    if ((i.set(!1), a.set(!0), g.set(!1), b.set(!1), this.g.Ob)) {
+      this.g.Ob = !1;
+      return;
+    }
+    if (r() && !c() && d() === 0) {
+      const f = o() ?? h() - 2;
+      Number.isFinite(f) && this.a.$provider().setCurrentTime(f);
+    }
+    this.started(t);
+  }
+  started(t) {
+    const { started: e } = this.$state;
+    e() || (e.set(!0), this.V(this.createEvent("started", { trigger: t })));
+  }
+  pause(t) {
+    this.el?.isConnected || (this.Cc = !0), this.D("media-pause-request", t);
+    const e = this.u.get("seeked");
+    e && t.triggers.add(e);
+    const { paused: s, playing: i } = this.$state;
+    s.set(!0),
+      i.set(!1),
+      this.rd &&
+        setTimeout(() => {
+          this.V(this.createEvent("end", { trigger: t })), (this.rd = !1);
+        }, 0),
+      this.vb();
+  }
+  "time-update"(t) {
+    if (this.g.Ob) {
+      t.stopImmediatePropagation();
+      return;
+    }
+    const {
+        realCurrentTime: e,
+        played: s,
+        waiting: i,
+        clipEndTime: a,
+      } = this.$state,
+      r = a(),
+      o = t.detail;
+    e.set(o.currentTime), s.set(o.played), i.set(!1);
+    for (const h of this.a.textTracks) h[Q.Eb](o.currentTime, t);
+    r > 0 &&
+      o.currentTime >= r &&
+      ((this.rd = !0), this.dispatch("media-pause-request", { trigger: t })),
+      this.$j();
+  }
+  Wg(t) {
+    const { duration: e, played: s } = this.$state,
+      i = vs(s()) ?? 0;
+    this.V(
+      this.createEvent("time-update", {
+        detail: { currentTime: e(), played: new $s(i, e()) },
+        trigger: t,
+      })
+    );
+  }
+  $j() {
+    const { storage: t } = this.a,
+      { canPlay: e, realCurrentTime: s } = this.$state;
+    e() && t?.setTime?.(s());
+  }
+  "audio-gain-change"(t) {
+    const { storage: e } = this.a,
+      { canPlay: s, audioGain: i } = this.$state;
+    i.set(t.detail),
+      this.D("media-audio-gain-change-request", t),
+      s() && e?.setAudioGain?.(i());
+  }
+  "volume-change"(t) {
+    const { storage: e } = this.a,
+      { volume: s, muted: i, canPlay: a } = this.$state,
+      r = t.detail;
+    s.set(r.volume),
+      i.set(r.muted || r.volume === 0),
+      this.D("media-volume-change-request", t),
+      this.D(r.muted ? "media-mute-request" : "media-unmute-request", t),
+      a() && (e?.setVolume?.(s()), e?.setMuted?.(i()));
+  }
+  seeked(t) {
+    const {
+      seeking: e,
+      currentTime: s,
+      realCurrentTime: i,
+      paused: a,
+      seekableEnd: r,
+      ended: o,
+    } = this.$state;
+    if (this.g.Ja) e.set(!0), t.stopImmediatePropagation();
+    else if (e()) {
+      const h = this.u.get("waiting");
+      h && t.triggers.add(h);
+      const c = this.u.get("seeking");
+      c && !t.triggers.has(c) && t.triggers.add(c),
+        a() && this.Qg(),
+        e.set(!1),
+        i.set(t.detail),
+        this.D("media-seek-request", t);
+      const d = t?.originEvent;
+      d?.isTrusted && !/seek/.test(d.type) && this.started(t);
+    }
+    Math.floor(s()) !== Math.floor(r()) ? o.set(!1) : this.end(t);
+  }
+  waiting(t) {
+    this.sd ||
+      this.g.Ja ||
+      (t.stopImmediatePropagation(), (this.Pb = t), this.Le());
+  }
+  end(t) {
+    const { loop: e, ended: s } = this.$state;
+    if (!(!e() && s())) {
+      if (e()) {
+        setTimeout(() => {
+          requestAnimationFrame(() => {
+            this.dispatch("media-loop-request", { trigger: t });
+          });
+        }, 10);
+        return;
+      }
+      setTimeout(() => this.lc(t), 0);
+    }
+  }
+  lc(t) {
+    const { storage: e } = this.a,
+      { paused: s, seeking: i, ended: a, duration: r } = this.$state;
+    this.Wg(t),
+      s() || this.dispatch("pause", { trigger: t }),
+      i() && this.dispatch("seeked", { detail: r(), trigger: t }),
+      a.set(!0),
+      this.vb(),
+      e?.setTime?.(r(), !0),
+      this.dispatch("ended", { trigger: t });
+  }
+  Qg() {
+    this.Le.cancel(), this.$state.waiting.set(!1);
+  }
+  "fullscreen-change"(t) {
+    const e = t.detail;
+    this.$state.fullscreen.set(e),
+      this.D(
+        e ? "media-enter-fullscreen-request" : "media-exit-fullscreen-request",
+        t
+      );
+  }
+  "fullscreen-error"(t) {
+    this.D("media-enter-fullscreen-request", t),
+      this.D("media-exit-fullscreen-request", t);
+  }
+  "orientation-change"(t) {
+    const e = t.detail.lock;
+    this.D(
+      e ? "media-orientation-lock-request" : "media-orientation-unlock-request",
+      t
+    );
+  }
+  "picture-in-picture-change"(t) {
+    const e = t.detail;
+    this.$state.pictureInPicture.set(e),
+      this.D(e ? "media-enter-pip-request" : "media-exit-pip-request", t);
+  }
+  "picture-in-picture-error"(t) {
+    this.D("media-enter-pip-request", t), this.D("media-exit-pip-request", t);
+  }
+  "title-change"(t) {
+    t.trigger &&
+      (t.stopImmediatePropagation(), this.$state.inferredTitle.set(t.detail));
+  }
+  "poster-change"(t) {
+    t.trigger &&
+      (t.stopImmediatePropagation(), this.$state.inferredPoster.set(t.detail));
+  }
+}
+class nn extends xt {
+  onSetup() {
+    this.Hb(),
+      l(this.bk.bind(this)),
+      l(this.ck.bind(this)),
+      l(this.dk.bind(this)),
+      l(this.Xd.bind(this)),
+      l(this.Ca.bind(this)),
+      l(this.ek.bind(this)),
+      l(this.fk.bind(this)),
+      l(this.gk.bind(this)),
+      l(this.hk.bind(this)),
+      l(this.ik.bind(this)),
+      l(this.Me.bind(this)),
+      l(this.jk.bind(this)),
+      l(this.kk.bind(this)),
+      l(this.td.bind(this));
+  }
+  Hb() {
+    const t = {
+        duration: "providedDuration",
+        loop: "providedLoop",
+        poster: "providedPoster",
+        streamType: "providedStreamType",
+        title: "providedTitle",
+        viewType: "providedViewType",
+      },
+      e = new Set(["currentTime", "paused", "playbackRate", "volume"]);
+    for (const s of Object.keys(this.$props))
+      e.has(s) || this.$state[t[s] ?? s]?.set(this.$props[s]());
+    this.$state.muted.set(this.$props.muted() || this.$props.volume() === 0);
+  }
+  kk() {
+    const {
+        viewType: t,
+        streamType: e,
+        title: s,
+        poster: i,
+        loop: a,
+      } = this.$props,
+      r = this.$state;
+    r.providedPoster.set(i()),
+      r.providedStreamType.set(e()),
+      r.providedViewType.set(t()),
+      r.providedTitle.set(s()),
+      r.providedLoop.set(a());
+  }
+  ak() {}
+  bk() {
+    const { artist: t, artwork: e } = this.$props;
+    this.$state.artist.set(t()), this.$state.artwork.set(e());
+  }
+  td() {
+    const { title: t } = this.$state;
+    this.dispatch("title-change", { detail: t() });
+  }
+  ck() {
+    const t = this.$props.autoPlay() || this.$props.autoplay();
+    this.$state.autoPlay.set(t),
+      this.dispatch("auto-play-change", { detail: t });
+  }
+  ik() {
+    const t = this.$state.loop();
+    this.dispatch("loop-change", { detail: t });
+  }
+  Xd() {
+    const t = this.$props.controls();
+    this.$state.controls.set(t);
+  }
+  jk() {
+    const { poster: t } = this.$state;
+    this.dispatch("poster-change", { detail: t() });
+  }
+  Ca() {
+    const t = this.$props.crossOrigin() ?? this.$props.crossorigin(),
+      e = t === !0 ? "" : t;
+    this.$state.crossOrigin.set(e);
+  }
+  ek() {
+    const { providedDuration: t } = this.$state;
+    t.set(this.$props.duration());
+  }
+  Me() {
+    const t = this.$props.playsInline() || this.$props.playsinline();
+    this.$state.playsInline.set(t),
+      this.dispatch("plays-inline-change", { detail: t });
+  }
+  dk() {
+    const { clipStartTime: t, clipEndTime: e } = this.$props;
+    this.$state.clipStartTime.set(t()), this.$state.clipEndTime.set(e());
+  }
+  fk() {
+    this.dispatch("live-change", { detail: this.$state.live() });
+  }
+  hk() {
+    this.$state.liveEdgeTolerance.set(this.$props.liveEdgeTolerance()),
+      this.$state.minLiveDVRWindow.set(this.$props.minLiveDVRWindow());
+  }
+  gk() {
+    this.dispatch("live-edge-change", { detail: this.$state.liveEdge() });
+  }
+}
+const Us = class ns extends xt {
+  constructor() {
+    super();
+  }
+  onConnect() {
+    l(this.lk.bind(this)), l(this.mk.bind(this));
+    const t = this.nk.bind(this);
+    for (const e of ns.Xg) navigator.mediaSession.setActionHandler(e, t);
+    x(this.Fa.bind(this));
+  }
+  Fa() {
+    for (const t of ns.Xg) navigator.mediaSession.setActionHandler(t, null);
+  }
+  lk() {
+    const { title: t, artist: e, artwork: s, poster: i } = this.$state;
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: t(),
+      artist: e(),
+      artwork: s() ?? [{ src: i() }],
+    });
+  }
+  mk() {
+    const { canPlay: t, paused: e } = this.$state;
+    navigator.mediaSession.playbackState = t()
+      ? e()
+        ? "paused"
+        : "playing"
+      : "none";
+  }
+  nk(t) {
+    const e = new B("media-session-action", { detail: t });
+    switch (t.action) {
+      case "play":
+        this.dispatch("media-play-request", { trigger: e });
+        break;
+      case "pause":
+        this.dispatch("media-pause-request", { trigger: e });
+        break;
+      case "seekto":
+      case "seekforward":
+      case "seekbackward":
+        this.dispatch("media-seek-request", {
+          detail: nt(t.seekTime)
+            ? t.seekTime
+            : this.$state.currentTime() + (t.seekOffset ?? 10),
+          trigger: e,
+        });
+        break;
+    }
+  }
+};
+Us.Xg = ["play", "pause", "seekforward", "seekbackward", "seekto"];
+let rn = Us,
+  te = $(!1);
+p(document, "pointerdown", () => {
+  te.set(!1);
+}),
+  p(document, "keydown", (n) => {
+    n.metaKey || n.altKey || n.ctrlKey || te.set(!0);
+  });
+class ot extends tt {
+  constructor() {
+    super(...arguments), (this.Dc = $(!1));
+  }
+  onConnect(t) {
+    l(() => {
+      if (!te()) {
+        this.Dc.set(!1),
+          ee(t, !1),
+          this.listen("pointerenter", this.Oe.bind(this)),
+          this.listen("pointerleave", this.Pe.bind(this));
+        return;
+      }
+      const e = document.activeElement === t;
+      this.Dc.set(e),
+        ee(t, e),
+        this.listen("focus", this.Ec.bind(this)),
+        this.listen("blur", this.qk.bind(this));
+    });
+  }
+  focused() {
+    return this.Dc();
+  }
+  Ec() {
+    this.Dc.set(!0), ee(this.el, !0);
+  }
+  qk() {
+    this.Dc.set(!1), ee(this.el, !1);
+  }
+  Oe() {
+    Ks(this.el, !0);
+  }
+  Pe() {
+    Ks(this.el, !1);
+  }
+}
+function ee(n, t) {
+  m(n, "data-focus", t), m(n, "data-hocus", t);
+}
+function Ks(n, t) {
+  m(n, "data-hocus", t), m(n, "data-hover", t);
+}
+var on = Object.defineProperty,
+  hn = Object.getOwnPropertyDescriptor,
+  E = (n, t, e, s) => {
+    for (
+      var i = s > 1 ? void 0 : s ? hn(t, e) : t, a = n.length - 1, r;
+      a >= 0;
+      a--
+    )
+      (r = n[a]) && (i = (s ? r(t, e, i) : r(i)) || i);
+    return s && i && on(t, e, i), i;
+  };
+const A = class ye extends v {
+  constructor() {
+    super(), (this.canPlayQueue = new Ws()), (this.Re = !1), new nn();
+    const t = {
+      player: this,
+      qualities: new Os(),
+      audioTracks: new Ls(),
+      storage: null,
+      $provider: $(null),
+      $providerSetup: $(!1),
+      $props: this.$props,
+      $state: this.$state,
+    };
+    (t.remote = this.remoteControl = new As(void 0)),
+      t.remote.setPlayer(this),
+      (t.textTracks = new _s()),
+      (t.textTracks[Q.Db] = this.$state.crossOrigin),
+      (t.textRenderers = new Ms(t)),
+      (t.ariaKeys = {}),
+      (this.a = t),
+      K(Me, t),
+      (this.orientation = new Bs()),
+      new ot(),
+      new Qa(t);
+    const e = new en();
+    (this.Ba = new an(e, t)),
+      (this.W = new tn(this.Ba, e, t)),
+      (t.delegate = new Ja(this.Ba.V.bind(this.Ba), t)),
+      typeof navigator < "u" && "mediaSession" in navigator && new rn(),
+      new Gs("load", this.startLoading.bind(this)),
+      new Gs("posterLoad", this.startLoadingPoster.bind(this));
+  }
+  get p() {
+    return this.a.$provider();
+  }
+  get vd() {
+    return this.$props;
+  }
+  onSetup() {
+    this.rk(),
+      l(this.sk.bind(this)),
+      l(this.tk.bind(this)),
+      l(this.fc.bind(this)),
+      l(this.Fc.bind(this)),
+      l(this.Qb.bind(this)),
+      l(this.Me.bind(this)),
+      l(this.Qe.bind(this));
+  }
+  onAttach(t) {
+    t.setAttribute("data-media-player", ""),
+      S(t, "tabindex", "0"),
+      S(t, "role", "region"),
+      l(this.uk.bind(this)),
+      l(this.td.bind(this)),
+      l(this.Yg.bind(this)),
+      p(t, "find-media-player", this.vk.bind(this));
+  }
+  onConnect(t) {
+    _a && m(t, "data-iphone", "");
+    const e = window.matchMedia("(pointer: coarse)");
+    this.Zg(e), (e.onchange = this.Zg.bind(this));
+    const s = new ResizeObserver(yt(this.pa.bind(this)));
+    s.observe(t),
+      l(this.pa.bind(this)),
+      this.dispatch("media-player-connect", {
+        detail: this,
+        bubbles: !0,
+        composed: !0,
+      }),
+      x(() => {
+        s.disconnect(), (e.onchange = null);
+      });
+  }
+  onDestroy() {
+    (this.a.player = null), this.canPlayQueue.z();
+  }
+  td() {
+    const t = this.$el,
+      { title: e, live: s, viewType: i, providedTitle: a } = this.$state,
+      r = s(),
+      o = na(i()),
+      h = o !== "Unknown" ? `${r ? "Live " : ""}${o}` : r ? "Live" : "Media",
+      c = e();
+    m(this.el, "aria-label", `${h} Player` + (c ? ` - ${c}` : "")),
+      t?.hasAttribute("title") && ((this.Re = !0), t?.removeAttribute("title"));
+  }
+  Yg() {
+    const t = this.orientation.landscape ? "landscape" : "portrait";
+    this.$state.orientation.set(t),
+      m(this.el, "data-orientation", t),
+      this.pa();
+  }
+  sk() {
+    this.$state.canPlay() && this.p
+      ? this.canPlayQueue.Xa()
+      : this.canPlayQueue.$();
+  }
+  rk() {
+    if (ye[Le]) {
+      this.setAttributes(ye[Le]);
+      return;
+    }
+    const t = {
+        "data-load": function () {
+          return this.$props.load();
+        },
+        "data-captions": function () {
+          const s = this.$state.textTrack();
+          return !!s && W(s);
+        },
+        "data-ios-controls": function () {
+          return this.$state.iOSControls();
+        },
+        "data-controls": function () {
+          return this.controls.showing;
+        },
+        "data-buffering": function () {
+          const { canLoad: s, canPlay: i, waiting: a } = this.$state;
+          return s() && (!i() || a());
+        },
+        "data-error": function () {
+          const { error: s } = this.$state;
+          return !!s();
+        },
+        "data-autoplay-error": function () {
+          const { autoPlayError: s } = this.$state;
+          return !!s();
+        },
+      },
+      e = {
+        autoPlay: "autoplay",
+        canAirPlay: "can-airplay",
+        canPictureInPicture: "can-pip",
+        pictureInPicture: "pip",
+        playsInline: "playsinline",
+        remotePlaybackState: "remote-state",
+        remotePlaybackType: "remote-type",
+        isAirPlayConnected: "airplay",
+        isGoogleCastConnected: "google-cast",
+      };
+    for (const s of Xa) {
+      const i = "data-" + (e[s] ?? ra(s));
+      t[i] = function () {
+        return this.$state[s]();
+      };
+    }
+    delete t.title, (ye[Le] = t), this.setAttributes(t);
+  }
+  vk(t) {
+    t.detail(this);
+  }
+  pa() {
+    if (!this.el) return;
+    const t = this.el.clientWidth,
+      e = this.el.clientHeight;
+    this.$state.width.set(t),
+      this.$state.height.set(e),
+      st(this.el, "--player-width", 100 + "%"),
+      st(this.el, "--player-height", 100 + "%");
+  }
+  Zg(t) {
+    const e = t.matches ? "coarse" : "fine";
+    m(this.el, "data-pointer", e), this.$state.pointer.set(e), this.pa();
+  }
+  get provider() {
+    return this.p;
+  }
+  get controls() {
+    return this.W.yc;
+  }
+  set controls(t) {
+    this.vd.controls.set(t);
+  }
+  get title() {
+    return u(this.$state.providedTitle);
+  }
+  set title(t) {
+    if (this.Re) {
+      this.Re = !1;
+      return;
+    }
+    this.$state.providedTitle.set(t);
+  }
+  get qualities() {
+    return this.a.qualities;
+  }
+  get audioTracks() {
+    return this.a.audioTracks;
+  }
+  get textTracks() {
+    return this.a.textTracks;
+  }
+  get textRenderers() {
+    return this.a.textRenderers;
+  }
+  get duration() {
+    return this.$state.duration();
+  }
+  set duration(t) {
+    this.vd.duration.set(t);
+  }
+  get paused() {
+    return u(this.$state.paused);
+  }
+  set paused(t) {
+    this._g(t);
+  }
+  fc() {
+    this._g(this.$props.paused());
+  }
+  _g(t) {
+    t
+      ? this.canPlayQueue.k("paused", () => this.W.Ee())
+      : this.canPlayQueue.k("paused", () => this.W.Ac());
+  }
+  get muted() {
+    return u(this.$state.muted);
+  }
+  set muted(t) {
+    this.vd.muted.set(t);
+  }
+  tk() {
+    this.wk(this.$props.muted());
+  }
+  wk(t) {
+    this.canPlayQueue.k("muted", () => {
+      this.p && this.p.setMuted(t);
+    });
+  }
+  get currentTime() {
+    return u(this.$state.currentTime);
+  }
+  set currentTime(t) {
+    this.$g(t);
+  }
+  Qb() {
+    this.$g(this.$props.currentTime());
+  }
+  $g(t) {
+    this.canPlayQueue.k("currentTime", () => {
+      const {
+        currentTime: e,
+        clipStartTime: s,
+        seekableStart: i,
+        seekableEnd: a,
+      } = this.$state;
+      t !== u(e) &&
+        u(() => {
+          if (!this.p) return;
+          const r = t + s(),
+            o = Math.floor(r) === Math.floor(a()),
+            h = o ? a() : Math.min(Math.max(i() + 0.1, r), a() - 0.1);
+          Number.isFinite(h) && this.p.setCurrentTime(h);
+        });
+    });
+  }
+  get volume() {
+    return u(this.$state.volume);
+  }
+  set volume(t) {
+    this.vd.volume.set(t);
+  }
+  Fc() {
+    this.xk(this.$props.volume());
+  }
+  xk(t) {
+    const e = Ee(0, t, 1);
+    this.canPlayQueue.k("volume", () => {
+      this.p && this.p.setVolume(e);
+    });
+  }
+  get playbackRate() {
+    return u(this.$state.playbackRate);
+  }
+  set playbackRate(t) {
+    this.ah(t);
+  }
+  Qe() {
+    this.ah(this.$props.playbackRate());
+  }
+  ah(t) {
+    this.canPlayQueue.k("rate", () => {
+      this.p && this.p.setPlaybackRate?.(t);
+    });
+  }
+  Me() {
+    this.yk(this.$props.playsInline());
+  }
+  yk(t) {
+    this.canPlayQueue.k("playsinline", () => {
+      this.p && this.p.setPlaysInline?.(t);
+    });
+  }
+  uk() {
+    let t = this.$props.storage(),
+      e = P(t) ? new Es() : t;
+    if (e?.onChange) {
+      const { source: s } = this.$state,
+        i = P(t) ? t : this.el?.id,
+        a = it(this.zk.bind(this));
+      l(() => e.onChange(s(), a(), i || void 0));
+    }
+    (this.a.storage = e),
+      this.a.textTracks.setStorage(e),
+      x(() => {
+        e?.onDestroy?.(),
+          (this.a.storage = null),
+          this.a.textTracks.setStorage(null);
+      });
+  }
+  zk() {
+    const { clipStartTime: t, clipEndTime: e } = this.$props,
+      { source: s } = this.$state,
+      i = s();
+    return i.src ? `${i.src}:${t()}:${e()}` : null;
+  }
+  async play(t) {
+    return this.W.Ac(t);
+  }
+  async pause(t) {
+    return this.W.Ee(t);
+  }
+  async enterFullscreen(t, e) {
+    return this.W.Jg(t, e);
+  }
+  async exitFullscreen(t, e) {
+    return this.W.Lg(t, e);
+  }
+  enterPictureInPicture(t) {
+    return this.W.He(t);
+  }
+  exitPictureInPicture(t) {
+    return this.W.Ge(t);
+  }
+  seekToLiveEdge(t) {
+    this.W.Ig(t);
+  }
+  startLoading(t) {
+    this.a.delegate.c("can-load", void 0, t);
+  }
+  startLoadingPoster(t) {
+    this.a.delegate.c("can-load-poster", void 0, t);
+  }
+  requestAirPlay(t) {
+    return this.W.Ng(t);
+  }
+  requestGoogleCast(t) {
+    return this.W.Og(t);
+  }
+  setAudioGain(t, e) {
+    return this.W.Hg(t, e);
+  }
+  destroy() {
+    super.destroy(), this.a.remote.setPlayer(null), this.dispatch("destroy");
+  }
+};
+(A.props = Ya),
+  (A.state = Pe),
+  E([k], A.prototype, "canPlayQueue", 2),
+  E([k], A.prototype, "remoteControl", 2),
+  E([k], A.prototype, "provider", 1),
+  E([k], A.prototype, "controls", 1),
+  E([k], A.prototype, "orientation", 2),
+  E([k], A.prototype, "title", 1),
+  E([k], A.prototype, "qualities", 1),
+  E([k], A.prototype, "audioTracks", 1),
+  E([k], A.prototype, "textTracks", 1),
+  E([k], A.prototype, "textRenderers", 1),
+  E([k], A.prototype, "duration", 1),
+  E([k], A.prototype, "paused", 1),
+  E([k], A.prototype, "muted", 1),
+  E([k], A.prototype, "currentTime", 1),
+  E([k], A.prototype, "volume", 1),
+  E([k], A.prototype, "playbackRate", 1),
+  E([I], A.prototype, "play", 1),
+  E([I], A.prototype, "pause", 1),
+  E([I], A.prototype, "enterFullscreen", 1),
+  E([I], A.prototype, "exitFullscreen", 1),
+  E([I], A.prototype, "enterPictureInPicture", 1),
+  E([I], A.prototype, "exitPictureInPicture", 1),
+  E([I], A.prototype, "seekToLiveEdge", 1),
+  E([I], A.prototype, "startLoading", 1),
+  E([I], A.prototype, "startLoadingPoster", 1),
+  E([I], A.prototype, "requestAirPlay", 1),
+  E([I], A.prototype, "requestGoogleCast", 1),
+  E([I], A.prototype, "setAudioGain", 1);
+let ln = A;
+class cn {
+  constructor() {
+    this.name = "audio";
+  }
+  canPlay(t) {
+    return qa(t) ? !P(t.src) || t.type === "?" || La(this.target, t.type) : !1;
+  }
+  mediaType() {
+    return "audio";
+  }
+  async load(t) {
+    return new (
+      await import(
+        "https://cdn.jsdelivr.net/npm/@vidstack/cdn@1.11.21/providers/vidstack-audio-QSw1Y7VI.js"
+      )
+    ).AudioProvider(this.target, t);
+  }
+}
+class je {
+  constructor() {
+    this.name = "video";
+  }
+  canPlay(t) {
+    return Oa(t) ? !P(t.src) || t.type === "?" || xs(this.target, t.type) : !1;
+  }
+  mediaType() {
+    return "video";
+  }
+  async load(t) {
+    return new (
+      await import(
+        "https://cdn.jsdelivr.net/npm/@vidstack/cdn@1.11.21/providers/vidstack-video-DStC29t_.js"
+      )
+    ).VideoProvider(this.target, t);
+  }
+}
+const Xs = class ea extends je {
+  constructor() {
+    super(...arguments), (this.name = "dash");
+  }
+  canPlay(t) {
+    return ea.supported && Se(t);
+  }
+  async load(t) {
+    return new (
+      await import(
+        "https://cdn.jsdelivr.net/npm/@vidstack/cdn@1.11.21/providers/vidstack-dash-DijLJ0XR.js"
+      )
+    ).DASHProvider(this.target, t);
+  }
+};
+Xs.supported = Ia();
+let dn = Xs;
+const Ys = class sa extends je {
+  constructor() {
+    super(...arguments), (this.name = "hls");
+  }
+  canPlay(t) {
+    return sa.supported && Ae(t);
+  }
+  async load(t) {
+    return new (
+      await import(
+        "https://cdn.jsdelivr.net/npm/@vidstack/cdn@1.11.21/providers/vidstack-hls-B5TucNJm.js"
+      )
+    ).HLSProvider(this.target, t);
+  }
+};
+Ys.supported = Ss();
+let un = Ys;
+class pn {
+  constructor() {
+    this.name = "vimeo";
+  }
+  preconnect() {
+    const t = [
+      "https://i.vimeocdn.com",
+      "https://f.vimeocdn.com",
+      "https://fresnel.vimeocdn.com",
+    ];
+    for (const e of t) Ot(e);
+  }
+  canPlay(t) {
+    return P(t.src) && t.type === "video/vimeo";
+  }
+  mediaType() {
+    return "video";
+  }
+  async load(t) {
+    return new (
+      await import(
+        "https://cdn.jsdelivr.net/npm/@vidstack/cdn@1.11.21/providers/vidstack-vimeo-jXXj_oNd.js"
+      )
+    ).VimeoProvider(this.target, t);
+  }
+  async loadPoster(t, e, s) {
+    const { resolveVimeoVideoId: i, getVimeoVideoInfo: a } = await import(
+      "https://cdn.jsdelivr.net/npm/@vidstack/cdn@1.11.21/chunks/vidstack-CkRBgWXZ.js"
+    );
+    if (!P(t.src)) return null;
+    const { videoId: r } = i(t.src);
+    return r ? a(r, s).then((o) => (o ? o.poster : null)) : null;
+  }
+}
+class mn {
+  constructor() {
+    this.name = "youtube";
+  }
+  preconnect() {
+    const t = [
+      "https://www.google.com",
+      "https://i.ytimg.com",
+      "https://googleads.g.doubleclick.net",
+      "https://static.doubleclick.net",
+    ];
+    for (const e of t) Ot(e);
+  }
+  canPlay(t) {
+    return P(t.src) && t.type === "video/youtube";
+  }
+  mediaType() {
+    return "video";
+  }
+  async load(t) {
+    return new (
+      await import(
+        "https://cdn.jsdelivr.net/npm/@vidstack/cdn@1.11.21/providers/vidstack-youtube-Dsh6YT0E.js"
+      )
+    ).YouTubeProvider(this.target, t);
+  }
+  async loadPoster(t, e, s) {
+    const { findYouTubePoster: i, resolveYouTubeVideoId: a } = await import(
+        "https://cdn.jsdelivr.net/npm/@vidstack/cdn@1.11.21/chunks/vidstack-BPxi4x2R.js"
+      ),
+      r = P(t.src) && a(t.src);
+    return r ? i(r, s) : null;
+  }
+}
+function gn(n, t) {
+  return fetch(n, t)
+    .then((e) => e.text())
+    .then((e) => (/type="static"/.test(e) ? "on-demand" : "live"));
+}
+function Js(n, t) {
+  return fetch(n, t)
+    .then((e) => e.text())
+    .then((e) => {
+      const s = bn(e);
+      if (s) return Js(/^https?:/.test(s) ? s : new URL(s, n).href, t);
+      const i = /EXT-X-PLAYLIST-TYPE:\s*VOD/.test(e) ? "on-demand" : "live";
+      return i === "live" &&
+        fn(e) >= 10 &&
+        (/#EXT-X-DVR-ENABLED:\s*true/.test(e) ||
+          e.includes("#EXT-X-DISCONTINUITY"))
+        ? "live:dvr"
+        : i;
+    });
+}
+function bn(n) {
+  const t = n.match(/#EXT-X-STREAM-INF:[^\n]+(\n[^\n]+)*/g);
+  return t
+    ? t[0]
+        .split(
+          `
+`
+        )[1]
+        .trim()
+    : null;
+}
+function fn(n) {
+  const t = n.split(`
+`);
+  for (const e of t)
+    if (e.startsWith("#EXT-X-TARGETDURATION")) {
+      const s = parseFloat(e.split(":")[1]);
+      if (!isNaN(s)) return s;
+    }
+  return -1;
+}
+const He = new Map();
+class yn {
+  constructor(t, e, s, i = []) {
+    (this.wd = t), (this.a = e), (this.X = s), (this.Se = !1);
+    const a = new dn(),
+      r = new un(),
+      o = new je(),
+      h = new cn(),
+      c = new mn(),
+      d = new pn(),
+      g = [c, d];
+    this.Te = it(() => {
+      const f = e.$state.remotePlaybackLoader(),
+        w = e.$props.preferNativeHLS()
+          ? [o, h, a, r, ...g, ...i]
+          : [r, o, h, a, ...g, ...i];
+      return f ? [f, ...w] : w;
+    });
+    const { $state: b } = e;
+    b.sources.set(zs(e.$props.src()));
+    for (const f of b.sources()) {
+      const w = this.Te().find((H) => H.canPlay(f));
+      if (!w) continue;
+      const D = w.mediaType(f);
+      this.a.$state.source.set(f),
+        this.a.$state.mediaType.set(D),
+        this.a.$state.inferredViewType.set(D),
+        this.X.set(w),
+        (this.Se = !0);
+    }
+  }
+  get c() {
+    return this.a.delegate.c;
+  }
+  connect() {
+    const t = this.X();
+    this.Se && (this.bh(this.a.$state.source(), t), this.ch(t), (this.Se = !1)),
+      l(this.Ak.bind(this)),
+      l(this.Bk.bind(this)),
+      l(this.Ck.bind(this)),
+      l(this.Dk.bind(this)),
+      l(this.Ek.bind(this));
+  }
+  Ak() {
+    this.c("sources-change", [...zs(this.a.$props.src()), ...this.wd()]);
+  }
+  Bk() {
+    const { $state: t } = this.a,
+      e = t.sources(),
+      s = u(t.source),
+      i = this.dh(s, e);
+    if (e[0]?.src && !i.src && !i.type) {
+      const { crossOrigin: a } = t,
+        r = Yt(a()),
+        o = new AbortController();
+      return (
+        Promise.all(
+          e.map((h) =>
+            P(h.src) && h.type === "?"
+              ? fetch(h.src, {
+                  method: "HEAD",
+                  credentials: r,
+                  signal: o.signal,
+                })
+                  .then(
+                    (c) => (
+                      (h.type = c.headers.get("content-type") || "??"),
+                      He.set(h.src, h.type),
+                      h
+                    )
+                  )
+                  .catch(() => h)
+              : h
+          )
+        ).then((h) => {
+          o.signal.aborted || (this.dh(u(t.source), h), ft());
+        }),
+        () => o.abort()
+      );
+    }
+    ft();
+  }
+  dh(t, e) {
+    let s = { src: "", type: "" },
+      i = null,
+      a = new B("sources-change", { detail: { sources: e } }),
+      r = this.Te(),
+      {
+        started: o,
+        paused: h,
+        currentTime: c,
+        quality: d,
+        savedState: g,
+      } = this.a.$state;
+    for (const b of e) {
+      const f = r.find((w) => w.canPlay(b));
+      if (f) {
+        (s = b), (i = f);
+        break;
+      }
+    }
+    if (Zt(s)) {
+      const b = d(),
+        f = e.find((w) => w.src === b?.src);
+      u(o) ? g.set({ paused: u(h), currentTime: u(c) }) : g.set(null),
+        f &&
+          ((s = f), (a = new B("quality-change", { detail: { quality: b } })));
+    }
+    return ti(t, s) || this.bh(s, i, a), i !== u(this.X) && this.ch(i, a), s;
+  }
+  bh(t, e, s) {
+    this.c("source-change", t, s),
+      this.c("media-type-change", e?.mediaType(t) || "unknown", s);
+  }
+  ch(t, e) {
+    this.a.$providerSetup.set(!1),
+      this.c("provider-change", null, e),
+      t && u(() => t.preconnect?.(this.a)),
+      this.X.set(t),
+      this.c("provider-loader-change", t, e);
+  }
+  Ck() {
+    const t = this.a.$provider();
+    if (!(!t || u(this.a.$providerSetup))) {
+      if (this.a.$state.canLoad()) {
+        Ut(() => t.setup(), t.scope), this.a.$providerSetup.set(!0);
+        return;
+      }
+      u(() => t.preconnect?.());
+    }
+  }
+  Dk() {
+    if (!this.a.$providerSetup()) return;
+    const t = this.a.$provider(),
+      e = this.a.$state.source(),
+      s = u(this.a.$state.crossOrigin),
+      i = u(this.a.$props.preferNativeHLS);
+    if (!ti(t?.currentSrc, e)) {
+      if (this.a.$state.canLoad()) {
+        const a = new AbortController();
+        return (
+          Ae(e)
+            ? (i || !Ss()) &&
+              Js(e.src, { credentials: Yt(s), signal: a.signal })
+                .then((r) => {
+                  this.c("stream-type-change", r);
+                })
+                .catch(ds)
+            : Se(e)
+            ? gn(e.src, { credentials: Yt(s), signal: a.signal })
+                .then((r) => {
+                  this.c("stream-type-change", r);
+                })
+                .catch(ds)
+            : this.c("stream-type-change", "on-demand"),
+          u(() => {
+            const r = u(this.a.$state.preload);
+            return t?.loadSource(e, r).catch((o) => {});
+          }),
+          () => a.abort()
+        );
+      }
+      try {
+        P(e.src) && Ot(new URL(e.src).origin);
+      } catch {}
+    }
+  }
+  Ek() {
+    const t = this.X(),
+      { providedPoster: e, source: s, canLoadPoster: i } = this.a.$state;
+    if (!t || !t.loadPoster || !s() || !i() || e()) return;
+    const a = new AbortController(),
+      r = new B("source-change", { detail: s });
+    return (
+      t
+        .loadPoster(s(), this.a, a)
+        .then((o) => {
+          this.c("poster-change", o || "", r);
+        })
+        .catch(() => {
+          this.c("poster-change", "", r);
+        }),
+      () => {
+        a.abort();
+      }
+    );
+  }
+}
+function zs(n) {
+  return (et(n) ? n : [n])
+    .map((t) =>
+      P(t) ? { src: t, type: Zs(t) } : { ...t, type: Zs(t.src, t.type) }
+    )
+    .sort((t) => (t.type === "?" ? 1 : -1));
+}
+function Zs(n, t) {
+  return P(t) && t.length
+    ? t
+    : P(n) && He.has(n)
+    ? He.get(n)
+    : !t && Ae({ src: n, type: "" })
+    ? "application/x-mpegurl"
+    : !t && Se({ src: n, type: "" })
+    ? "application/dash+xml"
+    : !P(n) || n.startsWith("blob:")
+    ? "video/object"
+    : n.includes("youtube") || n.includes("youtu.be")
+    ? "video/youtube"
+    : n.includes("vimeo") &&
+      !n.includes("progressive_redirect") &&
+      !n.includes(".m3u8")
+    ? "video/vimeo"
+    : "?";
+}
+function ti(n, t) {
+  return n?.src === t?.src && n?.type === t?.type;
+}
+class vn {
+  constructor(t, e) {
+    (this.xd = t), (this.a = e), (this.eh = []), l(this.Fk.bind(this));
+  }
+  Fk() {
+    const t = this.xd();
+    for (const e of this.eh)
+      if (!t.some((s) => s.id === e.id)) {
+        const s = e.id && this.a.textTracks.getById(e.id);
+        s && this.a.textTracks.remove(s);
+      }
+    for (const e of t) {
+      const s = e.id || Lt.createId(e);
+      this.a.textTracks.getById(s) || ((e.id = s), this.a.textTracks.add(e));
+    }
+    this.eh = t;
+  }
+}
+var $n = Object.defineProperty,
+  kn = Object.getOwnPropertyDescriptor,
+  wn = (n, t, e, s) => {
+    for (
+      var i = s > 1 ? void 0 : s ? kn(t, e) : t, a = n.length - 1, r;
+      a >= 0;
+      a--
+    )
+      (r = n[a]) && (i = (s ? r(t, e, i) : r(i)) || i);
+    return s && i && $n(t, e, i), i;
+  };
+class se extends v {
+  constructor() {
+    super(...arguments),
+      (this.wd = $([])),
+      (this.xd = $([])),
+      (this.X = null),
+      (this.Ue = -1);
+  }
+  onSetup() {
+    (this.a = y()),
+      (this.fh = new yn(
+        this.wd,
+        this.a,
+        this.$state.loader,
+        this.$props.loaders()
+      ));
+  }
+  onAttach(t) {
+    t.setAttribute("data-media-provider", "");
+  }
+  onConnect(t) {
+    this.fh.connect(), new vn(this.xd, this.a);
+    const e = new ResizeObserver(yt(this.pa.bind(this)));
+    e.observe(t);
+    const s = new MutationObserver(this.Gc.bind(this));
+    s.observe(t, { attributes: !0, childList: !0 }),
+      this.pa(),
+      this.Gc(),
+      x(() => {
+        e.disconnect(), s.disconnect();
+      });
+  }
+  load(t) {
+    window.cancelAnimationFrame(this.Ue),
+      (this.Ue = requestAnimationFrame(() => this.Gk(t))),
+      x(() => {
+        window.cancelAnimationFrame(this.Ue);
+      });
+  }
+  Gk(t) {
+    if (!this.scope) return;
+    const e = this.$state.loader(),
+      { $provider: s } = this.a;
+    (this.X === e && e?.target === t && u(s)) ||
+      (this.gh(),
+      (this.X = e),
+      e && (e.target = t || null),
+      !(!e || !t) &&
+        e.load(this.a).then((i) => {
+          this.scope &&
+            u(this.$state.loader) === e &&
+            this.a.delegate.c("provider-change", i);
+        }));
+  }
+  onDestroy() {
+    (this.X = null), this.gh();
+  }
+  gh() {
+    this.a.delegate.c("provider-change", null);
+  }
+  pa() {
+    if (!this.el) return;
+    const { player: t, $state: e } = this.a,
+      s = this.el.offsetWidth,
+      i = this.el.offsetHeight;
+    t &&
+      (e.mediaWidth.set(s),
+      e.mediaHeight.set(i),
+      t.el &&
+        (st(t.el, "--media-width", 100 + "%"),
+        st(t.el, "--media-height", 100 + "%")));
+  }
+  Gc() {
+    const t = [],
+      e = [],
+      s = this.el.children;
+    for (const i of s)
+      if (!i.hasAttribute("data-vds")) {
+        if (i instanceof HTMLSourceElement) {
+          const a = { id: i.id, src: i.src, type: i.type };
+          for (const r of [
+            "id",
+            "src",
+            "width",
+            "height",
+            "bitrate",
+            "codec",
+          ]) {
+            const o = i.getAttribute(`data-${r}`);
+            P(o) && (a[r] = /id|src|codec/.test(r) ? o : Number(o));
+          }
+          t.push(a);
+        } else if (i instanceof HTMLTrackElement) {
+          const a = {
+            src: i.src,
+            kind: i.track.kind,
+            language: i.srclang,
+            label: i.label,
+            default: i.default,
+            type: i.getAttribute("data-type"),
+          };
+          e.push({ id: i.id || Lt.createId(a), ...a });
+        }
+      }
+    this.wd.set(t), this.xd.set(e), ft();
+  }
+}
+(se.props = { loaders: [] }),
+  (se.state = new wt({ loader: null })),
+  wn([I], se.prototype, "load", 1);
+function Re(n, t) {
+  const e = String(n),
+    s = e.length;
+  if (s < t) {
+    const i = t - s;
+    return `${"0".repeat(i)}${n}`;
+  }
+  return e;
+}
+function ei(n) {
+  const t = Math.trunc(n / 3600),
+    e = Math.trunc((n % 3600) / 60),
+    s = Math.trunc(n % 60),
+    i = Number((n - Math.trunc(n)).toPrecision(3));
+  return { hours: t, minutes: e, seconds: s, fraction: i };
+}
+function ie(
+  n,
+  { padHrs: t = null, padMins: e = null, showHrs: s = !1, showMs: i = !1 } = {}
+) {
+  const { hours: a, minutes: r, seconds: o, fraction: h } = ei(n),
+    c = t ? Re(a, 2) : a,
+    d = e || (Tt(e) && n >= 3600) ? Re(r, 2) : r,
+    g = Re(o, 2),
+    b = i && h > 0 ? `.${String(h).replace(/^0?\./, "")}` : "",
+    f = `${d}:${g}${b}`;
+  return a > 0 || s ? `${c}:${f}` : f;
+}
+function ae(n) {
+  const t = [],
+    { hours: e, minutes: s, seconds: i } = ei(n);
+  return (
+    e > 0 && t.push(`${e} hour`),
+    s > 0 && t.push(`${s} min`),
+    (i > 0 || t.length === 0) && t.push(`${i} sec`),
+    t.join(" ")
+  );
+}
+class si extends v {
+  constructor() {
+    super(...arguments), (this.Ve = !1), (this.Hc = -1), (this.Xe = -1);
+  }
+  onSetup() {
+    this.a = y();
+  }
+  onAttach(t) {
+    t.style.display = "contents";
+  }
+  onConnect(t) {
+    t.setAttribute("data-media-announcer", ""),
+      S(t, "role", "status"),
+      S(t, "aria-live", "polite");
+    const { busy: e } = this.$state;
+    this.setAttributes({ "aria-busy": () => (e() ? "true" : null) }),
+      (this.Ve = !0),
+      l(this.fc.bind(this)),
+      l(this.Fc.bind(this)),
+      l(this.Hk.bind(this)),
+      l(this.Ik.bind(this)),
+      l(this.Jk.bind(this)),
+      l(this.Kk.bind(this)),
+      l(this.Lk.bind(this)),
+      ft(),
+      (this.Ve = !1);
+  }
+  fc() {
+    const { paused: t } = this.a.$state;
+    this.Rb(t() ? "Pause" : "Play");
+  }
+  Ik() {
+    const { fullscreen: t } = this.a.$state;
+    this.Rb(t() ? "Enter Fullscreen" : "Exit Fullscreen");
+  }
+  Jk() {
+    const { pictureInPicture: t } = this.a.$state;
+    this.Rb(t() ? "Enter PiP" : "Exit PiP");
+  }
+  Hk() {
+    const { textTrack: t } = this.a.$state;
+    this.Rb(t() ? "Closed-Captions On" : "Closed-Captions Off");
+  }
+  Fc() {
+    const { muted: t, volume: e, audioGain: s } = this.a.$state;
+    this.Rb(
+      t() || e() === 0
+        ? "Mute"
+        : `${Math.round(e() * (s() ?? 1) * 100)}% ${this.We("Volume")}`
+    );
+  }
+  Kk() {
+    const { seeking: t, currentTime: e } = this.a.$state,
+      s = t();
+    this.Hc > 0
+      ? (window.clearTimeout(this.Xe),
+        (this.Xe = window.setTimeout(() => {
+          const i = u(e),
+            a = Math.abs(i - this.Hc);
+          if (a >= 1) {
+            const r = i >= this.Hc,
+              o = ae(a);
+            this.Rb(`${this.We(r ? "Seek Forward" : "Seek Backward")} ${o}`);
+          }
+          (this.Hc = -1), (this.Xe = -1);
+        }, 300)))
+      : s && (this.Hc = u(e));
+  }
+  We(t) {
+    const { translations: e } = this.$props;
+    return e?.()?.[t || ""] ?? t;
+  }
+  Lk() {
+    const { label: t, busy: e } = this.$state,
+      s = this.We(t());
+    if (this.Ve) return;
+    e.set(!0);
+    const i = window.setTimeout(() => void e.set(!1), 150);
+    return (
+      this.el && m(this.el, "aria-label", s),
+      P(s) && this.dispatch("change", { detail: s }),
+      () => window.clearTimeout(i)
+    );
+  }
+  Rb(t) {
+    const { label: e } = this.$state;
+    e.set(t);
+  }
+}
+(si.props = { translations: null }),
+  (si.state = new wt({ label: null, busy: !1 }));
+class Tn extends v {
+  onSetup() {
+    (this.a = y()), l(this.Mk.bind(this));
+  }
+  onAttach(t) {
+    const { pictureInPicture: e, fullscreen: s } = this.a.$state;
+    st(t, "pointer-events", "none"),
+      S(t, "role", "group"),
+      this.setAttributes({
+        "data-visible": this.hh.bind(this),
+        "data-fullscreen": s,
+        "data-pip": e,
+      }),
+      l(() => {
+        this.dispatch("change", { detail: this.hh() });
+      }),
+      l(this.Nk.bind(this)),
+      l(() => {
+        const i = s();
+        for (const a of ["top", "right", "bottom", "left"])
+          st(t, `padding-${a}`, i && `env(safe-area-inset-${a})`);
+      });
+  }
+  Nk() {
+    if (!this.el) return;
+    const { nativeControls: t } = this.a.$state,
+      e = t();
+    m(this.el, "aria-hidden", e ? "true" : null),
+      st(this.el, "display", e ? "none" : null);
+  }
+  Mk() {
+    const { controls: t } = this.a.player,
+      { hideDelay: e, hideOnMouseLeave: s } = this.$props;
+    (t.defaultDelay = e() === 2e3 ? this.a.$props.controlsDelay() : e()),
+      (t.hideOnMouseLeave = s());
+  }
+  hh() {
+    const { controlsVisible: t } = this.a.$state;
+    return t();
+  }
+}
+Tn.props = { hideDelay: 2e3, hideOnMouseLeave: !1 };
+class ii extends tt {
+  constructor(t) {
+    super(),
+      (this.j = t),
+      (this.zd = -1),
+      (this.Ad = -1),
+      (this.wb = null),
+      l(this.Ok.bind(this));
+  }
+  onDestroy() {
+    this.wb?.(), (this.wb = null);
+  }
+  Ok() {
+    const t = this.j.M();
+    if (!t) {
+      this.hide();
+      return;
+    }
+    const e = this.show.bind(this),
+      s = this.hide.bind(this);
+    this.j.yd(t, e, s);
+  }
+  show(t) {
+    this.Ye(),
+      window.cancelAnimationFrame(this.Ad),
+      (this.Ad = -1),
+      this.wb?.(),
+      (this.wb = null),
+      (this.zd = window.setTimeout(() => {
+        this.zd = -1;
+        const e = this.j.q();
+        e && e.style.removeProperty("display"), u(() => this.j.E(!0, t));
+      }, this.j.ih?.() ?? 0));
+  }
+  hide(t) {
+    this.Ye(),
+      u(() => this.j.E(!1, t)),
+      (this.Ad = requestAnimationFrame(() => {
+        this.Ye(), (this.Ad = -1);
+        const e = this.j.q();
+        if (e) {
+          const s = () => {
+            (e.style.display = "none"), (this.wb = null);
+          };
+          if (ka(e)) {
+            this.wb?.();
+            const i = p(e, "animationend", s, { once: !0 });
+            this.wb = i;
+          } else s();
+        }
+      }));
+  }
+  Ye() {
+    window.clearTimeout(this.zd), (this.zd = -1);
+  }
+}
+const ne = pt();
+let Pn = 0;
+class xn extends v {
+  constructor() {
+    super(),
+      (this.ya = `media-tooltip-${++Pn}`),
+      (this.M = $(null)),
+      (this.q = $(null)),
+      new ot();
+    const { showDelay: t } = this.$props;
+    new ii({
+      M: this.M,
+      q: this.q,
+      ih: t,
+      yd(e, s, i) {
+        p(e, "touchstart", (a) => a.preventDefault(), { passive: !1 }),
+          l(() => {
+            te() && p(e, "focus", s), p(e, "blur", i);
+          }),
+          p(e, "mouseenter", s),
+          p(e, "mouseleave", i);
+      },
+      E: this.Pk.bind(this),
+    });
+  }
+  onAttach(t) {
+    t.style.setProperty("display", "contents");
+  }
+  onSetup() {
+    K(ne, {
+      M: this.M,
+      q: this.q,
+      Ze: this.Ze.bind(this),
+      _e: this._e.bind(this),
+      $e: this.$e.bind(this),
+      af: this.af.bind(this),
+    });
+  }
+  Ze(t) {
+    this.M.set(t);
+    let e = t.getAttribute("data-media-tooltip");
+    e && this.el?.setAttribute(`data-media-${e}-tooltip`, ""),
+      m(t, "data-describedby", this.ya);
+  }
+  _e(t) {
+    t.removeAttribute("data-describedby"),
+      t.removeAttribute("aria-describedby"),
+      this.M.set(null);
+  }
+  $e(t) {
+    t.setAttribute("id", this.ya),
+      (t.style.display = "none"),
+      S(t, "role", "tooltip"),
+      this.q.set(t);
+  }
+  af(t) {
+    t.removeAttribute("id"), t.removeAttribute("role"), this.q.set(null);
+  }
+  Pk(t) {
+    const e = this.M(),
+      s = this.q();
+    e && m(e, "aria-describedby", t ? this.ya : null);
+    for (const i of [this.el, e, s]) i && m(i, "data-visible", t);
+  }
+}
+xn.props = { showDelay: 700 };
+class Sn extends v {
+  constructor() {
+    super(), new ot();
+    const { placement: t } = this.$props;
+    this.setAttributes({ "data-placement": t });
+  }
+  onAttach(t) {
+    this.xb(t),
+      Object.assign(t.style, {
+        position: "absolute",
+        top: 0,
+        left: 0,
+        width: "max-content",
+      });
+  }
+  onConnect(t) {
+    this.xb(t);
+    const e = j(ne);
+    x(() => e.af(t)),
+      x(
+        It(() => {
+          this.connectScope && l(this.bf.bind(this));
+        })
+      );
+  }
+  xb(t) {
+    j(ne).$e(t);
+  }
+  bf() {
+    const { placement: t, offset: e, alignOffset: s } = this.$props;
+    return ks(this.el, this.Qk(), t(), {
+      offsetVarName: "media-tooltip",
+      xOffset: s(),
+      yOffset: e(),
+    });
+  }
+  Qk() {
+    return j(ne).M();
+  }
+}
+Sn.props = { placement: "top center", offset: 0, alignOffset: 0 };
+class U extends tt {
+  constructor(t) {
+    super(), (this.j = t), new ot(), t.Sb && new Ns(t.Sb);
+  }
+  onSetup() {
+    const { disabled: t } = this.$props;
+    this.setAttributes({
+      "data-pressed": this.j.o,
+      "aria-pressed": this.Rk.bind(this),
+      "aria-disabled": () => (t() ? "true" : null),
+    });
+  }
+  onAttach(t) {
+    S(t, "tabindex", "0"), S(t, "role", "button"), S(t, "type", "button");
+  }
+  onConnect(t) {
+    vt(t, this.Sk.bind(this));
+    for (const e of ["click", "touchstart"]) this.listen(e, this.Tk.bind(this));
+  }
+  Rk() {
+    return Kt(this.j.o());
+  }
+  Uk(t) {
+    oa(this.j.o) && this.j.o.set((e) => !e);
+  }
+  Sk(t) {
+    if (this.$props.disabled() || this.el.hasAttribute("data-disabled")) {
+      t.preventDefault(), t.stopImmediatePropagation();
+      return;
+    }
+    t.preventDefault(), (this.j.r ?? this.Uk).call(this, t);
+  }
+  Tk(t) {
+    this.$props.disabled() &&
+      (t.preventDefault(), t.stopImmediatePropagation());
+  }
+}
+U.props = { disabled: !1 };
+var An = Object.defineProperty,
+  Cn = Object.getOwnPropertyDescriptor,
+  En = (n, t, e, s) => {
+    for (
+      var i = s > 1 ? void 0 : s ? Cn(t, e) : t, a = n.length - 1, r;
+      a >= 0;
+      a--
+    )
+      (r = n[a]) && (i = (s ? r(t, e, i) : r(i)) || i);
+    return s && i && An(t, e, i), i;
+  };
+class ai extends v {
+  constructor() {
+    super(), (this.jh = $(!1)), new U({ o: this.jh });
+  }
+  get pressed() {
+    return this.jh();
+  }
+}
+(ai.props = { disabled: !1, defaultPressed: !1 }),
+  En([k], ai.prototype, "pressed", 1);
+function Mn(n) {
+  return n ? "true" : "false";
+}
+function V(n) {
+  return () => Mn(n());
+}
+class ni extends v {
+  constructor() {
+    super(), new U({ o: this.o.bind(this), r: this.r.bind(this) });
+  }
+  onSetup() {
+    this.a = y();
+    const { canAirPlay: t, isAirPlayConnected: e } = this.a.$state;
+    this.setAttributes({
+      "data-active": e,
+      "data-supported": t,
+      "data-state": this.Ic.bind(this),
+      "aria-hidden": V(() => !t()),
+    });
+  }
+  onAttach(t) {
+    t.setAttribute("data-media-tooltip", "airplay"), $t(t, this.Jc.bind(this));
+  }
+  r(t) {
+    this.a.remote.requestAirPlay(t);
+  }
+  o() {
+    const { remotePlaybackType: t, remotePlaybackState: e } = this.a.$state;
+    return t() === "airplay" && e() !== "disconnected";
+  }
+  Ic() {
+    const { remotePlaybackType: t, remotePlaybackState: e } = this.a.$state;
+    return t() === "airplay" && e();
+  }
+  Jc() {
+    const { remotePlaybackState: t } = this.a.$state;
+    return `AirPlay ${t()}`;
+  }
+}
+ni.props = U.props;
+class _n extends v {
+  constructor() {
+    super(), new U({ o: this.o.bind(this), r: this.r.bind(this) });
+  }
+  onSetup() {
+    this.a = y();
+    const { canGoogleCast: t, isGoogleCastConnected: e } = this.a.$state;
+    this.setAttributes({
+      "data-active": e,
+      "data-supported": t,
+      "data-state": this.Ic.bind(this),
+      "aria-hidden": V(() => !t()),
+    });
+  }
+  onAttach(t) {
+    t.setAttribute("data-media-tooltip", "google-cast"),
+      $t(t, this.Jc.bind(this));
+  }
+  r(t) {
+    this.a.remote.requestGoogleCast(t);
+  }
+  o() {
+    const { remotePlaybackType: t, remotePlaybackState: e } = this.a.$state;
+    return t() === "google-cast" && e() !== "disconnected";
+  }
+  Ic() {
+    const { remotePlaybackType: t, remotePlaybackState: e } = this.a.$state;
+    return t() === "google-cast" && e();
+  }
+  Jc() {
+    const { remotePlaybackState: t } = this.a.$state;
+    return `Google Cast ${t()}`;
+  }
+}
+_n.props = U.props;
+class ri extends v {
+  constructor() {
+    super(),
+      new U({ o: this.o.bind(this), Sb: "togglePaused", r: this.r.bind(this) });
+  }
+  onSetup() {
+    this.a = y();
+    const { paused: t, ended: e } = this.a.$state;
+    this.setAttributes({ "data-paused": t, "data-ended": e });
+  }
+  onAttach(t) {
+    t.setAttribute("data-media-tooltip", "play"), $t(t, "Play");
+  }
+  r(t) {
+    const e = this.a.remote;
+    this.o() ? e.pause(t) : e.play(t);
+  }
+  o() {
+    const { paused: t } = this.a.$state;
+    return !t();
+  }
+}
+ri.props = U.props;
+class oi extends v {
+  constructor() {
+    super(),
+      new U({
+        o: this.o.bind(this),
+        Sb: "toggleCaptions",
+        r: this.r.bind(this),
+      });
+  }
+  onSetup() {
+    (this.a = y()),
+      this.setAttributes({
+        "data-active": this.o.bind(this),
+        "data-supported": () => !this.Tb(),
+        "aria-hidden": V(this.Tb.bind(this)),
+      });
+  }
+  onAttach(t) {
+    t.setAttribute("data-media-tooltip", "caption"), $t(t, "Captions");
+  }
+  r(t) {
+    this.a.remote.toggleCaptions(t);
+  }
+  o() {
+    const { textTrack: t } = this.a.$state,
+      e = t();
+    return !!e && W(e);
+  }
+  Tb() {
+    const { hasCaptions: t } = this.a.$state;
+    return !t();
+  }
+}
+oi.props = U.props;
+class hi extends v {
+  constructor() {
+    super(),
+      new U({
+        o: this.o.bind(this),
+        Sb: "toggleFullscreen",
+        r: this.r.bind(this),
+      });
+  }
+  onSetup() {
+    this.a = y();
+    const { fullscreen: t } = this.a.$state,
+      e = this.Kc.bind(this);
+    this.setAttributes({
+      "data-active": t,
+      "data-supported": e,
+      "aria-hidden": V(() => !e()),
+    });
+  }
+  onAttach(t) {
+    t.setAttribute("data-media-tooltip", "fullscreen"), $t(t, "Fullscreen");
+  }
+  r(t) {
+    const e = this.a.remote,
+      s = this.$props.target();
+    this.o() ? e.exitFullscreen(s, t) : e.enterFullscreen(s, t);
+  }
+  o() {
+    const { fullscreen: t } = this.a.$state;
+    return t();
+  }
+  Kc() {
+    const { canFullscreen: t } = this.a.$state;
+    return t();
+  }
+}
+hi.props = { ...U.props, target: "prefer-media" };
+class li extends v {
+  constructor() {
+    super(),
+      new U({ o: this.o.bind(this), Sb: "toggleMuted", r: this.r.bind(this) });
+  }
+  onSetup() {
+    (this.a = y()),
+      this.setAttributes({
+        "data-muted": this.o.bind(this),
+        "data-state": this.Ic.bind(this),
+      });
+  }
+  onAttach(t) {
+    t.setAttribute("data-media-mute-button", ""),
+      t.setAttribute("data-media-tooltip", "mute"),
+      $t(t, "Mute");
+  }
+  r(t) {
+    const e = this.a.remote;
+    this.o() ? e.unmute(t) : e.mute(t);
+  }
+  o() {
+    const { muted: t, volume: e } = this.a.$state;
+    return t() || e() === 0;
+  }
+  Ic() {
+    const { muted: t, volume: e } = this.a.$state,
+      s = e();
+    if (t() || s === 0) return "muted";
+    if (s >= 0.5) return "high";
+    if (s < 0.5) return "low";
+  }
+}
+li.props = U.props;
+class ci extends v {
+  constructor() {
+    super(),
+      new U({
+        o: this.o.bind(this),
+        Sb: "togglePictureInPicture",
+        r: this.r.bind(this),
+      });
+  }
+  onSetup() {
+    this.a = y();
+    const { pictureInPicture: t } = this.a.$state,
+      e = this.Kc.bind(this);
+    this.setAttributes({
+      "data-active": t,
+      "data-supported": e,
+      "aria-hidden": V(() => !e()),
+    });
+  }
+  onAttach(t) {
+    t.setAttribute("data-media-tooltip", "pip"), $t(t, "PiP");
+  }
+  r(t) {
+    const e = this.a.remote;
+    this.o() ? e.exitPictureInPicture(t) : e.enterPictureInPicture(t);
+  }
+  o() {
+    const { pictureInPicture: t } = this.a.$state;
+    return t();
+  }
+  Kc() {
+    const { canPictureInPicture: t } = this.a.$state;
+    return t();
+  }
+}
+ci.props = U.props;
+class di extends v {
+  constructor() {
+    super(), new ot();
+  }
+  onSetup() {
+    this.a = y();
+    const { seeking: t } = this.a.$state,
+      { seconds: e } = this.$props,
+      s = this.Kc.bind(this);
+    this.setAttributes({
+      seconds: e,
+      "data-seeking": t,
+      "data-supported": s,
+      "aria-hidden": V(() => !s()),
+    });
+  }
+  onAttach(t) {
+    S(t, "tabindex", "0"),
+      S(t, "role", "button"),
+      S(t, "type", "button"),
+      t.setAttribute("data-media-tooltip", "seek"),
+      $t(t, this.Jc.bind(this));
+  }
+  onConnect(t) {
+    vt(t, this.r.bind(this));
+  }
+  Kc() {
+    const { canSeek: t } = this.a.$state;
+    return t();
+  }
+  Jc() {
+    const { seconds: t } = this.$props;
+    return `Seek ${t() > 0 ? "forward" : "backward"} ${t()} seconds`;
+  }
+  r(t) {
+    const { seconds: e, disabled: s } = this.$props;
+    if (s()) return;
+    const { currentTime: i } = this.a.$state,
+      a = i() + e();
+    this.a.remote.seek(a, t);
+  }
+}
+di.props = { disabled: !1, seconds: 30 };
+class ui extends v {
+  constructor() {
+    super(), new ot();
+  }
+  onSetup() {
+    this.a = y();
+    const { disabled: t } = this.$props,
+      { live: e, liveEdge: s } = this.a.$state,
+      i = () => !e();
+    this.setAttributes({
+      "data-edge": s,
+      "data-hidden": i,
+      "aria-disabled": V(() => t() || s()),
+      "aria-hidden": V(i),
+    });
+  }
+  onAttach(t) {
+    S(t, "tabindex", "0"),
+      S(t, "role", "button"),
+      S(t, "type", "button"),
+      t.setAttribute("data-media-tooltip", "live");
+  }
+  onConnect(t) {
+    vt(t, this.r.bind(this));
+  }
+  r(t) {
+    const { disabled: e } = this.$props,
+      { liveEdge: s } = this.a.$state;
+    e() || s() || this.a.remote.seekToLiveEdge(t);
+  }
+}
+ui.props = { disabled: !1 };
+const Et = new wt({
+  min: 0,
+  max: 100,
+  value: 0,
+  step: 1,
+  pointerValue: 0,
+  focused: !1,
+  dragging: !1,
+  pointing: !1,
+  hidden: !1,
+  get active() {
+    return this.dragging || this.focused || this.pointing;
+  },
+  get fillRate() {
+    return pi(this.min, this.max, this.value);
+  },
+  get fillPercent() {
+    return this.fillRate * 100;
+  },
+  get pointerRate() {
+    return pi(this.min, this.max, this.pointerValue);
+  },
+  get pointerPercent() {
+    return this.pointerRate * 100;
+  },
+});
+function pi(n, t, e) {
+  const s = t - n,
+    i = e - n;
+  return s > 0 ? i / s : 0;
+}
+class mi extends tt {
+  constructor(t) {
+    super(), (this.Hb = t);
+  }
+  onConnect(t) {
+    (this.Ra = new IntersectionObserver((e) => {
+      this.Hb.callback?.(e, this.Ra);
+    }, this.Hb)),
+      this.Ra.observe(t),
+      x(this.Vk.bind(this));
+  }
+  Vk() {
+    this.Ra?.disconnect(), (this.Ra = void 0);
+  }
+}
+const Ne = pt(),
+  jt = pt();
+function qn(n, t, e, s) {
+  return Ee(n, G(e, Da(s)), t);
+}
+function Ln(n, t, e, s) {
+  const i = Ee(0, e, 1),
+    a = t - n,
+    r = a * i,
+    o = r / s,
+    h = s * Math.round(o);
+  return n + h;
+}
+const Ge = {
+  Left: -1,
+  ArrowLeft: -1,
+  Up: 1,
+  ArrowUp: 1,
+  Right: 1,
+  ArrowRight: 1,
+  Down: -1,
+  ArrowDown: -1,
+};
+class On extends tt {
+  constructor(t, e) {
+    super(),
+      (this.j = t),
+      (this.a = e),
+      (this.p = null),
+      (this.cb = null),
+      (this.Ub = null),
+      (this.Bn = !1),
+      (this.cl = St(
+        (s) => {
+          this.db(this.Cd(s), s);
+        },
+        20,
+        { leading: !0 }
+      ));
+  }
+  onSetup() {
+    X(jt) && (this.Ra = j(jt));
+  }
+  onConnect() {
+    l(this.Wk.bind(this)),
+      l(this.Xk.bind(this)),
+      this.j.kh && l(this.Yk.bind(this));
+  }
+  Yk() {
+    const { pointer: t } = this.a.$state;
+    if (t() !== "coarse" || !this.j.kh()) {
+      this.p = null;
+      return;
+    }
+    (this.p = this.a.player.el?.querySelector(
+      "media-provider,[data-media-provider]"
+    )),
+      this.p &&
+        (p(this.p, "touchstart", this.Zk.bind(this), { passive: !0 }),
+        p(this.p, "touchmove", this._k.bind(this), { passive: !1 }));
+  }
+  Zk(t) {
+    this.cb = t.touches[0];
+  }
+  _k(t) {
+    if (Tt(this.cb) || xe(t)) return;
+    const e = t.touches[0],
+      s = e.clientX - this.cb.clientX,
+      i = e.clientY - this.cb.clientY,
+      a = this.$state.dragging();
+    (!a && Math.abs(i) > 5) ||
+      a ||
+      (t.preventDefault(),
+      Math.abs(s) > 20 &&
+        ((this.cb = e), (this.Ub = this.$state.value()), this.cf(this.Ub, t)));
+  }
+  Wk() {
+    const { hidden: t } = this.$props;
+    this.listen("focus", this.Ec.bind(this)),
+      this.listen("keydown", this.ic.bind(this)),
+      this.listen("keyup", this.hc.bind(this)),
+      !(t() || this.j.v()) &&
+        (this.listen("pointerenter", this.Oe.bind(this)),
+        this.listen("pointermove", this.$k.bind(this)),
+        this.listen("pointerleave", this.Pe.bind(this)),
+        this.listen("pointerdown", this.al.bind(this)));
+  }
+  Xk() {
+    this.j.v() ||
+      !this.$state.dragging() ||
+      (p(document, "pointerup", this.bl.bind(this), { capture: !0 }),
+      p(document, "pointermove", this.cl.bind(this)),
+      p(document, "touchmove", this.dl.bind(this), { passive: !1 }));
+  }
+  Ec() {
+    this.db(this.$state.value());
+  }
+  df(t, e) {
+    const { value: s, min: i, max: a, dragging: r } = this.$state,
+      o = Math.max(i(), Math.min(t, a()));
+    s.set(o);
+    const h = this.createEvent("value-change", { detail: o, trigger: e });
+    if ((this.dispatch(h), this.j.l?.(h), r())) {
+      const c = this.createEvent("drag-value-change", {
+        detail: o,
+        trigger: e,
+      });
+      this.dispatch(c), this.j.S?.(c);
+    }
+  }
+  db(t, e) {
+    const { pointerValue: s, dragging: i } = this.$state;
+    s.set(t),
+      this.dispatch("pointer-value-change", { detail: t, trigger: e }),
+      i() && this.df(t, e);
+  }
+  Cd(t) {
+    let e,
+      s = this.el.getBoundingClientRect(),
+      { min: i, max: a } = this.$state;
+    if (this.$props.orientation() === "vertical") {
+      const { bottom: r, height: o } = s;
+      e = (r - t.clientY) / o;
+    } else if (this.cb && nt(this.Ub)) {
+      const { width: r } = this.p.getBoundingClientRect(),
+        o = (t.clientX - this.cb.clientX) / r,
+        h = a() - i(),
+        c = h * Math.abs(o);
+      e = (o < 0 ? this.Ub - c : this.Ub + c) / h;
+    } else {
+      const { left: r, width: o } = s;
+      e = (t.clientX - r) / o;
+    }
+    return Math.max(
+      i(),
+      Math.min(a(), this.j.Da(Ln(i(), a(), e, this.j.qa())))
+    );
+  }
+  Oe(t) {
+    this.$state.pointing.set(!0);
+  }
+  $k(t) {
+    const { dragging: e } = this.$state;
+    e() || this.db(this.Cd(t), t);
+  }
+  Pe(t) {
+    this.$state.pointing.set(!1);
+  }
+  al(t) {
+    if (t.button !== 0) return;
+    const e = this.Cd(t);
+    this.cf(e, t), this.db(e, t);
+  }
+  cf(t, e) {
+    const { dragging: s } = this.$state;
+    if (s()) return;
+    s.set(!0), this.a.remote.pauseControls(e);
+    const i = this.createEvent("drag-start", { detail: t, trigger: e });
+    this.dispatch(i), this.j.ef?.(i), this.Ra?.onDragStart?.();
+  }
+  lh(t, e) {
+    const { dragging: s } = this.$state;
+    if (!s()) return;
+    s.set(!1), this.a.remote.resumeControls(e);
+    const i = this.createEvent("drag-end", { detail: t, trigger: e });
+    this.dispatch(i),
+      this.j.Dd?.(i),
+      (this.cb = null),
+      (this.Ub = null),
+      this.Ra?.onDragEnd?.();
+  }
+  ic(t) {
+    if (!Object.keys(Ge).includes(t.key)) return;
+    const { key: e } = t,
+      s = this.Cn(t);
+    if (!Tt(s)) {
+      this.db(s, t), this.df(s, t);
+      return;
+    }
+    const i = this.Dn(t);
+    this.Bn ||
+      ((this.Bn = e === this.ff),
+      !this.$state.dragging() && this.Bn && this.cf(i, t)),
+      this.db(i, t),
+      (this.ff = e);
+  }
+  hc(t) {
+    if (!Object.keys(Ge).includes(t.key) || !Tt(this.Cn(t))) return;
+    const e = this.Bn ? this.$state.pointerValue() : this.Dn(t);
+    this.df(e, t), this.lh(e, t), (this.ff = ""), (this.Bn = !1);
+  }
+  Cn(t) {
+    let e = t.key,
+      { min: s, max: i } = this.$state;
+    return e === "Home" || e === "PageUp"
+      ? s()
+      : e === "End" || e === "PageDown"
+      ? i()
+      : !t.metaKey && /^[0-9]$/.test(e)
+      ? ((i() - s()) / 10) * Number(e)
+      : null;
+  }
+  Dn(t) {
+    const { key: e, shiftKey: s } = t;
+    t.preventDefault(), t.stopPropagation();
+    const { shiftKeyMultiplier: i } = this.$props,
+      { min: a, max: r, value: o, pointerValue: h } = this.$state,
+      c = this.j.qa(),
+      d = this.j.eb(),
+      g = s ? d * i() : d,
+      b = Number(Ge[e]),
+      f = g * b,
+      w = this.Bn ? h() : this.j.Y?.() ?? o(),
+      D = (w + f) / c;
+    return Math.max(a(), Math.min(r(), Number((c * D).toFixed(3))));
+  }
+  bl(t) {
+    if (t.button !== 0) return;
+    t.preventDefault(), t.stopImmediatePropagation();
+    const e = this.Cd(t);
+    this.db(e, t), this.lh(e, t);
+  }
+  dl(t) {
+    t.preventDefault();
+  }
+}
+const Mt = pt(() => ({}));
+class Y extends tt {
+  constructor(t) {
+    super(),
+      (this.j = t),
+      (this.Lc = $(!0)),
+      (this.Mc = $(!0)),
+      (this.jl = yt((e, s) => {
+        this.el?.style.setProperty("--slider-fill", e + "%"),
+          this.el?.style.setProperty("--slider-pointer", s + "%");
+      }));
+  }
+  onSetup() {
+    this.a = y();
+    const t = new ot();
+    t.attach(this),
+      (this.$state.focused = t.focused.bind(t)),
+      X(Mt) || K(Mt, { default: "value" }),
+      K(Ne, { bb: this.$props.orientation, Ed: this.j.v, nh: $(null) }),
+      l(this.N.bind(this)),
+      l(this.fl.bind(this)),
+      l(this.Nc.bind(this)),
+      this.gl(),
+      new On(this.j, this.a).attach(this),
+      new mi({ callback: this.gf.bind(this) }).attach(this);
+  }
+  onAttach(t) {
+    S(t, "role", "slider"),
+      S(t, "tabindex", "0"),
+      S(t, "autocomplete", "off"),
+      l(this.oh.bind(this));
+  }
+  onConnect(t) {
+    x(ws(t, this.Lc.set)), l(this.Ea.bind(this));
+  }
+  gf(t) {
+    this.Mc.set(t[0].isIntersecting);
+  }
+  Ea() {
+    const { hidden: t } = this.$props;
+    this.$state.hidden.set(t() || !this.Lc() || !this.Mc.bind(this));
+  }
+  N() {
+    const { dragging: t, value: e, min: s, max: i } = this.$state;
+    u(t) || e.set(qn(s(), i(), e(), this.j.qa()));
+  }
+  fl() {
+    this.$state.step.set(this.j.qa());
+  }
+  Nc() {
+    if (!this.j.v()) return;
+    const { dragging: t, pointing: e } = this.$state;
+    t.set(!1), e.set(!1);
+  }
+  il() {
+    return Kt(this.j.v());
+  }
+  gl() {
+    const { orientation: t } = this.$props,
+      { dragging: e, active: s, pointing: i } = this.$state;
+    this.setAttributes({
+      "data-dragging": e,
+      "data-pointing": i,
+      "data-active": s,
+      "aria-disabled": this.il.bind(this),
+      "aria-valuemin": this.j.Tm ?? this.$state.min,
+      "aria-valuemax": this.j.hf ?? this.$state.max,
+      "aria-valuenow": this.j.O,
+      "aria-valuetext": this.j.P,
+      "aria-orientation": t,
+    });
+  }
+  oh() {
+    const { fillPercent: t, pointerPercent: e } = this.$state;
+    this.jl(G(t(), 3), G(e(), 3));
+  }
+}
+Y.props = {
+  hidden: !1,
+  disabled: !1,
+  step: 1,
+  keyStep: 1,
+  orientation: "horizontal",
+  shiftKeyMultiplier: 5,
+};
+class _t extends v {
+  constructor() {
+    super(),
+      new Y({
+        qa: this.$props.step,
+        eb: this.$props.keyStep,
+        Da: Math.round,
+        v: this.$props.disabled,
+        O: this.O.bind(this),
+        P: this.P.bind(this),
+      });
+  }
+  onSetup() {
+    l(this.N.bind(this)), l(this.Oc.bind(this));
+  }
+  O() {
+    const { value: t } = this.$state;
+    return Math.round(t());
+  }
+  P() {
+    const { value: t, max: e } = this.$state;
+    return G((t() / e()) * 100, 2) + "%";
+  }
+  N() {
+    const { value: t } = this.$props;
+    this.$state.value.set(t());
+  }
+  Oc() {
+    const { min: t, max: e } = this.$props;
+    this.$state.min.set(t()), this.$state.max.set(e());
+  }
+}
+(_t.props = { ...Y.props, min: 0, max: 100, value: 0 }), (_t.state = Et);
+const gt = new Map(),
+  re = new Map();
+class rs {
+  constructor(t, e, s) {
+    (this.$src = t),
+      (this.$crossOrigin = e),
+      (this.a = s),
+      (this.$images = $([])),
+      l(this.kl.bind(this));
+  }
+  static create(t, e) {
+    const s = y();
+    return new rs(t, e, s);
+  }
+  kl() {
+    const { canLoad: t } = this.a.$state;
+    if (!t()) return;
+    const e = this.$src(),
+      s = new AbortController();
+    if (e) {
+      if (P(e) && gt.has(e)) {
+        const i = gt.get(e);
+        if ((gt.delete(e), gt.set(e, i), gt.size > 30)) {
+          const a = gt.keys().next().value;
+          gt.delete(a);
+        }
+        this.$images.set(gt.get(e));
+      } else if (P(e)) {
+        const i = this.$crossOrigin(),
+          a = e + "::" + i;
+        if (!re.has(a)) {
+          const r = new Promise(async (o, h) => {
+            try {
+              const c = await fetch(e, {
+                signal: s.signal,
+                credentials: Yt(i),
+              });
+              if (c.headers.get("content-type") === "application/json") {
+                const d = await c.json();
+                if (et(d))
+                  if (d[0] && "text" in d[0]) o(this.ph(d));
+                  else {
+                    for (let g = 0; g < d.length; g++) {
+                      const b = d[g];
+                      mt(ha(b), !1),
+                        mt("url" in b && P(b.url), !1),
+                        mt("startTime" in b && nt(b.startTime), !1);
+                    }
+                    o(d);
+                  }
+                else o(this.qh(d));
+                return;
+              }
+              import("https://cdn.vidstack.io/captions").then(
+                async ({ parseResponse: d }) => {
+                  try {
+                    const { cues: g } = await d(c);
+                    o(this.ph(g));
+                  } catch (g) {
+                    h(g);
+                  }
+                }
+              );
+            } catch (c) {
+              h(c);
+            }
+          })
+            .then((o) => (s.signal.aborted || gt.set(a, o), o))
+            .catch((o) => {
+              s.signal.aborted || this.Q(e, o);
+            })
+            .finally(() => {
+              P(a) && re.delete(a);
+            });
+          re.set(a, r);
+        }
+        re.get(a)?.then((r) => {
+          s.signal.aborted || this.$images.set(r || []);
+        });
+      } else if (et(e))
+        try {
+          this.$images.set(this.ll(e));
+        } catch (i) {
+          this.Q(e, i);
+        }
+      else
+        try {
+          this.$images.set(this.qh(e));
+        } catch (i) {
+          this.Q(e, i);
+        }
+      return () => {
+        s.abort(), this.$images.set([]);
+      };
+    }
+  }
+  ll(t) {
+    const e = this.rh();
+    return t.map(
+      (s, i) => (
+        mt(s.url && P(s.url), !1),
+        mt("startTime" in s && nt(s.startTime), !1),
+        { ...s, url: P(s.url) ? this.sh(s.url, e) : s.url }
+      )
+    );
+  }
+  qh(t) {
+    mt(P(t.url), !1), mt(et(t.tiles) && t.tiles?.length, !1);
+    const e = new URL(t.url),
+      s = [],
+      i = "tile_width" in t ? t.tile_width : t.tileWidth,
+      a = "tile_height" in t ? t.tile_height : t.tileHeight;
+    for (const r of t.tiles)
+      s.push({
+        url: e,
+        startTime: "start" in r ? r.start : r.startTime,
+        width: i,
+        height: a,
+        coords: { x: r.x, y: r.y },
+      });
+    return s;
+  }
+  ph(t) {
+    for (let i = 0; i < t.length; i++) {
+      const a = t[i];
+      mt("startTime" in a && nt(a.startTime), !1),
+        mt("text" in a && P(a.text), !1);
+    }
+    const e = [],
+      s = this.rh();
+    for (const i of t) {
+      const [a, r] = i.text.split("#"),
+        o = this.ml(r);
+      e.push({
+        url: this.sh(a, s),
+        startTime: i.startTime,
+        endTime: i.endTime,
+        width: o?.w,
+        height: o?.h,
+        coords: o && nt(o.x) && nt(o.y) ? { x: o.x, y: o.y } : void 0,
+      });
+    }
+    return e;
+  }
+  rh() {
+    let t = u(this.$src);
+    return !P(t) || !/^https?:/.test(t) ? location.href : t;
+  }
+  sh(t, e) {
+    return /^https?:/.test(t) ? new URL(t) : new URL(t, e);
+  }
+  ml(t) {
+    if (!t) return {};
+    const [e, s] = t.split("="),
+      i = s?.split(","),
+      a = {};
+    if (!e || !i) return null;
+    for (let r = 0; r < e.length; r++) {
+      const o = +i[r];
+      isNaN(o) || (a[e[r]] = o);
+    }
+    return a;
+  }
+  Q(t, e) {}
+}
+class Ve extends v {
+  constructor() {
+    super(...arguments), (this.jf = []);
+  }
+  onSetup() {
+    (this.a = y()),
+      (this.X = rs.create(this.$props.src, this.$state.crossOrigin)),
+      this.Ca(),
+      this.setAttributes({
+        "data-loading": this.Pc.bind(this),
+        "data-error": this.fb.bind(this),
+        "data-hidden": this.$state.hidden,
+        "aria-hidden": V(this.$state.hidden),
+      });
+  }
+  onConnect(t) {
+    l(this.kf.bind(this)),
+      l(this.Ea.bind(this)),
+      l(this.Ca.bind(this)),
+      l(this.Ma.bind(this)),
+      l(this.nl.bind(this)),
+      l(this.th.bind(this));
+  }
+  kf() {
+    const t = this.$state.img();
+    t && (p(t, "load", this.tb.bind(this)), p(t, "error", this.Q.bind(this)));
+  }
+  Ca() {
+    const { crossOrigin: t } = this.$props,
+      { crossOrigin: e } = this.$state,
+      { crossOrigin: s } = this.a.$state,
+      i = t() !== null ? t() : s();
+    e.set(i === !0 ? "anonymous" : i);
+  }
+  Ma() {
+    const { src: t, loading: e, error: s } = this.$state;
+    return (
+      t() && (e.set(!0), s.set(null)),
+      () => {
+        this.ol(), e.set(!1), s.set(null);
+      }
+    );
+  }
+  tb() {
+    const { loading: t, error: e } = this.$state;
+    this.th(), t.set(!1), e.set(null);
+  }
+  Q(t) {
+    const { loading: e, error: s } = this.$state;
+    e.set(!1), s.set(t);
+  }
+  Pc() {
+    const { loading: t, hidden: e } = this.$state;
+    return !e() && t();
+  }
+  fb() {
+    const { error: t } = this.$state;
+    return !Tt(t());
+  }
+  Ea() {
+    const { hidden: t } = this.$state,
+      { duration: e } = this.a.$state,
+      s = this.X.$images();
+    t.set(this.fb() || !Number.isFinite(e()) || s.length === 0);
+  }
+  uh() {
+    return this.$props.time();
+  }
+  nl() {
+    let t = this.X.$images();
+    if (!t.length) return;
+    let e = this.uh(),
+      { src: s, activeThumbnail: i } = this.$state,
+      a = -1,
+      r = null;
+    for (let o = t.length - 1; o >= 0; o--) {
+      const h = t[o];
+      if (e >= h.startTime && (!h.endTime || e < h.endTime)) {
+        a = o;
+        break;
+      }
+    }
+    t[a] && (r = t[a]), i.set(r), s.set(r?.url.href || "");
+  }
+  th() {
+    if (!this.scope || this.$state.hidden()) return;
+    const t = this.el,
+      e = this.$state.img(),
+      s = this.$state.activeThumbnail();
+    if (!e || !s || !t) return;
+    let i = s.width ?? e.naturalWidth,
+      a = s?.height ?? e.naturalHeight,
+      {
+        maxWidth: r,
+        maxHeight: o,
+        minWidth: h,
+        minHeight: c,
+        width: d,
+        height: g,
+      } = getComputedStyle(this.el);
+    h === "100%" && (h = parseFloat(d) + ""),
+      c === "100%" && (c = parseFloat(g) + "");
+    let b = Math.max(parseInt(h) / i, parseInt(c) / a),
+      f = Math.min(
+        Math.max(parseInt(h), parseInt(r)) / i,
+        Math.max(parseInt(c), parseInt(o)) / a
+      ),
+      w = !isNaN(f) && f < 1 ? f : b > 1 ? b : 1;
+    this.Vb(t, "--thumbnail-width", `${i * w}px`),
+      this.Vb(t, "--thumbnail-height", `${a * w}px`),
+      this.Vb(e, "width", `${e.naturalWidth * w}px`),
+      this.Vb(e, "height", `${e.naturalHeight * w}px`),
+      this.Vb(
+        e,
+        "transform",
+        s.coords ? `translate(-${s.coords.x * w}px, -${s.coords.y * w}px)` : ""
+      ),
+      this.Vb(e, "max-width", "100%");
+  }
+  Vb(t, e, s) {
+    t.style.setProperty(e, s), this.jf.push(() => t.style.removeProperty(e));
+  }
+  ol() {
+    for (const t of this.jf) t();
+    this.jf = [];
+  }
+}
+(Ve.props = { src: null, time: 0, crossOrigin: null }),
+  (Ve.state = new wt({
+    src: "",
+    img: null,
+    thumbnails: [],
+    activeThumbnail: null,
+    crossOrigin: null,
+    loading: !1,
+    error: null,
+    hidden: !1,
+  }));
+var In = Object.defineProperty,
+  Dn = Object.getOwnPropertyDescriptor,
+  jn = (n, t, e, s) => {
+    for (
+      var i = s > 1 ? void 0 : s ? Dn(t, e) : t, a = n.length - 1, r;
+      a >= 0;
+      a--
+    )
+      (r = n[a]) && (i = (s ? r(t, e, i) : r(i)) || i);
+    return s && i && In(t, e, i), i;
+  };
+class Fe extends v {
+  get video() {
+    return this.$state.video();
+  }
+  onSetup() {
+    (this.a = y()),
+      (this.ia = qt(_t.state)),
+      this.Ca(),
+      this.setAttributes({
+        "data-loading": this.Pc.bind(this),
+        "data-hidden": this.$state.hidden,
+        "data-error": this.fb.bind(this),
+        "aria-hidden": V(this.$state.hidden),
+      });
+  }
+  onAttach(t) {
+    l(this.pl.bind(this)),
+      l(this.Mb.bind(this)),
+      l(this.Ca.bind(this)),
+      l(this.Ea.bind(this)),
+      l(this.ql.bind(this)),
+      l(this.rl.bind(this));
+  }
+  pl() {
+    const t = this.$state.video();
+    t &&
+      (t.readyState >= 2 && this.ed(),
+      p(t, "canplay", this.ed.bind(this)),
+      p(t, "error", this.Q.bind(this)));
+  }
+  Mb() {
+    const { src: t } = this.$state,
+      { canLoad: e } = this.a.$state;
+    t.set(e() ? this.$props.src() : null);
+  }
+  Ca() {
+    const { crossOrigin: t } = this.$props,
+      { crossOrigin: e } = this.$state,
+      { crossOrigin: s } = this.a.$state,
+      i = t() !== null ? t() : s();
+    e.set(i === !0 ? "anonymous" : i);
+  }
+  Pc() {
+    const { canPlay: t, hidden: e } = this.$state;
+    return !t() && !e();
+  }
+  fb() {
+    const { error: t } = this.$state;
+    return !Tt(t);
+  }
+  Ea() {
+    const { src: t, hidden: e } = this.$state,
+      { canLoad: s, duration: i } = this.a.$state;
+    e.set(s() && (!t() || this.fb() || !Number.isFinite(i())));
+  }
+  ql() {
+    const { src: t, canPlay: e, error: s } = this.$state;
+    t(), e.set(!1), s.set(null);
+  }
+  ed(t) {
+    const { canPlay: e, error: s } = this.$state;
+    e.set(!0), s.set(null), this.dispatch("can-play", { trigger: t });
+  }
+  Q(t) {
+    const { canPlay: e, error: s } = this.$state;
+    e.set(!1), s.set(t), this.dispatch("error", { trigger: t });
+  }
+  rl() {
+    const { video: t, canPlay: e } = this.$state,
+      { duration: s } = this.a.$state,
+      { pointerRate: i } = this.ia,
+      a = t();
+    e() &&
+      a &&
+      Number.isFinite(s()) &&
+      Number.isFinite(i()) &&
+      (a.currentTime = i() * s());
+  }
+}
+(Fe.props = { src: null, crossOrigin: null }),
+  (Fe.state = new wt({
+    video: null,
+    src: null,
+    crossOrigin: null,
+    canPlay: !1,
+    error: null,
+    hidden: !1,
+  })),
+  jn([k], Fe.prototype, "video", 1);
+var Hn = Object.defineProperty,
+  Rn = Object.getOwnPropertyDescriptor,
+  Nn = (n, t, e, s) => {
+    for (
+      var i = s > 1 ? void 0 : s ? Rn(t, e) : t, a = n.length - 1, r;
+      a >= 0;
+      a--
+    )
+      (r = n[a]) && (i = (s ? r(t, e, i) : r(i)) || i);
+    return s && i && Hn(t, e, i), i;
+  };
+class Be extends v {
+  onSetup() {
+    (this.ia = qt(_t.state)),
+      (this.Qc = j(Mt)),
+      (this.sl = it(this.getValueText.bind(this)));
+  }
+  getValueText() {
+    const {
+        type: t,
+        format: e,
+        decimalPlaces: s,
+        padHours: i,
+        padMinutes: a,
+        showHours: r,
+        showMs: o,
+      } = this.$props,
+      { value: h, pointerValue: c, min: d, max: g } = this.ia,
+      b = e() ?? this.Qc.default,
+      f = t() === "current" ? h() : c();
+    if (b === "percent") {
+      const w = g() - d(),
+        D = (f / w) * 100;
+      return (this.Qc.percent ?? G)(D, s()) + "%";
+    } else
+      return b === "time"
+        ? (this.Qc.time ?? ie)(f, {
+            padHrs: i(),
+            padMins: a(),
+            showHrs: r(),
+            showMs: o(),
+          })
+        : (this.Qc.value?.(f) ?? f.toFixed(2)) + "";
+  }
+}
+(Be.props = {
+  type: "pointer",
+  format: null,
+  showHours: !1,
+  showMs: !1,
+  padHours: null,
+  padMinutes: null,
+  decimalPlaces: 2,
+}),
+  Nn([I], Be.prototype, "getValueText", 1);
+class gi extends v {
+  constructor() {
+    super(...arguments),
+      (this.vh = yt(() => {
+        const { Ed: t, bb: e } = this.ia;
+        if (t()) return;
+        const s = this.el,
+          { offset: i, noClamp: a } = this.$props;
+        s && Gn(s, { clamp: !a(), offset: i(), orientation: e() });
+      }));
+  }
+  onSetup() {
+    this.ia = j(Ne);
+    const { active: t } = qt(_t.state);
+    this.setAttributes({ "data-visible": t });
+  }
+  onAttach(t) {
+    Object.assign(t.style, {
+      position: "absolute",
+      top: 0,
+      left: 0,
+      width: "max-content",
+    });
+  }
+  onConnect(t) {
+    const { nh: e } = this.ia;
+    e.set(t), x(() => e.set(null)), l(this.vh.bind(this));
+    const s = new ResizeObserver(this.vh.bind(this));
+    s.observe(t), x(() => s.disconnect());
+  }
+}
+gi.props = { offset: 0, noClamp: !1 };
+function Gn(n, { clamp: t, offset: e, orientation: s }) {
+  const i = getComputedStyle(n),
+    a = parseFloat(i.width),
+    r = parseFloat(i.height),
+    o = { top: null, right: null, bottom: null, left: null };
+  if (
+    ((o[
+      s === "horizontal" ? "bottom" : "left"
+    ] = `calc(100% + var(--media-slider-preview-offset, ${e}px))`),
+    s === "horizontal")
+  ) {
+    const h = a / 2;
+    if (!t) o.left = `calc(var(--slider-pointer) - ${h}px)`;
+    else {
+      const c = `max(0px, calc(var(--slider-pointer) - ${h}px))`,
+        d = `calc(100% - ${a}px)`;
+      o.left = `min(${c}, ${d})`;
+    }
+  } else {
+    const h = r / 2;
+    if (!t) o.bottom = `calc(var(--slider-pointer) - ${h}px)`;
+    else {
+      const c = `max(${h}px, calc(var(--slider-pointer) - ${h}px))`,
+        d = `calc(100% - ${r}px)`;
+      o.bottom = `min(${c}, ${d})`;
+    }
+  }
+  Object.assign(n.style, o);
+}
+class We extends v {
+  constructor() {
+    super(...arguments), (this.wh = St(this.Na.bind(this), 25));
+  }
+  onSetup() {
+    this.a = y();
+    const { audioGain: t } = this.a.$state;
+    K(Mt, {
+      default: "percent",
+      value(e) {
+        return (e * (t() ?? 1)).toFixed(2);
+      },
+      percent(e) {
+        return Math.round(e * (t() ?? 1));
+      },
+    }),
+      new Y({
+        qa: this.$props.step,
+        eb: this.$props.keyStep,
+        Da: Math.round,
+        v: this.v.bind(this),
+        hf: this.hf.bind(this),
+        O: this.O.bind(this),
+        P: this.P.bind(this),
+        S: this.S.bind(this),
+        l: this.l.bind(this),
+      }).attach(this),
+      l(this.Fc.bind(this));
+  }
+  onAttach(t) {
+    t.setAttribute("data-media-volume-slider", ""),
+      S(t, "aria-label", "Volume");
+    const { canSetVolume: e } = this.a.$state;
+    this.setAttributes({ "data-supported": e, "aria-hidden": V(() => !e()) });
+  }
+  O() {
+    const { value: t } = this.$state,
+      { audioGain: e } = this.a.$state;
+    return Math.round(t() * (e() ?? 1));
+  }
+  P() {
+    const { value: t, max: e } = this.$state,
+      { audioGain: s } = this.a.$state;
+    return G((t() / e()) * (s() ?? 1) * 100, 2) + "%";
+  }
+  hf() {
+    const { audioGain: t } = this.a.$state;
+    return this.$state.max() * (t() ?? 1);
+  }
+  v() {
+    const { disabled: t } = this.$props,
+      { canSetVolume: e } = this.a.$state;
+    return t() || !e();
+  }
+  Fc() {
+    const { muted: t, volume: e } = this.a.$state,
+      s = t() ? 0 : e() * 100;
+    this.$state.value.set(s), this.dispatch("value-change", { detail: s });
+  }
+  Na(t) {
+    if (!t.trigger) return;
+    const e = G(t.detail / 100, 3);
+    this.a.remote.changeVolume(e, t);
+  }
+  l(t) {
+    this.wh(t);
+  }
+  S(t) {
+    this.wh(t);
+  }
+}
+(We.props = { ...Y.props, keyStep: 5, shiftKeyMultiplier: 2 }), (We.state = Et);
+class bi extends v {
+  onSetup() {
+    (this.a = y()),
+      K(Mt, {
+        default: "percent",
+        percent: (t, e) => G(this.$state.value(), e) + "%",
+      }),
+      new Y({
+        qa: this.$props.step,
+        eb: this.$props.keyStep,
+        Da: Math.round,
+        v: this.v.bind(this),
+        O: this.O.bind(this),
+        P: this.P.bind(this),
+        S: this.S.bind(this),
+        l: this.l.bind(this),
+      }).attach(this),
+      l(this.Oc.bind(this)),
+      l(this.tl.bind(this));
+  }
+  onAttach(t) {
+    t.setAttribute("data-media-audio-gain-slider", ""),
+      S(t, "aria-label", "Audio Boost");
+    const { canSetAudioGain: e } = this.a.$state;
+    this.setAttributes({ "data-supported": e, "aria-hidden": V(() => !e()) });
+  }
+  O() {
+    const { value: t } = this.$state;
+    return Math.round(t());
+  }
+  P() {
+    const { value: t } = this.$state;
+    return t() + "%";
+  }
+  Oc() {
+    const { min: t, max: e } = this.$props;
+    this.$state.min.set(t()), this.$state.max.set(e());
+  }
+  tl() {
+    const { audioGain: t } = this.a.$state,
+      e = ((t() ?? 1) - 1) * 100;
+    this.$state.value.set(e), this.dispatch("value-change", { detail: e });
+  }
+  v() {
+    const { disabled: t } = this.$props,
+      { canSetAudioGain: e } = this.a.$state;
+    return t() || !e();
+  }
+  xh(t) {
+    if (!t.trigger) return;
+    const e = G(1 + t.detail / 100, 2);
+    this.a.remote.changeAudioGain(e, t);
+  }
+  l(t) {
+    this.xh(t);
+  }
+  S(t) {
+    this.xh(t);
+  }
+}
+(bi.props = {
+  ...Y.props,
+  step: 25,
+  keyStep: 25,
+  shiftKeyMultiplier: 2,
+  min: 0,
+  max: 300,
+}),
+  (bi.state = Et);
+class fi extends v {
+  constructor() {
+    super(...arguments), (this.yh = St(this.ul.bind(this), 25));
+  }
+  onSetup() {
+    (this.a = y()),
+      new Y({
+        qa: this.$props.step,
+        eb: this.$props.keyStep,
+        Da: this.Da,
+        v: this.v.bind(this),
+        O: this.O.bind(this),
+        P: this.P.bind(this),
+        S: this.S.bind(this),
+        l: this.l.bind(this),
+      }).attach(this),
+      l(this.Oc.bind(this)),
+      l(this.Qe.bind(this));
+  }
+  onAttach(t) {
+    t.setAttribute("data-media-speed-slider", ""), S(t, "aria-label", "Speed");
+    const { canSetPlaybackRate: e } = this.a.$state;
+    this.setAttributes({ "data-supported": e, "aria-hidden": V(() => !e()) });
+  }
+  O() {
+    const { value: t } = this.$state;
+    return t();
+  }
+  P() {
+    const { value: t } = this.$state;
+    return t() + "x";
+  }
+  Oc() {
+    const { min: t, max: e } = this.$props;
+    this.$state.min.set(t()), this.$state.max.set(e());
+  }
+  Qe() {
+    const { playbackRate: t } = this.a.$state,
+      e = t();
+    this.$state.value.set(e), this.dispatch("value-change", { detail: e });
+  }
+  Da(t) {
+    return G(t, 2);
+  }
+  v() {
+    const { disabled: t } = this.$props,
+      { canSetPlaybackRate: e } = this.a.$state;
+    return t() || !e();
+  }
+  ul(t) {
+    if (!t.trigger) return;
+    const e = t.detail;
+    this.a.remote.changePlaybackRate(e, t);
+  }
+  l(t) {
+    this.yh(t);
+  }
+  S(t) {
+    this.yh(t);
+  }
+}
+(fi.props = {
+  ...Y.props,
+  step: 0.25,
+  keyStep: 0.25,
+  shiftKeyMultiplier: 2,
+  min: 0,
+  max: 2,
+}),
+  (fi.state = Et);
+class yi extends v {
+  constructor() {
+    super(...arguments),
+      (this.Rc = it(() => {
+        const { qualities: t } = this.a.$state;
+        return qe(t());
+      })),
+      (this.zh = St(this.Za.bind(this), 25));
+  }
+  onSetup() {
+    (this.a = y()),
+      new Y({
+        qa: this.$props.step,
+        eb: this.$props.keyStep,
+        Da: Math.round,
+        v: this.v.bind(this),
+        O: this.O.bind(this),
+        P: this.P.bind(this),
+        S: this.S.bind(this),
+        l: this.l.bind(this),
+      }).attach(this),
+      l(this.vl.bind(this)),
+      l(this.wl.bind(this));
+  }
+  onAttach(t) {
+    t.setAttribute("data-media-quality-slider", ""),
+      S(t, "aria-label", "Video Quality");
+    const { qualities: e, canSetQuality: s } = this.a.$state,
+      i = it(() => s() && e().length > 0);
+    this.setAttributes({ "data-supported": i, "aria-hidden": V(() => !i()) });
+  }
+  O() {
+    const { value: t } = this.$state;
+    return t();
+  }
+  P() {
+    const { quality: t } = this.a.$state;
+    if (!t()) return "";
+    const { height: e, bitrate: s } = t(),
+      i = s && s > 0 ? `${(s / 1e6).toFixed(2)} Mbps` : null;
+    return e ? `${e}p${i ? ` (${i})` : ""}` : "Auto";
+  }
+  vl() {
+    const t = this.Rc();
+    this.$state.max.set(Math.max(0, t.length - 1));
+  }
+  wl() {
+    let { quality: t } = this.a.$state,
+      e = this.Rc(),
+      s = Math.max(0, e.indexOf(t()));
+    this.$state.value.set(s), this.dispatch("value-change", { detail: s });
+  }
+  v() {
+    const { disabled: t } = this.$props,
+      { canSetQuality: e, qualities: s } = this.a.$state;
+    return t() || s().length <= 1 || !e();
+  }
+  Za(t) {
+    if (!t.trigger) return;
+    const { qualities: e } = this.a,
+      s = u(this.Rc)[t.detail];
+    this.a.remote.changeQuality(e.indexOf(s), t);
+  }
+  l(t) {
+    this.zh(t);
+  }
+  S(t) {
+    this.zh(t);
+  }
+}
+(yi.props = { ...Y.props, step: 1, keyStep: 1, shiftKeyMultiplier: 1 }),
+  (yi.state = Et);
+class oe extends v {
+  constructor() {
+    super(), (this.Ah = $(null)), (this.mf = !1);
+    const { noSwipeGesture: t } = this.$props;
+    new Y({
+      kh: () => !t(),
+      Y: this.Y.bind(this),
+      qa: this.qa.bind(this),
+      eb: this.eb.bind(this),
+      Da: this.Da,
+      v: this.v.bind(this),
+      O: this.O.bind(this),
+      P: this.P.bind(this),
+      ef: this.ef.bind(this),
+      S: this.S.bind(this),
+      Dd: this.Dd.bind(this),
+      l: this.l.bind(this),
+    });
+  }
+  onSetup() {
+    (this.a = y()),
+      K(Mt, {
+        default: "time",
+        value: this.xl.bind(this),
+        time: this.yl.bind(this),
+      }),
+      this.setAttributes({ "data-chapters": this.zl.bind(this) }),
+      this.setStyles({ "--slider-progress": this.Al.bind(this) }),
+      l(this.Qb.bind(this)),
+      l(this.Bl.bind(this));
+  }
+  onAttach(t) {
+    t.setAttribute("data-media-time-slider", ""), S(t, "aria-label", "Seek");
+  }
+  onConnect(t) {
+    l(this.Cl.bind(this)), Jt(this.a.textTracks, "chapters", this.Ah.set);
+  }
+  Al() {
+    const { bufferedEnd: t, duration: e } = this.a.$state;
+    return G(Math.min(t() / Math.max(e(), 1), 1) * 100, 3) + "%";
+  }
+  zl() {
+    const { duration: t } = this.a.$state;
+    return this.Ah()?.cues.length && Number.isFinite(t()) && t() > 0;
+  }
+  Bl() {
+    this.lf = St(this.Ja.bind(this), this.$props.seekingRequestThrottle());
+  }
+  Qb() {
+    if (this.$state.hidden()) return;
+    const { value: t, dragging: e } = this.$state,
+      s = this.Y();
+    u(e) || (t.set(s), this.dispatch("value-change", { detail: s }));
+  }
+  Cl() {
+    const t = this.a.player.el,
+      { nh: e } = j(Ne);
+    t && e() && m(t, "data-preview", this.$state.active());
+  }
+  Ja(t, e) {
+    this.a.remote.seeking(t, e);
+  }
+  Dl(t, e, s) {
+    this.lf.cancel();
+    const { live: i } = this.a.$state;
+    if (i() && e >= 99) {
+      this.a.remote.seekToLiveEdge(s);
+      return;
+    }
+    this.a.remote.seek(t, s);
+  }
+  ef(t) {
+    const { pauseWhileDragging: e } = this.$props;
+    if (e()) {
+      const { paused: s } = this.a.$state;
+      (this.mf = !s()), this.a.remote.pause(t);
+    }
+  }
+  S(t) {
+    this.lf(this.Wb(t.detail), t);
+  }
+  Dd(t) {
+    const { seeking: e } = this.a.$state;
+    u(e) || this.Ja(this.Wb(t.detail), t);
+    const s = t.detail;
+    this.Dl(this.Wb(s), s, t);
+    const { pauseWhileDragging: i } = this.$props;
+    i() && this.mf && (this.a.remote.play(t), (this.mf = !1));
+  }
+  l(t) {
+    const { dragging: e } = this.$state;
+    e() || !t.trigger || this.Dd(t);
+  }
+  Y() {
+    const { currentTime: t } = this.a.$state;
+    return this.El(t());
+  }
+  qa() {
+    const t = (this.$props.step() / this.a.$state.duration()) * 100;
+    return Number.isFinite(t) ? t : 1;
+  }
+  eb() {
+    const t = (this.$props.keyStep() / this.a.$state.duration()) * 100;
+    return Number.isFinite(t) ? t : 1;
+  }
+  Da(t) {
+    return G(t, 3);
+  }
+  v() {
+    const { disabled: t } = this.$props,
+      { canSeek: e } = this.a.$state;
+    return t() || !e();
+  }
+  O() {
+    const { value: t } = this.$state;
+    return Math.round(t());
+  }
+  P() {
+    const t = this.Wb(this.$state.value()),
+      { duration: e } = this.a.$state;
+    return Number.isFinite(t) ? `${ae(t)} out of ${ae(e())}` : "live";
+  }
+  Wb(t) {
+    const { duration: e } = this.a.$state;
+    return G((t / 100) * e(), 5);
+  }
+  El(t) {
+    const { liveEdge: e, duration: s } = this.a.$state,
+      i = Math.max(0, Math.min(1, e() ? 1 : Math.min(t, s()) / s()));
+    return Number.isNaN(i) ? 0 : Number.isFinite(i) ? i * 100 : 100;
+  }
+  xl(t) {
+    const e = this.Wb(t),
+      { live: s, duration: i } = this.a.$state;
+    return Number.isFinite(e) ? (s() ? e - i() : e).toFixed(0) : "LIVE";
+  }
+  yl(t, e) {
+    const s = this.Wb(t),
+      { live: i, duration: a } = this.a.$state,
+      r = i() ? s - a() : s;
+    return Number.isFinite(s)
+      ? `${r < 0 ? "-" : ""}${ie(Math.abs(r), e)}`
+      : "LIVE";
+  }
+}
+(oe.props = {
+  ...Y.props,
+  step: 0.1,
+  keyStep: 5,
+  shiftKeyMultiplier: 2,
+  pauseWhileDragging: !1,
+  noSwipeGesture: !1,
+  seekingRequestThrottle: 100,
+}),
+  (oe.state = Et);
+var Vn = Object.defineProperty,
+  Fn = Object.getOwnPropertyDescriptor,
+  he = (n, t, e, s) => {
+    for (
+      var i = s > 1 ? void 0 : s ? Fn(t, e) : t, a = n.length - 1, r;
+      a >= 0;
+      a--
+    )
+      (r = n[a]) && (i = (s ? r(t, e, i) : r(i)) || i);
+    return s && i && Vn(t, e, i), i;
+  };
+class Ht extends v {
+  constructor() {
+    super(...arguments),
+      (this.yb = null),
+      (this.ja = []),
+      (this.Gd = $(null)),
+      (this.ka = $([])),
+      (this.Xb = $(-1)),
+      (this.Hd = $(-1)),
+      (this.Sc = 0),
+      (this.Ml = yt((t) => {
+        let e,
+          s = this.ka(),
+          { clipStartTime: i } = this.a.$state,
+          a = i(),
+          r = this.qf(s);
+        for (let o = this.Sc; o < this.ja.length; o++)
+          if (
+            ((e = this.pf(s[o], t, a, r)),
+            this.ja[o]?.style.setProperty("--chapter-progress", e + "%"),
+            e < 100)
+          ) {
+            this.Sc = o;
+            break;
+          }
+      })),
+      (this.Nl = it(this.Ol.bind(this))),
+      (this.Id = _e(
+        () => {
+          const t = u(this.Gd);
+          !this.scope ||
+            !t ||
+            !t.cues.length ||
+            (this.ka.set(this.Pl(t.cues)), this.Xb.set(0), (this.Sc = 0));
+        },
+        150,
+        !0
+      ));
+  }
+  get cues() {
+    return this.ka();
+  }
+  get activeCue() {
+    return this.ka()[this.Xb()] || null;
+  }
+  get activePointerCue() {
+    return this.ka()[this.Hd()] || null;
+  }
+  onSetup() {
+    (this.a = y()), (this.Fd = qt(oe.state));
+  }
+  onAttach(t) {
+    Jt(this.a.textTracks, "chapters", this.Bh.bind(this)),
+      l(this.Fl.bind(this));
+  }
+  onConnect() {
+    x(() => this.z.bind(this));
+  }
+  onDestroy() {
+    this.Bh(null);
+  }
+  setRefs(t) {
+    if (((this.ja = t), this.nf?.dispose(), this.ja.length === 1)) {
+      const e = this.ja[0];
+      (e.style.width = "100%"),
+        e.style.setProperty("--chapter-fill", "var(--slider-fill)"),
+        e.style.setProperty("--chapter-progress", "var(--slider-progress)");
+    } else this.ja.length > 0 && Ut(() => this.Gl(), (this.nf = la()));
+  }
+  Bh(t) {
+    u(this.Gd) !== t && (this.z(), this.Gd.set(t));
+  }
+  z() {
+    (this.ja = []),
+      this.ka.set([]),
+      this.Xb.set(-1),
+      this.Hd.set(-1),
+      (this.Sc = 0),
+      this.nf?.dispose();
+  }
+  Gl() {
+    this.ja.length && l(this.Hl.bind(this));
+  }
+  Hl() {
+    const { hidden: t } = this.Fd;
+    t() ||
+      (l(this.Il.bind(this)),
+      l(this.Jl.bind(this)),
+      l(this.Kl.bind(this)),
+      l(this.Ll.bind(this)));
+  }
+  Il() {
+    const t = this.ka();
+    if (!t.length) return;
+    let e,
+      { clipStartTime: s, clipEndTime: i } = this.a.$state,
+      a = s(),
+      r = i() || t[t.length - 1].endTime,
+      o = r - a,
+      h = 100;
+    for (let c = 0; c < t.length; c++)
+      if (((e = t[c]), this.ja[c])) {
+        const d =
+          c === t.length - 1
+            ? h
+            : G(((e.endTime - Math.max(a, e.startTime)) / o) * 100, 3);
+        (this.ja[c].style.width = d + "%"), (h -= d);
+      }
+  }
+  Jl() {
+    let { liveEdge: t, clipStartTime: e, duration: s } = this.a.$state,
+      { fillPercent: i, value: a } = this.Fd,
+      r = this.ka(),
+      o = t(),
+      h = u(this.Xb),
+      c = r[h],
+      d = o
+        ? this.ka.length - 1
+        : this.Ch(c && (c.startTime / s()) * 100 <= u(a) ? h : 0, i());
+    o || !c
+      ? this.of(0, r.length, 100)
+      : d > h
+      ? this.of(h, d, 100)
+      : d < h && this.of(d + 1, h + 1, 0);
+    const g = o ? 100 : this.pf(r[d], i(), e(), this.qf(r));
+    this.Dh(this.ja[d], g), this.Xb.set(d);
+  }
+  Kl() {
+    let { pointing: t, pointerPercent: e } = this.Fd;
+    if (!t()) {
+      this.Hd.set(-1);
+      return;
+    }
+    const s = this.Ch(0, e());
+    this.Hd.set(s);
+  }
+  of(t, e, s) {
+    for (let i = t; i < e; i++) this.Dh(this.ja[i], s);
+  }
+  Dh(t, e) {
+    t &&
+      (t.style.setProperty("--chapter-fill", e + "%"),
+      m(t, "data-active", e > 0 && e < 100),
+      m(t, "data-ended", e === 100));
+  }
+  Ch(t, e) {
+    let s = 0,
+      i = this.ka();
+    if (e === 0) return 0;
+    if (e === 100) return i.length - 1;
+    let { clipStartTime: a } = this.a.$state,
+      r = a(),
+      o = this.qf(i);
+    for (let h = t; h < i.length; h++)
+      if (((s = this.pf(i[h], e, r, o)), s >= 0 && s < 100)) return h;
+    return 0;
+  }
+  Ll() {
+    this.Ml(this.Nl());
+  }
+  Ol() {
+    const { bufferedEnd: t, duration: e } = this.a.$state;
+    return G(Math.min(t() / Math.max(e(), 1), 1), 3) * 100;
+  }
+  qf(t) {
+    const { clipEndTime: e } = this.a.$state,
+      s = e();
+    return s > 0 ? s : t[t.length - 1]?.endTime || 0;
+  }
+  pf(t, e, s, i) {
+    if (this.ka().length === 0) return 0;
+    const a = i - s,
+      r = Math.max(0, t.startTime - s),
+      o = Math.min(i, t.endTime) - s,
+      h = r / a,
+      c = h * 100,
+      d = Math.min(1, h + (o - r) / a) * 100;
+    return Math.max(0, G(e >= d ? 100 : ((e - c) / (d - c)) * 100, 3));
+  }
+  Pl(t) {
+    let e = [],
+      { clipStartTime: s, clipEndTime: i, duration: a } = this.a.$state,
+      r = s(),
+      o = i() || 1 / 0;
+    t = t.filter((d) => d.startTime <= o && d.endTime >= r);
+    const h = t[0];
+    h && h.startTime > r && e.push(new window.VTTCue(r, h.startTime, ""));
+    for (let d = 0; d < t.length - 1; d++) {
+      const g = t[d],
+        b = t[d + 1];
+      if ((e.push(g), b)) {
+        const f = b.startTime - g.endTime;
+        f > 0 && e.push(new window.VTTCue(g.endTime, g.endTime + f, ""));
+      }
+    }
+    const c = t[t.length - 1];
+    if (c) {
+      e.push(c);
+      const d = a();
+      d >= 0 &&
+        d - c.endTime > 1 &&
+        e.push(new window.VTTCue(c.endTime, a(), ""));
+    }
+    return e;
+  }
+  Fl() {
+    const { source: t } = this.a.$state;
+    t(), this.pc();
+  }
+  pc() {
+    if (!this.scope) return;
+    const { disabled: t } = this.$props;
+    if (t()) {
+      this.ka.set([]), this.Xb.set(0), (this.Sc = 0);
+      return;
+    }
+    const e = this.Gd();
+    if (e) {
+      const s = this.Id.bind(this);
+      s(),
+        x(p(e, "add-cue", s)),
+        x(p(e, "remove-cue", s)),
+        l(this.Ql.bind(this));
+    }
+    return (
+      (this.yb = this.Rl()),
+      this.yb && l(this.Sl.bind(this)),
+      () => {
+        this.yb && ((this.yb.textContent = ""), (this.yb = null));
+      }
+    );
+  }
+  Ql() {
+    this.a.$state.duration(), this.Id();
+  }
+  Sl() {
+    const t = this.activePointerCue || this.activeCue;
+    this.yb && (this.yb.textContent = t?.text || "");
+  }
+  Tl() {
+    let t = this.el;
+    for (; t && t.getAttribute("role") !== "slider"; ) t = t.parentElement;
+    return t;
+  }
+  Rl() {
+    const t = this.Tl();
+    return t ? t.querySelector('[data-part="chapter-title"]') : null;
+  }
+}
+(Ht.props = { disabled: !1 }),
+  he([k], Ht.prototype, "cues", 1),
+  he([k], Ht.prototype, "activeCue", 1),
+  he([k], Ht.prototype, "activePointerCue", 1),
+  he([I], Ht.prototype, "setRefs", 1);
+const N = pt();
+function Bn(n, t) {
+  const e = ca(n, t);
+  for (const { el: s, top: i, left: a } of e)
+    s.scroll({ top: i, left: a, behavior: t.behavior });
+}
+function Wn(n, t = {}) {
+  Bn(n, { scrollMode: "if-needed", block: "center", inline: "center", ...t });
+}
+const Qn = ["a[href]", "[tabindex]", "input", "select", "button"]
+    .map((n) => `${n}:not([aria-hidden='true'])`)
+    .join(","),
+  Un = new Set([
+    "Escape",
+    "Tab",
+    "ArrowUp",
+    "ArrowDown",
+    "Home",
+    "PageUp",
+    "End",
+    "PageDown",
+    "Enter",
+    " ",
+  ]);
+class Kn {
+  constructor(t) {
+    (this.j = t), (this.Tc = -1), (this.Sa = null), (this.ra = []);
+  }
+  get A() {
+    return this.ra;
+  }
+  Ul(t) {
+    p(t, "focus", this.Ec.bind(this)),
+      (this.Sa = t),
+      x(() => {
+        this.Sa = null;
+      });
+  }
+  yd() {
+    this.Sa &&
+      (this.Ha(),
+      p(this.Sa, "keyup", this.hc.bind(this)),
+      p(this.Sa, "keydown", this.ic.bind(this)),
+      x(() => {
+        (this.Tc = -1), (this.ra = []);
+      }));
+  }
+  Ha() {
+    (this.Tc = 0), (this.ra = this.Vl());
+  }
+  Eh(t = this.Fh()) {
+    const e = this.ra[t];
+    e &&
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          Wn(e, {
+            behavior: "smooth",
+            boundary: (s) => !s.hasAttribute("data-root"),
+          });
+        });
+      });
+  }
+  Gh(t = !0) {
+    const e = this.Fh();
+    this.Yb(e >= 0 ? e : 0, t);
+  }
+  Yb(t, e = !0) {
+    (this.Tc = t),
+      this.ra[t]
+        ? (this.ra[t].focus({ preventScroll: !0 }), e && this.Eh(t))
+        : this.Sa?.focus({ preventScroll: !0 });
+  }
+  Fh() {
+    return this.ra.findIndex(
+      (t) =>
+        document.activeElement === t ||
+        (t.getAttribute("role") === "menuitemradio" &&
+          t.getAttribute("aria-checked") === "true")
+    );
+  }
+  Ec() {
+    this.Tc >= 0 || (this.Ha(), this.Gh());
+  }
+  Hh(t) {
+    const e = t.target;
+    if (da(t) && e instanceof Element) {
+      const s = e.getAttribute("role");
+      return !/a|input|select|button/.test(e.localName) && !s;
+    }
+    return Un.has(t.key);
+  }
+  hc(t) {
+    this.Hh(t) && (t.stopPropagation(), t.preventDefault());
+  }
+  ic(t) {
+    if (this.Hh(t))
+      switch ((t.stopPropagation(), t.preventDefault(), t.key)) {
+        case "Escape":
+          this.j.Wl(t);
+          break;
+        case "Tab":
+          this.Yb(this.rf(t.shiftKey ? -1 : 1));
+          break;
+        case "ArrowUp":
+          this.Yb(this.rf(-1));
+          break;
+        case "ArrowDown":
+          this.Yb(this.rf(1));
+          break;
+        case "Home":
+        case "PageUp":
+          this.Yb(0);
+          break;
+        case "End":
+        case "PageDown":
+          this.Yb(this.ra.length - 1);
+          break;
+      }
+  }
+  rf(t) {
+    let e = this.Tc;
+    do e = (e + t + this.ra.length) % this.ra.length;
+    while (this.ra[e]?.offsetParent === null);
+    return e;
+  }
+  Vl() {
+    if (!this.Sa) return [];
+    const t = this.Sa.querySelectorAll(Qn),
+      e = [],
+      s = (i) => i.getAttribute("role") === "menu";
+    for (const i of t)
+      Pt(i) && i.offsetParent !== null && Ts(this.Sa, i, s) && e.push(i);
+    return e;
+  }
+}
+var Xn = Object.defineProperty,
+  Yn = Object.getOwnPropertyDescriptor,
+  Rt = (n, t, e, s) => {
+    for (
+      var i = s > 1 ? void 0 : s ? Yn(t, e) : t, a = n.length - 1, r;
+      a >= 0;
+      a--
+    )
+      (r = n[a]) && (i = (s ? r(t, e, i) : r(i)) || i);
+    return s && i && Xn(t, e, i), i;
+  };
+let Jn = 0;
+class At extends v {
+  constructor() {
+    super(),
+      (this.T = $(!1)),
+      (this.Ed = $(!1)),
+      (this.M = $(null)),
+      (this.q = $(null)),
+      (this.Vc = new Set()),
+      (this.Jd = null),
+      (this.Ld = !1),
+      (this.Ih = $(!1)),
+      (this.Md = new Set()),
+      (this.zf = !1),
+      (this.im = this.jm.bind(this)),
+      (this.Cf = !1),
+      (this.gm = this.km.bind(this)),
+      (this.hm = this.lm.bind(this)),
+      (this.pa = yt(() => {
+        const e = u(this.q);
+        if (!e) return;
+        let s = 0,
+          i = getComputedStyle(e),
+          a = [...e.children];
+        for (const r of [
+          "paddingTop",
+          "paddingBottom",
+          "borderTopWidth",
+          "borderBottomWidth",
+        ])
+          s += parseFloat(i[r]) || 0;
+        for (const r of a)
+          if (Pt(r) && r.style.display === "contents") a.push(...r.children);
+          else if (r.nodeType === 3)
+            s += parseFloat(getComputedStyle(r).fontSize);
+          else if (Pt(r)) {
+            if (!wa(r)) continue;
+            const o = getComputedStyle(r);
+            s +=
+              r.offsetHeight +
+              (parseFloat(o.marginTop) || 0) +
+              (parseFloat(o.marginBottom) || 0);
+          }
+        st(e, "--menu-height", s + "px");
+      })),
+      (this.Bf = !1);
+    const { showDelay: t } = this.$props;
+    this.Kd = new ii({
+      M: this.M,
+      q: this.q,
+      ih: t,
+      yd: (e, s, i) => {
+        vt(e, (r) => {
+          this.T() ? i(r) : s(r);
+        });
+        const a = this.Xl();
+        a &&
+          vt(a, (r) => {
+            r.stopPropagation(), i(r);
+          });
+      },
+      E: this.Yl.bind(this),
+    });
+  }
+  get triggerElement() {
+    return this.M();
+  }
+  get contentElement() {
+    return this.q();
+  }
+  get isSubmenu() {
+    return !!this.Uc;
+  }
+  onSetup() {
+    this.a = y();
+    const t = ++Jn;
+    (this.sf = `media-menu-${t}`),
+      (this.tf = `media-menu-button-${t}`),
+      (this.Zb = new Kn({ Wl: this.close.bind(this) })),
+      X(N) && (this.Uc = j(N)),
+      this.Zl(),
+      this.setAttributes({
+        "data-open": this.T,
+        "data-root": !this.isSubmenu,
+        "data-submenu": this.isSubmenu,
+        "data-disabled": this.v.bind(this),
+      }),
+      K(N, {
+        _l: this.M,
+        q: this.q,
+        T: this.T,
+        _b: $(""),
+        Um: !!this.Uc,
+        gb: this.gb.bind(this),
+        uf: this.uf.bind(this),
+        vf: this.vf.bind(this),
+        wf: this.wf.bind(this),
+        xf: this.xf.bind(this),
+        yf: this.yf.bind(this),
+        $l: (e) => {
+          this.Md.add(e),
+            x(() => {
+              this.Md.delete(e);
+            });
+        },
+      });
+  }
+  onAttach(t) {
+    t.style.setProperty("display", "contents");
+  }
+  onConnect(t) {
+    l(this.am.bind(this)), this.isSubmenu && this.Uc?.yf(this);
+  }
+  onDestroy() {
+    this.M.set(null), this.q.set(null), (this.Jd = null), this.Md.clear();
+  }
+  Zl() {
+    let t = -1,
+      e = X(jt) ? j(jt) : null;
+    K(jt, {
+      onDragStart: () => {
+        e?.onDragStart?.(), window.clearTimeout(t), (t = -1), (this.Ld = !0);
+      },
+      onDragEnd: () => {
+        e?.onDragEnd?.(),
+          (t = window.setTimeout(() => {
+            (this.Ld = !1), (t = -1);
+          }, 300));
+      },
+    });
+  }
+  am() {
+    const t = this.bm();
+    this.isSubmenu || this.pa(),
+      this.Jh(t),
+      t &&
+        (l(() => {
+          const { height: e } = this.a.$state,
+            s = this.q();
+          s && st(s, "--player-height", 100 + "%");
+        }),
+        this.Zb.yd(),
+        this.listen("pointerup", this.cm.bind(this)),
+        p(window, "pointerup", this.dm.bind(this)));
+  }
+  uf(t) {
+    const e = t.el,
+      s = this.isSubmenu,
+      i = V(this.v.bind(this));
+    S(e, "tabindex", s ? "-1" : "0"),
+      S(e, "role", s ? "menuitem" : "button"),
+      m(e, "id", this.tf),
+      m(e, "aria-haspopup", "menu"),
+      m(e, "aria-expanded", "false"),
+      m(e, "data-root", !this.isSubmenu),
+      m(e, "data-submenu", this.isSubmenu),
+      l(() => {
+        m(e, "data-open", this.T()), m(e, "aria-disabled", i());
+      }),
+      this.M.set(e),
+      x(() => {
+        this.M.set(null);
+      });
+  }
+  vf(t) {
+    const e = t.el;
+    e.style.setProperty("display", "none"),
+      m(e, "id", this.sf),
+      S(e, "role", "menu"),
+      S(e, "tabindex", "-1"),
+      m(e, "data-root", !this.isSubmenu),
+      m(e, "data-submenu", this.isSubmenu),
+      this.q.set(e),
+      x(() => this.q.set(null)),
+      l(() => m(e, "data-open", this.T())),
+      this.Zb.Ul(e),
+      this.Jh(!1);
+    const s = this.em.bind(this);
+    this.isSubmenu
+      ? this.Uc?.$l(s)
+      : (t.listen("transitionstart", s),
+        t.listen("transitionend", s),
+        t.listen("animationend", this.pa),
+        t.listen("vds-menu-resize", this.pa));
+  }
+  wf(t) {
+    this.Jd = t;
+  }
+  Jh(t) {
+    const e = u(this.q);
+    e && m(e, "aria-hidden", Kt(!t));
+  }
+  xf(t) {
+    this.Ih.set(t);
+  }
+  Yl(t, e) {
+    if (((this.zf = Qt(e)), e?.stopPropagation(), this.T() === t)) return;
+    if (this.v()) {
+      t && this.Kd.hide(e);
+      return;
+    }
+    this.el?.dispatchEvent(
+      new Event("vds-menu-resize", { bubbles: !0, composed: !0 })
+    );
+    const s = this.M(),
+      i = this.q();
+    if (
+      (s && (m(s, "aria-controls", t && this.sf), m(s, "aria-expanded", Kt(t))),
+      i && m(i, "aria-labelledby", t && this.tf),
+      this.T.set(t),
+      this.fm(e),
+      ft(),
+      this.zf)
+    ) {
+      t ? i?.focus() : s?.focus();
+      for (const a of [this.el, i]) a && a.setAttribute("data-keyboard", "");
+    } else
+      for (const a of [this.el, i]) a && a.removeAttribute("data-keyboard");
+    if ((this.dispatch(t ? "open" : "close", { trigger: e }), t))
+      !this.isSubmenu &&
+        this.a.activeMenu !== this &&
+        (this.a.activeMenu?.close(e), (this.a.activeMenu = this)),
+        this.Jd?.Af?.(e);
+    else {
+      if (this.isSubmenu) for (const a of this.Vc) a.close(e);
+      else this.a.activeMenu = null;
+      this.Jd?.Vm?.(e);
+    }
+    t && requestAnimationFrame(this.Kh.bind(this));
+  }
+  Kh() {
+    this.Bf ||
+      this.Cf ||
+      (this.Zb.Ha(),
+      requestAnimationFrame(() => {
+        this.zf ? this.Zb.Gh() : this.Zb.Eh();
+      }));
+  }
+  bm() {
+    return !this.v() && this.T();
+  }
+  v() {
+    return this.Ed() || this.Ih();
+  }
+  gb(t) {
+    this.Ed.set(t);
+  }
+  cm(t) {
+    const e = this.q();
+    this.Ld || (e && Ps(e, t)) || t.stopPropagation();
+  }
+  dm(t) {
+    const e = this.q();
+    this.Ld || (e && Ps(e, t)) || this.close(t);
+  }
+  Xl() {
+    const t = this.el?.querySelector('[data-part="close-target"]');
+    return this.el &&
+      t &&
+      Ts(this.el, t, (e) => e.getAttribute("role") === "menu")
+      ? t
+      : null;
+  }
+  fm(t) {
+    this.isSubmenu ||
+      (this.T()
+        ? this.a.remote.pauseControls(t)
+        : this.a.remote.resumeControls(t));
+  }
+  yf(t) {
+    this.Vc.add(t), p(t, "open", this.gm), p(t, "close", this.hm), x(this.im);
+  }
+  jm(t) {
+    this.Vc.delete(t);
+  }
+  km(t) {
+    this.Cf = !0;
+    const e = this.q();
+    this.isSubmenu && this.triggerElement?.setAttribute("aria-hidden", "true");
+    for (const s of this.Vc)
+      if (s !== t.target)
+        for (const i of [s.el, s.triggerElement])
+          i?.setAttribute("aria-hidden", "true");
+    if (e) {
+      const s = t.target.el;
+      for (const i of e.children)
+        i.contains(s)
+          ? i.setAttribute("data-open", "")
+          : i !== s && i.setAttribute("data-hidden", "");
+    }
+  }
+  lm(t) {
+    this.Cf = !1;
+    const e = this.q();
+    this.isSubmenu && this.triggerElement?.setAttribute("aria-hidden", "false");
+    for (const s of this.Vc)
+      for (const i of [s.el, s.triggerElement])
+        i?.setAttribute("aria-hidden", "false");
+    if (e)
+      for (const s of e.children)
+        s.removeAttribute("data-open"), s.removeAttribute("data-hidden");
+  }
+  em(t) {
+    const e = this.q();
+    e &&
+      t.propertyName === "height" &&
+      ((this.Bf = t.type === "transitionstart"),
+      m(e, "data-transition", this.Bf ? "height" : null),
+      this.T() && this.Kh());
+    for (const s of this.Md) s(t);
+  }
+  open(t) {
+    u(this.T) || (this.Kd.show(t), ft());
+  }
+  close(t) {
+    u(this.T) && (this.Kd.hide(t), ft());
+  }
+}
+(At.props = { showDelay: 0 }),
+  Rt([k], At.prototype, "triggerElement", 1),
+  Rt([k], At.prototype, "contentElement", 1),
+  Rt([k], At.prototype, "isSubmenu", 1),
+  Rt([I], At.prototype, "open", 1),
+  Rt([I], At.prototype, "close", 1);
+var zn = Object.defineProperty,
+  Zn = Object.getOwnPropertyDescriptor,
+  tr = (n, t, e, s) => {
+    for (
+      var i = s > 1 ? void 0 : s ? Zn(t, e) : t, a = n.length - 1, r;
+      a >= 0;
+      a--
+    )
+      (r = n[a]) && (i = (s ? r(t, e, i) : r(i)) || i);
+    return s && i && zn(t, e, i), i;
+  };
+class le extends v {
+  constructor() {
+    super(), (this.Lh = $(null)), new ot();
+  }
+  get expanded() {
+    return this.n?.T() ?? !1;
+  }
+  onSetup() {
+    this.n = j(N);
+  }
+  onAttach(t) {
+    this.n.uf(this), l(this.Nc.bind(this)), S(t, "type", "button");
+  }
+  onConnect(t) {
+    l(this.mm.bind(this)), this.Gc();
+    const e = new MutationObserver(this.Gc.bind(this));
+    e.observe(t, {
+      attributeFilter: ["data-part"],
+      childList: !0,
+      subtree: !0,
+    }),
+      x(() => e.disconnect()),
+      vt(t, (s) => {
+        this.dispatch("select", { trigger: s });
+      });
+  }
+  Nc() {
+    this.n.xf(this.$props.disabled());
+  }
+  mm() {
+    const t = this.Lh();
+    t &&
+      l(() => {
+        const e = this.n._b();
+        e && (t.textContent = e);
+      });
+  }
+  Gc() {
+    const t = this.el?.querySelector('[data-part="hint"]');
+    this.Lh.set(t ?? null);
+  }
+}
+(le.props = { disabled: !1 }), tr([k], le.prototype, "expanded", 1);
+class er extends le {}
+class sr extends v {
+  constructor() {
+    super(...arguments), (this.G = null);
+  }
+  onSetup() {
+    (this.a = y()), K(ce, { xb: this.nm.bind(this) });
+  }
+  onAttach(t) {
+    t.style.setProperty("display", "contents");
+  }
+  onConnect(t) {}
+  onDestroy() {
+    this.G?.remove(), (this.G = null);
+  }
+  nm(t) {
+    this.Mh(!1),
+      (this.G = t),
+      It(() => {
+        It(() => {
+          this.connectScope && l(this.Nc.bind(this));
+        });
+      });
+  }
+  Nc() {
+    const { fullscreen: t } = this.a.$state,
+      { disabled: e } = this.$props,
+      s = e();
+    this.Mh(s === "fullscreen" ? !t() : !s);
+  }
+  Mh(t) {
+    if (!this.G) return;
+    let e = this.om(this.$props.container());
+    if (!e) return;
+    const s = this.G.parentElement === e;
+    m(this.G, "data-portal", t),
+      t
+        ? s || (this.G.remove(), e.append(this.G))
+        : s &&
+          this.G.parentElement === e &&
+          (this.G.remove(), this.el?.append(this.G));
+  }
+  om(t) {
+    return Pt(t) ? t : t ? document.querySelector(t) : document.body;
+  }
+}
+sr.props = { container: null, disabled: !1 };
+const ce = pt();
+class vi extends v {
+  constructor() {
+    super(), new ot();
+    const { placement: t } = this.$props;
+    this.setAttributes({ "data-placement": t });
+  }
+  onAttach(t) {
+    if (((this.n = j(N)), this.n.vf(this), X(ce))) {
+      const e = j(ce);
+      e && (K(ce, null), e.xb(t), x(() => e.xb(null)));
+    }
+  }
+  onConnect(t) {
+    l(this.bf.bind(this));
+  }
+  bf() {
+    if (!this.el) return;
+    const t = this.$props.placement();
+    if (t) {
+      Object.assign(this.el.style, {
+        position: "absolute",
+        top: 0,
+        left: 0,
+        width: "max-content",
+      });
+      const { offset: e, alignOffset: s } = this.$props;
+      return ks(this.el, this.Bd(), t, {
+        offsetVarName: "media-menu",
+        xOffset: s(),
+        yOffset: e(),
+      });
+    } else this.el.removeAttribute("style"), (this.el.style.display = "none");
+  }
+  Bd() {
+    return this.n._l();
+  }
+}
+vi.props = { placement: null, offset: 0, alignOffset: 0 };
+const Qe = pt();
+class Ct extends tt {
+  constructor() {
+    super(...arguments),
+      (this.$b = new Set()),
+      (this.Ta = $("")),
+      (this.e = null),
+      (this.sm = this.E.bind(this));
+  }
+  get pm() {
+    return Array.from(this.$b).map((t) => t.Ta());
+  }
+  get value() {
+    return this.Ta();
+  }
+  set value(t) {
+    this.E(t);
+  }
+  onSetup() {
+    K(Qe, { add: this.qm.bind(this), remove: this.rm.bind(this) });
+  }
+  onAttach(t) {
+    X(N) || S(t, "role", "radiogroup"), this.setAttributes({ value: this.Ta });
+  }
+  onDestroy() {
+    this.$b.clear();
+  }
+  qm(t) {
+    this.$b.has(t) ||
+      (this.$b.add(t), (t.Nd = this.sm), t.Wc(t.Ta() === this.Ta()));
+  }
+  rm(t) {
+    (t.Nd = null), this.$b.delete(t);
+  }
+  E(t, e) {
+    const s = u(this.Ta);
+    if (!t || t === s) return;
+    const i = this.Nh(s),
+      a = this.Nh(t);
+    i?.Wc(!1, e), a?.Wc(!0, e), this.Ta.set(t), this.l?.(t, e);
+  }
+  Nh(t) {
+    for (const e of this.$b) if (t === u(e.Ta)) return e;
+    return null;
+  }
+}
+var ir = Object.defineProperty,
+  ar = Object.getOwnPropertyDescriptor,
+  $i = (n, t, e, s) => {
+    for (
+      var i = s > 1 ? void 0 : s ? ar(t, e) : t, a = n.length - 1, r;
+      a >= 0;
+      a--
+    )
+      (r = n[a]) && (i = (s ? r(t, e, i) : r(i)) || i);
+    return s && i && ir(t, e, i), i;
+  };
+class Ue extends v {
+  get values() {
+    return this.e.pm;
+  }
+  get value() {
+    return this.e.value;
+  }
+  set value(t) {
+    this.e.value = t;
+  }
+  constructor() {
+    super(), (this.e = new Ct()), (this.e.l = this.l.bind(this));
+  }
+  onSetup() {
+    l(this.N.bind(this));
+  }
+  N() {
+    this.e.value = this.$props.value();
+  }
+  l(t, e) {
+    const s = this.createEvent("change", { detail: t, trigger: e });
+    this.dispatch(s);
+  }
+}
+(Ue.props = { value: "" }),
+  $i([k], Ue.prototype, "values", 1),
+  $i([k], Ue.prototype, "value", 1);
+var nr = Object.defineProperty,
+  rr = Object.getOwnPropertyDescriptor,
+  or = (n, t, e, s) => {
+    for (
+      var i = s > 1 ? void 0 : s ? rr(t, e) : t, a = n.length - 1, r;
+      a >= 0;
+      a--
+    )
+      (r = n[a]) && (i = (s ? r(t, e, i) : r(i)) || i);
+    return s && i && nr(t, e, i), i;
+  };
+class ki extends v {
+  constructor() {
+    super(),
+      (this.zb = $(!1)),
+      (this.e = { Ta: this.$props.value, Wc: this.Wc.bind(this), Nd: null }),
+      new ot();
+  }
+  get checked() {
+    return this.zb();
+  }
+  onSetup() {
+    this.setAttributes({
+      value: this.$props.value,
+      "data-checked": this.zb,
+      "aria-checked": V(this.zb),
+    });
+  }
+  onAttach(t) {
+    const e = X(N);
+    S(t, "tabindex", e ? "-1" : "0"),
+      S(t, "role", e ? "menuitemradio" : "radio"),
+      l(this.N.bind(this));
+  }
+  onConnect(t) {
+    this.tm(), vt(t, this.r.bind(this)), x(this.Fa.bind(this));
+  }
+  Fa() {
+    Ut(() => {
+      j(Qe).remove(this.e);
+    }, this.connectScope);
+  }
+  tm() {
+    j(Qe).add(this.e);
+  }
+  N() {
+    const { value: t } = this.$props,
+      e = t();
+    u(this.zb) && this.e.Nd?.(e);
+  }
+  r(t) {
+    u(this.zb) ||
+      (this.E(!0, t), this.um(t), this.e.Nd?.(u(this.$props.value), t));
+  }
+  Wc(t, e) {
+    u(this.zb) !== t && this.E(t, e);
+  }
+  E(t, e) {
+    this.zb.set(t), this.dispatch("change", { detail: t, trigger: e });
+  }
+  um(t) {
+    this.dispatch("select", { trigger: t });
+  }
+}
+(ki.props = { value: "" }), or([k], ki.prototype, "checked", 1);
+var hr = Object.defineProperty,
+  lr = Object.getOwnPropertyDescriptor,
+  Ke = (n, t, e, s) => {
+    for (
+      var i = s > 1 ? void 0 : s ? lr(t, e) : t, a = n.length - 1, r;
+      a >= 0;
+      a--
+    )
+      (r = n[a]) && (i = (s ? r(t, e, i) : r(i)) || i);
+    return s && i && hr(t, e, i), i;
+  };
+class de extends v {
+  constructor() {
+    super(),
+      (this.J = $(null)),
+      (this.B = $([])),
+      (this.e = new Ct()),
+      (this.e.l = this.l.bind(this));
+  }
+  get value() {
+    return this.e.value;
+  }
+  get disabled() {
+    return !this.B()?.length;
+  }
+  onSetup() {
+    (this.a = y()), X(N) && (this.n = j(N));
+    const { thumbnails: t } = this.$props;
+    this.setAttributes({ "data-thumbnails": () => !!t() });
+  }
+  onAttach(t) {
+    this.n?.wf({ Af: this.Af.bind(this) });
+  }
+  getOptions() {
+    const { clipStartTime: t, clipEndTime: e } = this.a.$state,
+      s = t(),
+      i = e() || 1 / 0;
+    return this.B().map((a, r) => ({
+      cue: a,
+      value: r.toString(),
+      label: a.text,
+      startTime: ie(Math.max(0, a.startTime - s)),
+      duration: ae(Math.min(i, a.endTime) - Math.max(s, a.startTime)),
+    }));
+  }
+  Af() {
+    u(() => this.Qb());
+  }
+  onConnect(t) {
+    l(this.Qb.bind(this)),
+      l(this.sa.bind(this)),
+      l(this.vm.bind(this)),
+      Jt(this.a.textTracks, "chapters", this.J.set);
+  }
+  vm() {
+    const t = this.J();
+    if (!t) return;
+    const e = this.Id.bind(this, t);
+    return (
+      e(),
+      p(t, "add-cue", e),
+      p(t, "remove-cue", e),
+      () => {
+        this.B.set([]);
+      }
+    );
+  }
+  Id(t) {
+    const { clipStartTime: e, clipEndTime: s } = this.a.$state,
+      i = e(),
+      a = s() || 1 / 0;
+    this.B.set([...t.cues].filter((r) => r.startTime <= a && r.endTime >= i));
+  }
+  Qb() {
+    if (!this.n?.T()) return;
+    if (!this.J()) {
+      this.e.value = "-1";
+      return;
+    }
+    const {
+        realCurrentTime: t,
+        clipStartTime: e,
+        clipEndTime: s,
+      } = this.a.$state,
+      i = e(),
+      a = s() || 1 / 0,
+      r = t(),
+      o = this.B().findIndex((h) => ys(h, r));
+    (this.e.value = o.toString()),
+      o >= 0 &&
+        It(() => {
+          if (!this.connectScope) return;
+          const h = this.B()[o],
+            c = this.el.querySelector("[aria-checked='true']"),
+            d = Math.max(i, h.startTime),
+            g = Math.min(a, h.endTime) - d,
+            b = (Math.max(0, r - d) / g) * 100;
+          c && st(c, "--progress", G(b, 3) + "%");
+        });
+  }
+  sa() {
+    this.n?.gb(this.disabled);
+  }
+  l(t, e) {
+    if (this.disabled || !e) return;
+    const s = +t,
+      i = this.B(),
+      { clipStartTime: a } = this.a.$state;
+    nt(s) &&
+      i?.[s] &&
+      ((this.e.value = s.toString()),
+      this.a.remote.seek(i[s].startTime - a(), e),
+      this.dispatch("change", { detail: i[s], trigger: e }));
+  }
+}
+(de.props = { thumbnails: null }),
+  Ke([k], de.prototype, "value", 1),
+  Ke([k], de.prototype, "disabled", 1),
+  Ke([I], de.prototype, "getOptions", 1);
+var cr = Object.defineProperty,
+  dr = Object.getOwnPropertyDescriptor,
+  Xe = (n, t, e, s) => {
+    for (
+      var i = s > 1 ? void 0 : s ? dr(t, e) : t, a = n.length - 1, r;
+      a >= 0;
+      a--
+    )
+      (r = n[a]) && (i = (s ? r(t, e, i) : r(i)) || i);
+    return s && i && cr(t, e, i), i;
+  };
+class Nt extends v {
+  get value() {
+    return this.e.value;
+  }
+  get disabled() {
+    const { audioTracks: t } = this.a.$state;
+    return t().length <= 1;
+  }
+  constructor() {
+    super(), (this.e = new Ct()), (this.e.l = this.l.bind(this));
+  }
+  onSetup() {
+    (this.a = y()), X(N) && (this.n = j(N));
+  }
+  onConnect(t) {
+    l(this.N.bind(this)), l(this.sa.bind(this)), l(this.Ua.bind(this));
+  }
+  getOptions() {
+    const { audioTracks: t } = this.a.$state;
+    return t().map((e) => ({
+      track: e,
+      label: e.label,
+      value: e.label.toLowerCase(),
+    }));
+  }
+  N() {
+    this.e.value = this.Y();
+  }
+  Ua() {
+    const { emptyLabel: t } = this.$props,
+      { audioTrack: e } = this.a.$state,
+      s = e();
+    this.n?._b.set(s?.label ?? t());
+  }
+  sa() {
+    this.n?.gb(this.disabled);
+  }
+  Y() {
+    const { audioTrack: t } = this.a.$state,
+      e = t();
+    return e ? e.label.toLowerCase() : "";
+  }
+  l(t, e) {
+    if (this.disabled) return;
+    const s = this.a.audioTracks
+      .toArray()
+      .findIndex((i) => i.label.toLowerCase() === t);
+    if (s >= 0) {
+      const i = this.a.audioTracks[s];
+      this.a.remote.changeAudioTrack(s, e),
+        this.dispatch("change", { detail: i, trigger: e });
+    }
+  }
+}
+(Nt.props = { emptyLabel: "Default" }),
+  Xe([k], Nt.prototype, "value", 1),
+  Xe([k], Nt.prototype, "disabled", 1),
+  Xe([I], Nt.prototype, "getOptions", 1);
+var ur = Object.defineProperty,
+  pr = Object.getOwnPropertyDescriptor,
+  Ye = (n, t, e, s) => {
+    for (
+      var i = s > 1 ? void 0 : s ? pr(t, e) : t, a = n.length - 1, r;
+      a >= 0;
+      a--
+    )
+      (r = n[a]) && (i = (s ? r(t, e, i) : r(i)) || i);
+    return s && i && ur(t, e, i), i;
+  };
+const mr = [1, 1.25, 1.5, 1.75, 2, 2.5, 3, 4];
+class ue extends v {
+  get value() {
+    return this.e.value;
+  }
+  get disabled() {
+    const { gains: t } = this.$props,
+      { canSetAudioGain: e } = this.a.$state;
+    return !e() || t().length === 0;
+  }
+  constructor() {
+    super(), (this.e = new Ct()), (this.e.l = this.l.bind(this));
+  }
+  onSetup() {
+    (this.a = y()), X(N) && (this.n = j(N));
+  }
+  onConnect(t) {
+    l(this.N.bind(this)), l(this.Ua.bind(this)), l(this.sa.bind(this));
+  }
+  getOptions() {
+    const { gains: t, normalLabel: e } = this.$props;
+    return t().map((s) => ({
+      label: s === 1 || s === null ? e : String(s * 100) + "%",
+      value: s.toString(),
+    }));
+  }
+  N() {
+    this.e.value = this.Y();
+  }
+  Ua() {
+    const { normalLabel: t } = this.$props,
+      { audioGain: e } = this.a.$state,
+      s = e();
+    this.n?._b.set(s === 1 || s == null ? t() : String(s * 100) + "%");
+  }
+  sa() {
+    this.n?.gb(this.disabled);
+  }
+  Y() {
+    const { audioGain: t } = this.a.$state;
+    return t()?.toString() ?? "1";
+  }
+  l(t, e) {
+    if (this.disabled) return;
+    const s = +t;
+    this.a.remote.changeAudioGain(s, e),
+      this.dispatch("change", { detail: s, trigger: e });
+  }
+}
+(ue.props = { normalLabel: "Disabled", gains: mr }),
+  Ye([k], ue.prototype, "value", 1),
+  Ye([k], ue.prototype, "disabled", 1),
+  Ye([I], ue.prototype, "getOptions", 1);
+var gr = Object.defineProperty,
+  br = Object.getOwnPropertyDescriptor,
+  Je = (n, t, e, s) => {
+    for (
+      var i = s > 1 ? void 0 : s ? br(t, e) : t, a = n.length - 1, r;
+      a >= 0;
+      a--
+    )
+      (r = n[a]) && (i = (s ? r(t, e, i) : r(i)) || i);
+    return s && i && gr(t, e, i), i;
+  };
+class Gt extends v {
+  get value() {
+    return this.e.value;
+  }
+  get disabled() {
+    const { hasCaptions: t } = this.a.$state;
+    return !t();
+  }
+  constructor() {
+    super(), (this.e = new Ct()), (this.e.l = this.l.bind(this));
+  }
+  onSetup() {
+    (this.a = y()), X(N) && (this.n = j(N));
+  }
+  onConnect(t) {
+    super.onConnect?.(t),
+      l(this.N.bind(this)),
+      l(this.sa.bind(this)),
+      l(this.Ua.bind(this));
+  }
+  getOptions() {
+    const { offLabel: t } = this.$props,
+      { textTracks: e } = this.a.$state;
+    return [
+      { value: "off", label: t },
+      ...e()
+        .filter(W)
+        .map((s) => ({ track: s, label: s.label, value: this.Df(s) })),
+    ];
+  }
+  N() {
+    this.e.value = this.Y();
+  }
+  Ua() {
+    const { offLabel: t } = this.$props,
+      { textTrack: e } = this.a.$state,
+      s = e();
+    this.n?._b.set(s && W(s) && s.mode === "showing" ? s.label : t());
+  }
+  sa() {
+    this.n?.gb(this.disabled);
+  }
+  Y() {
+    const { textTrack: t } = this.a.$state,
+      e = t();
+    return e && W(e) && e.mode === "showing" ? this.Df(e) : "off";
+  }
+  l(t, e) {
+    if (this.disabled) return;
+    if (t === "off") {
+      const i = this.a.textTracks.selected;
+      if (i) {
+        const a = this.a.textTracks.indexOf(i);
+        this.a.remote.changeTextTrackMode(a, "disabled", e),
+          this.dispatch("change", { detail: null, trigger: e });
+      }
+      return;
+    }
+    const s = this.a.textTracks.toArray().findIndex((i) => this.Df(i) === t);
+    if (s >= 0) {
+      const i = this.a.textTracks[s];
+      this.a.remote.changeTextTrackMode(s, "showing", e),
+        this.dispatch("change", { detail: i, trigger: e });
+    }
+  }
+  Df(t) {
+    return t.id + ":" + t.kind + "-" + t.label.toLowerCase();
+  }
+}
+(Gt.props = { offLabel: "Off" }),
+  Je([k], Gt.prototype, "value", 1),
+  Je([k], Gt.prototype, "disabled", 1),
+  Je([I], Gt.prototype, "getOptions", 1);
+var fr = Object.defineProperty,
+  yr = Object.getOwnPropertyDescriptor,
+  ze = (n, t, e, s) => {
+    for (
+      var i = s > 1 ? void 0 : s ? yr(t, e) : t, a = n.length - 1, r;
+      a >= 0;
+      a--
+    )
+      (r = n[a]) && (i = (s ? r(t, e, i) : r(i)) || i);
+    return s && i && fr(t, e, i), i;
+  };
+const vr = [0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2];
+class Vt extends v {
+  get value() {
+    return this.e.value;
+  }
+  get disabled() {
+    const { rates: t } = this.$props,
+      { canSetPlaybackRate: e } = this.a.$state;
+    return !e() || t().length === 0;
+  }
+  constructor() {
+    super(), (this.e = new Ct()), (this.e.l = this.l.bind(this));
+  }
+  onSetup() {
+    (this.a = y()), X(N) && (this.n = j(N));
+  }
+  onConnect(t) {
+    l(this.N.bind(this)), l(this.Ua.bind(this)), l(this.sa.bind(this));
+  }
+  getOptions() {
+    const { rates: t, normalLabel: e } = this.$props;
+    return t().map((s) => ({
+      label: s === 1 ? e : s + "\xD7",
+      value: s.toString(),
+    }));
+  }
+  N() {
+    this.e.value = this.Y();
+  }
+  Ua() {
+    const { normalLabel: t } = this.$props,
+      { playbackRate: e } = this.a.$state,
+      s = e();
+    this.n?._b.set(s === 1 ? t() : s + "\xD7");
+  }
+  sa() {
+    this.n?.gb(this.disabled);
+  }
+  Y() {
+    const { playbackRate: t } = this.a.$state;
+    return t().toString();
+  }
+  l(t, e) {
+    if (this.disabled) return;
+    const s = +t;
+    this.a.remote.changePlaybackRate(s, e),
+      this.dispatch("change", { detail: s, trigger: e });
+  }
+}
+(Vt.props = { normalLabel: "Normal", rates: vr }),
+  ze([k], Vt.prototype, "value", 1),
+  ze([k], Vt.prototype, "disabled", 1),
+  ze([I], Vt.prototype, "getOptions", 1);
+var $r = Object.defineProperty,
+  kr = Object.getOwnPropertyDescriptor,
+  Ze = (n, t, e, s) => {
+    for (
+      var i = s > 1 ? void 0 : s ? kr(t, e) : t, a = n.length - 1, r;
+      a >= 0;
+      a--
+    )
+      (r = n[a]) && (i = (s ? r(t, e, i) : r(i)) || i);
+    return s && i && $r(t, e, i), i;
+  };
+class Ft extends v {
+  constructor() {
+    super(),
+      (this.Rc = it(() => {
+        const { sort: t } = this.$props,
+          { qualities: e } = this.a.$state;
+        return qe(e(), t() === "descending");
+      })),
+      (this.e = new Ct()),
+      (this.e.l = this.l.bind(this));
+  }
+  get value() {
+    return this.e.value;
+  }
+  get disabled() {
+    const { canSetQuality: t, qualities: e } = this.a.$state;
+    return !t() || e().length <= 1;
+  }
+  onSetup() {
+    (this.a = y()), X(N) && (this.n = j(N));
+  }
+  onConnect(t) {
+    l(this.N.bind(this)), l(this.sa.bind(this)), l(this.Ua.bind(this));
+  }
+  getOptions() {
+    const { autoLabel: t, hideBitrate: e } = this.$props;
+    return [
+      { value: "auto", label: t },
+      ...this.Rc().map((s) => {
+        const i =
+          s.bitrate && s.bitrate >= 0 ? `${G(s.bitrate / 1e6, 2)} Mbps` : null;
+        return {
+          quality: s,
+          label: s.height + "p",
+          value: this.Ef(s),
+          bitrate: () => (e() ? null : i),
+        };
+      }),
+    ];
+  }
+  N() {
+    this.e.value = this.Y();
+  }
+  Ua() {
+    const { autoLabel: t } = this.$props,
+      { autoQuality: e, quality: s } = this.a.$state,
+      i = s() ? s().height + "p" : "";
+    this.n?._b.set(e() ? t() + (i ? ` (${i})` : "") : i);
+  }
+  sa() {
+    this.n?.gb(this.disabled);
+  }
+  l(t, e) {
+    if (this.disabled) return;
+    if (t === "auto") {
+      this.a.remote.changeQuality(-1, e),
+        this.dispatch("change", { detail: "auto", trigger: e });
+      return;
+    }
+    const { qualities: s } = this.a.$state,
+      i = u(s).findIndex((a) => this.Ef(a) === t);
+    if (i >= 0) {
+      const a = u(s)[i];
+      this.a.remote.changeQuality(i, e),
+        this.dispatch("change", { detail: a, trigger: e });
+    }
+  }
+  Y() {
+    const { quality: t, autoQuality: e } = this.a.$state;
+    if (e()) return "auto";
+    const s = t();
+    return s ? this.Ef(s) : "auto";
+  }
+  Ef(t) {
+    return t.height + "_" + t.bitrate;
+  }
+}
+(Ft.props = { autoLabel: "Auto", hideBitrate: !1, sort: "descending" }),
+  Ze([k], Ft.prototype, "value", 1),
+  Ze([k], Ft.prototype, "disabled", 1),
+  Ze([I], Ft.prototype, "getOptions", 1);
+class wr extends v {
+  constructor() {
+    super(...arguments), (this.p = null), (this.Ab = 0), (this.Oh = -1);
+  }
+  onSetup() {
+    this.a = y();
+    const { event: t, action: e } = this.$props;
+    this.setAttributes({ event: t, action: e });
+  }
+  onAttach(t) {
+    t.setAttribute("data-media-gesture", ""),
+      t.style.setProperty("pointer-events", "none");
+  }
+  onConnect(t) {
+    (this.p = this.a.player.el?.querySelector("[data-media-provider]")),
+      l(this.wm.bind(this));
+  }
+  wm() {
+    let t = this.$props.event(),
+      e = this.$props.disabled();
+    !this.p ||
+      !t ||
+      e ||
+      (/^dbl/.test(t) && (t = t.split(/^dbl/)[1]),
+      (t === "pointerup" || t === "pointerdown") &&
+        this.a.$state.pointer() === "coarse" &&
+        (t = t === "pointerup" ? "touchend" : "touchstart"),
+      p(this.p, t, this.xm.bind(this), { passive: !1 }));
+  }
+  xm(t) {
+    if (
+      !(
+        this.$props.disabled() ||
+        (us(t) && (t.button !== 0 || this.a.activeMenu)) ||
+        (ke(t) && this.a.activeMenu) ||
+        xe(t) ||
+        !this.ym(t)
+      )
+    ) {
+      if (
+        ((t.MEDIA_GESTURE = !0),
+        t.preventDefault(),
+        !u(this.$props.event)?.startsWith("dbl"))
+      )
+        this.Ab === 0 &&
+          setTimeout(() => {
+            this.Ab === 1 && this.Ph(t);
+          }, 250);
+      else if (this.Ab === 1) {
+        queueMicrotask(() => this.Ph(t)), clearTimeout(this.Oh), (this.Ab = 0);
+        return;
+      }
+      this.Ab === 0 &&
+        (this.Oh = window.setTimeout(() => {
+          this.Ab = 0;
+        }, 275)),
+        this.Ab++;
+    }
+  }
+  Ph(t) {
+    this.el.setAttribute("data-triggered", ""),
+      requestAnimationFrame(() => {
+        this.zm() && this.Am(u(this.$props.action), t),
+          requestAnimationFrame(() => {
+            this.el.removeAttribute("data-triggered");
+          });
+      });
+  }
+  ym(t) {
+    if (!this.el) return !1;
+    if (us(t) || ua(t) || ke(t)) {
+      const e = ke(t) ? t.changedTouches[0] ?? t.touches[0] : void 0,
+        s = e?.clientX ?? t.clientX,
+        i = e?.clientY ?? t.clientY,
+        a = this.el.getBoundingClientRect(),
+        r = i >= a.top && i <= a.bottom && s >= a.left && s <= a.right;
+      return t.type.includes("leave") ? !r : r;
+    }
+    return !0;
+  }
+  zm() {
+    const t = this.a.player.el.querySelectorAll(
+      "[data-media-gesture][data-triggered]"
+    );
+    return (
+      Array.from(t).sort(
+        (e, s) => +getComputedStyle(s).zIndex - +getComputedStyle(e).zIndex
+      )[0] === this.el
+    );
+  }
+  Am(t, e) {
+    if (!t) return;
+    const s = new B("will-trigger", { detail: t, cancelable: !0, trigger: e });
+    if ((this.dispatchEvent(s), s.defaultPrevented)) return;
+    const [i, a] = t.replace(/:([a-z])/, "-$1").split(":");
+    t.includes(":fullscreen")
+      ? this.a.remote.toggleFullscreen("prefer-media", e)
+      : t.includes("seek:")
+      ? this.a.remote.seek(u(this.a.$state.currentTime) + (+a || 0), e)
+      : this.a.remote[ps(i)](e),
+      this.dispatch("trigger", { detail: t, trigger: e });
+  }
+}
+wr.props = { disabled: !1, event: void 0, action: void 0 };
+class Tr {
+  constructor(t) {
+    (this.ca = t), (this.priority = 10), (this.J = null), (this.Ya = we());
+  }
+  attach() {}
+  canRender() {
+    return !0;
+  }
+  detach() {
+    this.Ya.empty(), this.ca.reset(), (this.J = null);
+  }
+  changeTrack(t) {
+    !t ||
+      this.J === t ||
+      (this.Ya.empty(),
+      t.readyState < 2
+        ? (this.ca.reset(),
+          this.Ya.add(p(t, "load", () => this.Qh(t), { once: !0 })))
+        : this.Qh(t),
+      this.Ya.add(
+        p(t, "add-cue", (e) => {
+          this.ca.addCue(e.detail);
+        }),
+        p(t, "remove-cue", (e) => {
+          this.ca.removeCue(e.detail);
+        })
+      ),
+      (this.J = t));
+  }
+  Qh(t) {
+    this.ca.changeTrack({ cues: [...t.cues], regions: [...t.regions] });
+  }
+}
+class Pr extends v {
+  constructor() {
+    super(...arguments), (this.ac = -1);
+  }
+  onSetup() {
+    (this.a = y()),
+      this.setAttributes({ "aria-hidden": V(this.Tb.bind(this)) });
+  }
+  onAttach(t) {
+    t.style.setProperty("pointer-events", "none");
+  }
+  onConnect(t) {
+    const e = this.a.player;
+    if ((e && p(e, "vds-font-change", this.Bm.bind(this)), this.ca)) {
+      l(this.Rh.bind(this));
+      return;
+    }
+    import("https://cdn.vidstack.io/captions").then((s) => {
+      this.connectScope &&
+        Ut(() => {
+          this.L = s;
+          const { CaptionsRenderer: i } = this.L;
+          (this.ca = new i(t)),
+            (this.Bb = new Tr(this.ca)),
+            l(this.Rh.bind(this));
+        }, this.connectScope);
+    });
+  }
+  onDestroy() {
+    this.Bb && (this.Bb.detach(), this.a.textRenderers.remove(this.Bb)),
+      this.ca?.destroy();
+  }
+  Tb() {
+    const {
+        textTrack: t,
+        remotePlaybackState: e,
+        iOSControls: s,
+      } = this.a.$state,
+      i = t();
+    return s() || e() === "connected" || !i || !W(i);
+  }
+  Rh() {
+    const { viewType: t } = this.a.$state;
+    return t() === "audio" ? this.Cm() : this.Dm();
+  }
+  Cm() {
+    return (
+      l(this.pc.bind(this)),
+      () => {
+        this.el.textContent = "";
+      }
+    );
+  }
+  pc() {
+    if (this.Tb()) return;
+    const { textTrack: t } = this.a.$state;
+    this.Sh(), p(t(), "cue-change", this.Sh.bind(this)), l(this.Em.bind(this));
+  }
+  Sh() {
+    (this.el.textContent = ""), this.ac >= 0 && this.Ff();
+    const { realCurrentTime: t, textTrack: e } = this.a.$state,
+      { renderVTTCueString: s } = this.L,
+      i = u(t),
+      a = u(e).activeCues;
+    for (const r of a) {
+      const o = this.Th(),
+        h = this.Uh();
+      (h.innerHTML = s(r, i)), o.append(h), this.el.append(h);
+    }
+  }
+  Em() {
+    const { realCurrentTime: t } = this.a.$state,
+      { updateTimedVTTCueNodes: e } = this.L;
+    e(this.el, t());
+  }
+  Dm() {
+    return (
+      l(this.Fm.bind(this)),
+      l(this.Gm.bind(this)),
+      this.a.textRenderers.add(this.Bb),
+      () => {
+        (this.el.textContent = ""),
+          this.Bb.detach(),
+          this.a.textRenderers.remove(this.Bb);
+      }
+    );
+  }
+  Fm() {
+    this.ca.dir = this.$props.textDir();
+  }
+  Gm() {
+    if (this.Tb()) return;
+    const { realCurrentTime: t, textTrack: e } = this.a.$state;
+    (this.ca.currentTime = t()),
+      this.ac >= 0 && e()?.activeCues[0] && this.Ff();
+  }
+  Bm() {
+    if (this.ac >= 0) {
+      this.Vh();
+      return;
+    }
+    const { textTrack: t } = this.a.$state;
+    t()?.activeCues[0] ? this.ca?.update(!0) : this.Hm();
+  }
+  Hm() {
+    const t = this.Th();
+    m(t, "data-example", "");
+    const e = this.Uh();
+    m(e, "data-example", ""),
+      (e.textContent = this.$props.exampleText()),
+      t?.append(e),
+      this.el?.append(t),
+      this.el?.setAttribute("data-example", ""),
+      this.Vh();
+  }
+  Vh() {
+    window.clearTimeout(this.ac),
+      (this.ac = window.setTimeout(this.Ff.bind(this), 2500));
+  }
+  Ff() {
+    this.el?.removeAttribute("data-example"),
+      this.el?.querySelector("[data-example]") && (this.el.textContent = ""),
+      (this.ac = -1);
+  }
+  Th() {
+    const t = document.createElement("div");
+    return m(t, "data-part", "cue-display"), t;
+  }
+  Uh() {
+    const t = document.createElement("div");
+    return m(t, "data-part", "cue"), t;
+  }
+}
+Pr.props = { textDir: "ltr", exampleText: "Captions look like this." };
+class ts extends v {
+  constructor() {
+    super(...arguments), (this.Xh = "");
+  }
+  onSetup() {
+    (this.a = y()), this.Mb(), this.Wh(), this.Ca(), this.Ea();
+  }
+  onAttach(t) {
+    t.style.setProperty("pointer-events", "none"),
+      l(this.kf.bind(this)),
+      l(this.Mb.bind(this)),
+      l(this.Wh.bind(this)),
+      l(this.Ca.bind(this)),
+      l(this.Ea.bind(this));
+    const { started: e } = this.a.$state;
+    this.setAttributes({
+      "data-visible": () => !e() && !this.$state.hidden(),
+      "data-loading": this.Pc.bind(this),
+      "data-error": this.fb.bind(this),
+      "data-hidden": this.$state.hidden,
+    });
+  }
+  onConnect(t) {
+    l(this.Im.bind(this)), l(this.Ma.bind(this));
+  }
+  fb() {
+    const { error: t } = this.$state;
+    return !Tt(t());
+  }
+  Im() {
+    const { canLoadPoster: t, poster: e } = this.a.$state;
+    !t() && e() && Ot(e(), "preconnect");
+  }
+  Ea() {
+    const { src: t } = this.$props,
+      { poster: e, nativeControls: s } = this.a.$state;
+    this.el && m(this.el, "display", s() ? "none" : null),
+      this.$state.hidden.set(this.fb() || !(t() || e()) || s());
+  }
+  Pc() {
+    const { loading: t, hidden: e } = this.$state;
+    return !e() && t();
+  }
+  kf() {
+    const t = this.$state.img();
+    t && (p(t, "load", this.gd.bind(this)), p(t, "error", this.Q.bind(this)));
+  }
+  Mb() {
+    const { poster: t } = this.a.$props,
+      {
+        canLoadPoster: e,
+        providedPoster: s,
+        inferredPoster: i,
+      } = this.a.$state,
+      a = this.$props.src() || "",
+      r = a || t() || i();
+    this.Xh === s() && s.set(a),
+      this.$state.src.set(e() && r.length ? r : null),
+      (this.Xh = a);
+  }
+  Wh() {
+    const { src: t } = this.$props,
+      { alt: e } = this.$state,
+      { poster: s } = this.a.$state;
+    e.set(t() || s() ? this.$props.alt() : null);
+  }
+  Ca() {
+    const { crossOrigin: t } = this.$props,
+      { crossOrigin: e } = this.$state,
+      { crossOrigin: s, poster: i } = this.a.$state,
+      a = t() !== null ? t() : s();
+    e.set(
+      /ytimg\.com|vimeo/.test(i() || "") ? null : a === !0 ? "anonymous" : a
+    );
+  }
+  Ma() {
+    const { loading: t, error: e } = this.$state,
+      { canLoadPoster: s, poster: i } = this.a.$state;
+    t.set(s() && !!i()), e.set(null);
+  }
+  gd() {
+    const { loading: t, error: e } = this.$state;
+    t.set(!1), e.set(null);
+  }
+  Q(t) {
+    const { loading: e, error: s } = this.$state;
+    e.set(!1), s.set(t);
+  }
+}
+(ts.props = { src: null, alt: null, crossOrigin: null }),
+  (ts.state = new wt({
+    img: null,
+    src: null,
+    alt: null,
+    crossOrigin: null,
+    loading: !0,
+    error: null,
+    hidden: !1,
+  }));
+class es extends v {
+  constructor() {
+    super(...arguments),
+      (this.Xc = $(null)),
+      (this.Lc = $(!0)),
+      (this.Mc = $(!0));
+  }
+  onSetup() {
+    (this.a = y()), this.Yh();
+    const { type: t } = this.$props;
+    this.setAttributes({
+      "data-type": t,
+      "data-remainder": this.Zh.bind(this),
+    }),
+      new mi({ callback: this.gf.bind(this) }).attach(this);
+  }
+  onAttach(t) {
+    t.hasAttribute("role") || l(this.Jm.bind(this)), l(this.Yh.bind(this));
+  }
+  onConnect(t) {
+    x(ws(t, this.Lc.set)), l(this.Ea.bind(this)), l(this.Km.bind(this));
+  }
+  gf(t) {
+    this.Mc.set(t[0].isIntersecting);
+  }
+  Ea() {
+    const { hidden: t } = this.$props;
+    this.$state.hidden.set(t() || !this.Lc() || !this.Mc());
+  }
+  Km() {
+    if (!this.$props.toggle()) {
+      this.Xc.set(null);
+      return;
+    }
+    this.el && vt(this.el, this.Lm.bind(this));
+  }
+  Yh() {
+    const { hidden: t, timeText: e } = this.$state,
+      { duration: s } = this.a.$state;
+    if (t()) return;
+    const { type: i, padHours: a, padMinutes: r, showHours: o } = this.$props,
+      h = this.Mm(i()),
+      c = s(),
+      d = this.Zh();
+    if (!Number.isFinite(h + c)) {
+      e.set("LIVE");
+      return;
+    }
+    const g = d ? Math.max(0, c - h) : h,
+      b = ie(g, { padHrs: a(), padMins: r(), showHrs: o() });
+    e.set((d ? "-" : "") + b);
+  }
+  Jm() {
+    if (!this.el) return;
+    const { toggle: t } = this.$props;
+    m(this.el, "role", t() ? "timer" : null),
+      m(this.el, "tabindex", t() ? 0 : null);
+  }
+  Mm(t) {
+    const { bufferedEnd: e, duration: s, currentTime: i } = this.a.$state;
+    switch (t) {
+      case "buffered":
+        return e();
+      case "duration":
+        return s();
+      default:
+        return i();
+    }
+  }
+  Zh() {
+    return this.$props.remainder() && this.Xc() !== !1;
+  }
+  Lm(t) {
+    if ((t.preventDefault(), this.Xc() === null)) {
+      this.Xc.set(!this.$props.remainder());
+      return;
+    }
+    this.Xc.set((e) => !e);
+  }
+}
+(es.props = {
+  type: "current",
+  showHours: !1,
+  padHours: null,
+  padMinutes: null,
+  remainder: !1,
+  toggle: !1,
+  hidden: !1,
+}),
+  (es.state = new wt({ timeText: "", hidden: !1 }));
+const wi = pt();
+function q() {
+  return j(wi);
+}
+const xr = {
+  clickToPlay: !0,
+  clickToFullscreen: !0,
+  controls: [
+    "play-large",
+    "play",
+    "progress",
+    "current-time",
+    "mute+volume",
+    "captions",
+    "settings",
+    "pip",
+    "airplay",
+    "fullscreen",
+  ],
+  customIcons: !1,
+  displayDuration: !1,
+  download: null,
+  markers: null,
+  invertTime: !0,
+  thumbnails: null,
+  toggleTime: !0,
+  translations: null,
+  seekTime: 10,
+  speed: [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2, 4],
+};
+class Ti extends v {
+  onSetup() {
+    (this.a = y()), K(wi, { ...this.$props, previewTime: $(0) });
+  }
+}
+Ti.props = xr;
+function Sr(n, t) {
+  const {
+    canAirPlay: e,
+    canFullscreen: s,
+    canPictureInPicture: i,
+    controlsHidden: a,
+    currentTime: r,
+    fullscreen: o,
+    hasCaptions: h,
+    isAirPlayConnected: c,
+    paused: d,
+    pictureInPicture: g,
+    playing: b,
+    pointer: f,
+    poster: w,
+    textTrack: D,
+    viewType: H,
+    waiting: J,
+  } = t.$state;
+  n.classList.add("plyr"), n.classList.add("plyr--full-ui");
+  const bt = {
+      "plyr--airplay-active": c,
+      "plyr--airplay-supported": e,
+      "plyr--fullscreen-active": o,
+      "plyr--fullscreen-enabled": s,
+      "plyr--hide-controls": a,
+      "plyr--is-touch": () => f() === "coarse",
+      "plyr--loading": J,
+      "plyr--paused": d,
+      "plyr--pip-active": g,
+      "plyr--pip-enabled": i,
+      "plyr--playing": b,
+      "plyr__poster-enabled": w,
+      "plyr--stopped": () => d() && r() === 0,
+      "plyr--captions-active": D,
+      "plyr--captions-enabled": h,
+    },
+    lt = we();
+  for (const z of Object.keys(bt))
+    lt.add(l(() => void n.classList.toggle(z, !!bt[z]())));
+  return (
+    lt.add(
+      l(() => {
+        const z = `plyr--${H()}`;
+        return n.classList.add(z), () => n.classList.remove(z);
+      }),
+      l(() => {
+        const { $provider: z } = t,
+          O = z()?.type,
+          F = `plyr--${Ar(O) ? "html5" : O}`;
+        return n.classList.toggle(F, !!O), () => n.classList.remove(F);
+      })
+    ),
+    () => lt.empty()
+  );
+}
+function Ar(n) {
+  return n === "audio" || n === "video";
+}
+class ss extends _(HTMLElement, ln) {}
+(ss.tagName = "media-player"),
+  (ss.attrs = {
+    autoPlay: "autoplay",
+    crossOrigin: "crossorigin",
+    playsInline: "playsinline",
+    preferNativeHLS: "prefer-native-hls",
+    minLiveDVRWindow: "min-live-dvr-window",
+  });
+class Pi extends _(HTMLElement, se) {
+  constructor() {
+    super(...arguments), (this.G = null), (this.Xm = null);
+  }
+  onSetup() {
+    (this.a = y()), this.setAttribute("keep-alive", "");
+  }
+  onDestroy() {
+    this.Xm?.remove(), (this.Xm = null), this.G?.remove(), (this.G = null);
+  }
+  onConnect() {
+    l(() => {
+      const t = this.$state.loader(),
+        e = t?.name === "youtube",
+        s = t?.name === "vimeo",
+        i = e || s,
+        a = t?.name === "google-cast",
+        r = t
+          ? a
+            ? this.kn()
+            : i
+            ? this.ln()
+            : t.mediaType() === "audio"
+            ? this.mn()
+            : this.an()
+          : null;
+      if (this.G !== r) {
+        const o = this.G?.parentElement ?? this;
+        this.G?.remove(),
+          (this.G = r),
+          r && o.prepend(r),
+          i &&
+            r &&
+            l(() => {
+              const { nativeControls: h } = this.a.$state,
+                c = h();
+              c
+                ? (this.Xm?.remove(), (this.Xm = null))
+                : ((this.Xm =
+                    this.querySelector(".vds-blocker") ??
+                    document.createElement("div")),
+                  this.Xm.classList.add("vds-blocker"),
+                  r.after(this.Xm)),
+                m(r, "data-no-controls", !c);
+            });
+      }
+      e ? r?.classList.add("vds-youtube") : s && r?.classList.add("vds-vimeo"),
+        i || (this.Xm?.remove(), (this.Xm = null)),
+        this.load(r);
+    });
+  }
+  mn() {
+    const t =
+      this.G instanceof HTMLAudioElement
+        ? this.G
+        : document.createElement("audio");
+    m(t, "preload", "none"), m(t, "aria-hidden", "true");
+    const { controls: e, crossOrigin: s } = this.a.$state;
+    return (
+      l(() => {
+        m(t, "controls", e()), m(t, "crossorigin", s());
+      }),
+      t
+    );
+  }
+  an() {
+    const t =
+        this.G instanceof HTMLVideoElement
+          ? this.G
+          : document.createElement("video"),
+      { crossOrigin: e, poster: s, nativeControls: i } = this.a.$state,
+      a = it(() => (i() ? "true" : null)),
+      r = it(() => (s() && i() ? s() : null));
+    return (
+      l(() => {
+        m(t, "controls", a()), m(t, "crossorigin", e()), m(t, "poster", r());
+      }),
+      t
+    );
+  }
+  ln() {
+    const t =
+        this.G instanceof HTMLIFrameElement
+          ? this.G
+          : document.createElement("iframe"),
+      { nativeControls: e } = this.a.$state;
+    return l(() => m(t, "tabindex", e() ? null : -1)), t;
+  }
+  kn() {
+    if (this.G?.classList.contains("vds-google-cast")) return this.G;
+    const t = document.createElement("div");
+    return (
+      t.classList.add("vds-google-cast"),
+      import(
+        "https://cdn.jsdelivr.net/npm/@vidstack/cdn@1.11.21/chunks/vidstack-aTPSXjuv.js"
+      ).then(({ insertContent: e }) => {
+        e(t, this.a.$state);
+      }),
+      t
+    );
+  }
+}
+(Pi.tagName = "media-provider"), M(ss), M(Pi);
+class xi extends _(HTMLElement, ni) {}
+xi.tagName = "media-airplay-button";
+class Si extends _(HTMLElement, oi) {}
+Si.tagName = "media-caption-button";
+class Ai extends _(HTMLElement, hi) {}
+Ai.tagName = "media-fullscreen-button";
+class Ci extends _(HTMLElement, ui) {}
+Ci.tagName = "media-live-button";
+class Ei extends _(HTMLElement, li) {}
+Ei.tagName = "media-mute-button";
+class Mi extends _(HTMLElement, ci) {}
+Mi.tagName = "media-pip-button";
+class _i extends _(HTMLElement, ri) {}
+_i.tagName = "media-play-button";
+class qi extends _(HTMLElement, di) {}
+qi.tagName = "media-seek-button";
+let Cr = class extends ma {
+  constructor(t) {
+    super(t),
+      (this.h = null),
+      (this.w = !1),
+      (this.$ = null),
+      (this.w = t.type === ms.ATTRIBUTE || t.type === ms.BOOLEAN_ATTRIBUTE);
+  }
+  render(t) {
+    return (
+      t !== this.h &&
+        (this.disconnected(), (this.h = t), this.isConnected && this.Gl()),
+      this.h ? this.x(u(this.h)) : ga
+    );
+  }
+  reconnected() {
+    this.Gl();
+  }
+  disconnected() {
+    this.$?.(), (this.$ = null);
+  }
+  Gl() {
+    this.h && (this.$ = l(this.l.bind(this)));
+  }
+  x(t) {
+    return this.w ? gs(t) : t;
+  }
+  y(t) {
+    this.setValue(this.x(t));
+  }
+  l() {
+    this.y(this.h?.());
+  }
+};
+function C(n) {
+  return pa(Cr)(it(n));
+}
+class Er extends HTMLElement {
+  constructor() {
+    super(...arguments), (this.rootPart = null);
+  }
+  connectedCallback() {
+    (this.rootPart = Xt(this.render(), this, {
+      renderBefore: this.firstChild,
+    })),
+      this.rootPart.setConnected(!0);
+  }
+  disconnectedCallback() {
+    this.rootPart?.setConnected(!1), (this.rootPart = null), Xt(null, this);
+  }
+}
+class Li {
+  constructor(t, e) {
+    (this._m = t),
+      (this.La = e),
+      (this.elements = new Set()),
+      (this.Gc = yt(this.Ha.bind(this)));
+  }
+  connect() {
+    this.Ha();
+    const t = new MutationObserver(this.Gc);
+    for (const e of this._m) t.observe(e, { childList: !0, subtree: !0 });
+    x(() => t.disconnect()), x(this.disconnect.bind(this));
+  }
+  disconnect() {
+    this.elements.clear();
+  }
+  assign(t, e) {
+    ba(t) ? ((e.textContent = ""), e.append(t)) : (Xt(null, e), Xt(t, e)),
+      e.style.display || (e.style.display = "contents");
+    const s = e.firstElementChild;
+    if (!s) return;
+    const i = e.getAttribute("data-class");
+    i && s.classList.add(...i.split(" "));
+  }
+  Ha(t) {
+    if (t && !t.some((i) => i.addedNodes.length)) return;
+    let e = !1,
+      s = this._m.flatMap((i) => [...i.querySelectorAll("slot")]);
+    for (const i of s)
+      !i.hasAttribute("name") ||
+        this.elements.has(i) ||
+        (this.elements.add(i), (e = !0));
+    e && this.La(this.elements);
+  }
+}
+let Mr = 0,
+  pe = "data-slot-id";
+class _r {
+  constructor(t) {
+    (this._m = t),
+      (this.Gc = yt(this.Ha.bind(this))),
+      (this.slots = new Li(t, this.Ha.bind(this)));
+  }
+  connect() {
+    this.slots.connect(), this.Ha();
+    const t = new MutationObserver(this.Gc);
+    for (const e of this._m) t.observe(e, { childList: !0 });
+    x(() => t.disconnect());
+  }
+  Ha() {
+    for (const t of this._m)
+      for (const e of t.children) {
+        if (e.nodeType !== 1) continue;
+        const s = e.getAttribute("slot");
+        if (!s) continue;
+        e.style.display = "none";
+        let i = e.getAttribute(pe);
+        i || e.setAttribute(pe, (i = ++Mr + ""));
+        for (const a of this.slots.elements) {
+          if (a.getAttribute("name") !== s || a.getAttribute(pe) === i)
+            continue;
+          const r = document.importNode(e, !0);
+          s.includes("-icon") && r.classList.add("vds-icon"),
+            (r.style.display = ""),
+            r.removeAttribute("slot"),
+            this.slots.assign(r, a),
+            a.setAttribute(pe, i);
+        }
+      }
+  }
+}
+function qr({
+  name: n,
+  class: t,
+  state: e,
+  paths: s,
+  viewBox: i = "0 0 32 32",
+}) {
+  return T`<svg
+    class="${"vds-icon" + (t ? ` ${t}` : "")}"
+    viewBox="${i}"
+    fill="none"
+    aria-hidden="true"
+    focusable="false"
+    xmlns="http://www.w3.org/2000/svg"
+    data-icon=${gs(n ?? e)}
+  >
+    ${P(s) ? fa(s) : C(s)}
+  </svg>`;
+}
+class Lr {
+  constructor(t) {
+    (this._m = t),
+      (this.dn = {}),
+      (this.gn = !1),
+      (this.slots = new Li(t, this.hn.bind(this)));
+  }
+  connect() {
+    this.slots.connect();
+  }
+  load() {
+    this.Pf().then((t) => {
+      (this.dn = t), (this.gn = !0), this.hn();
+    });
+  }
+  *jn() {
+    for (const t of Object.keys(this.dn)) {
+      const e = `${t}-icon`;
+      for (const s of this.slots.elements)
+        s.name === e && (yield { icon: this.dn[t], slot: s });
+    }
+  }
+  hn() {
+    if (this.gn)
+      for (const { icon: t, slot: e } of this.jn()) this.slots.assign(t, e);
+  }
+}
+class Or extends Lr {
+  connect() {
+    super.connect();
+    const { player: t } = y();
+    if (!t.el) return;
+    let e,
+      s = new IntersectionObserver((i) => {
+        i[0]?.isIntersecting && (e?.(), (e = void 0), this.load());
+      });
+    s.observe(t.el), (e = x(() => s.disconnect()));
+  }
+}
+class Ir extends Or {
+  async Pf() {
+    const t = (
+        await import(
+          "https://cdn.jsdelivr.net/npm/@vidstack/cdn@1.11.21/chunks/vidstack-ClVNksSD.js"
+        )
+      ).icons,
+      e = {};
+    for (const s of Object.keys(t))
+      e[s] = qr({ name: s, paths: t[s], viewBox: "0 0 18 18" });
+    return e;
+  }
+}
+function me(n, t) {
+  return n()?.[t] ?? t;
+}
+function Dr() {
+  return Nr();
+}
+function jr() {
+  const n = y(),
+    { load: t } = n.$props,
+    { canLoad: e } = n.$state;
+  return it(() => t() === "play" && !e())()
+    ? [Oi(), Ii()]
+    : [Hr(), Rr(), Ii(), Gr(), so(), io()];
+}
+function Oi() {
+  const n = y(),
+    { translations: t } = q(),
+    { title: e } = n.$state,
+    s = C(() => `${me(t, "Play")}, ${e()}`);
+  return T`
+    <media-play-button
+      class="plyr__control plyr__control--overlaid"
+      aria-label=${s}
+      data-plyr="play"
+    >
+      <slot name="play-icon"></slot>
+    </button>
+  `;
+}
+function Hr() {
+  const { controls: n } = q();
+  return C(() => (n().includes("play-large") ? Oi() : null));
+}
+function Rr() {
+  const { thumbnails: n, previewTime: t } = q();
+  return T`
+    <media-thumbnail
+      .src=${C(n)}
+      class="plyr__preview-scrubbing"
+      time=${C(() => t())}
+    ></media-thumbnail>
+  `;
+}
+function Ii() {
+  const n = y(),
+    { poster: t } = n.$state,
+    e = C(() => `background-image: url("${t()}");`);
+  return T`<div class="plyr__poster" style=${e}></div>`;
+}
+function Nr() {
+  const n = new Set(["captions", "pip", "airplay", "fullscreen"]),
+    { controls: t } = q(),
+    e = C(() =>
+      t()
+        .filter((s) => !n.has(s))
+        .map(Di)
+    );
+  return T`<div class="plyr__controls">${e}</div>`;
+}
+function Gr() {
+  const { controls: n } = q(),
+    t = C(() => n().map(Di));
+  return T`<div class="plyr__controls">${t}</div>`;
+}
+function Di(n) {
+  switch (n) {
+    case "airplay":
+      return Vr();
+    case "captions":
+      return Fr();
+    case "current-time":
+      return to();
+    case "download":
+      return eo();
+    case "duration":
+      return ji();
+    case "fast-forward":
+      return Yr();
+    case "fullscreen":
+      return Br();
+    case "mute":
+    case "volume":
+    case "mute+volume":
+      return zr(n);
+    case "pip":
+      return Qr();
+    case "play":
+      return Ur();
+    case "progress":
+      return Jr();
+    case "restart":
+      return Kr();
+    case "rewind":
+      return Xr();
+    case "settings":
+      return ao();
+    default:
+      return null;
+  }
+}
+function Vr() {
+  const { translations: n } = q();
+  return T`
+    <media-airplay-button class="plyr__controls__item plyr__control" data-plyr="airplay">
+      <slot name="airplay-icon"></slot>
+      <span class="plyr__tooltip">${L(n, "AirPlay")}</span>
+    </media-airplay-button>
+  `;
+}
+function Fr() {
+  const { translations: n } = q(),
+    t = L(n, "Disable captions"),
+    e = L(n, "Enable captions");
+  return T`
+    <media-caption-button
+      class="plyr__controls__item plyr__control"
+      data-no-label
+      data-plyr="captions"
+    >
+      <slot name="captions-on-icon" data-class="icon--pressed"></slot>
+      <slot name="captions-off-icon" data-class="icon--not-pressed"></slot>
+      <span class="label--pressed plyr__tooltip">${t}</span>
+      <span class="label--not-pressed plyr__tooltip">${e}</span>
+    </media-caption-button>
+  `;
+}
+function Br() {
+  const { translations: n } = q(),
+    t = L(n, "Enter Fullscreen"),
+    e = L(n, "Exit Fullscreen");
+  return T`
+    <media-fullscreen-button
+      class="plyr__controls__item plyr__control"
+      data-no-label
+      data-plyr="fullscreen"
+    >
+      <slot name="enter-fullscreen-icon" data-class="icon--pressed"></slot>
+      <slot name="exit-fullscreen-icon" data-class="icon--not-pressed"></slot>
+      <span class="label--pressed plyr__tooltip">${e}</span>
+      <span class="label--not-pressed plyr__tooltip">${t}</span>
+    </media-fullscreen-button>
+  `;
+}
+function Wr() {
+  const { translations: n } = q(),
+    t = L(n, "Mute"),
+    e = L(n, "Unmute");
+  return T`
+    <media-mute-button class="plyr__control" data-no-label data-plyr="mute">
+      <slot name="muted-icon" data-class="icon--pressed"></slot>
+      <slot name="volume-icon" data-class="icon--not-pressed"></slot>
+      <span class="label--pressed plyr__tooltip">${e}</span>
+      <span class="label--not-pressed plyr__tooltip">${t}</span>
+    </media-mute-button>
+  `;
+}
+function Qr() {
+  const { translations: n } = q(),
+    t = L(n, "Enter PiP"),
+    e = L(n, "Exit PiP");
+  return T`
+    <media-pip-button class="plyr__controls__item plyr__control" data-no-label data-plyr="pip">
+      <slot name="pip-icon"></slot>
+      <slot name="enter-pip-icon" data-class="icon--pressed"></slot>
+      <slot name="exit-pip-icon" data-class="icon--not-pressed"></slot>
+      <span class="label--pressed plyr__tooltip">${e}</span>
+      <span class="label--not-pressed plyr__tooltip">${t}</span>
+    </media-pip-button>
+  `;
+}
+function Ur() {
+  const { translations: n } = q(),
+    t = L(n, "Play"),
+    e = L(n, "Pause");
+  return T`
+    <media-play-button class="plyr__controls__item plyr__control" data-no-label data-plyr="play">
+      <slot name="pause-icon" data-class="icon--pressed"></slot>
+      <slot name="play-icon" data-class="icon--not-pressed"></slot>
+      <span class="label--pressed plyr__tooltip">${e}</span>
+      <span class="label--not-pressed plyr__tooltip">${t}</span>
+    </media-play-button>
+  `;
+}
+function Kr() {
+  const { translations: n } = q(),
+    { remote: t } = y(),
+    e = L(n, "Restart");
+  function s(i) {
+    (Qt(i) && !$e(i)) || t.seek(0, i);
+  }
+  return T`
+    <button
+      type="button"
+      class="plyr__control"
+      data-plyr="restart"
+      @pointerup=${s}
+      @keydown=${s}
+    >
+      <slot name="restart-icon"></slot>
+      <span class="plyr__tooltip">${e}</span>
+    </button>
+  `;
+}
+function Xr() {
+  const { translations: n, seekTime: t } = q(),
+    e = C(() => `${me(n, "Rewind")} ${t()}s`),
+    s = C(() => -1 * t());
+  return T`
+    <media-seek-button
+      class="plyr__controls__item plyr__control"
+      seconds=${s}
+      data-no-label
+      data-plyr="rewind"
+    >
+      <slot name="rewind-icon"></slot>
+      <span class="plyr__tooltip">${e}</span>
+    </media-seek-button>
+  `;
+}
+function Yr() {
+  const { translations: n, seekTime: t } = q(),
+    e = C(() => `${me(n, "Forward")} ${t()}s`),
+    s = C(t);
+  return T`
+    <media-seek-button
+      class="plyr__controls__item plyr__control"
+      seconds=${s}
+      data-no-label
+      data-plyr="fast-forward"
+    >
+      <slot name="fast-forward-icon"></slot>
+      <span class="plyr__tooltip">${e}</span>
+    </media-seek-button>
+  `;
+}
+function Jr() {
+  let n = y(),
+    { duration: t, viewType: e } = n.$state,
+    {
+      translations: s,
+      markers: i,
+      thumbnails: a,
+      seekTime: r,
+      previewTime: o,
+    } = q(),
+    h = L(s, "Seek"),
+    c = $(null),
+    d = C(() => {
+      const H = c();
+      return H
+        ? T`<span class="plyr__progress__marker-label">${bs(
+            H.label
+          )}<br /></span>`
+        : null;
+    });
+  function g(H) {
+    o.set(H.detail);
+  }
+  function b() {
+    c.set(this);
+  }
+  function f() {
+    c.set(null);
+  }
+  function w() {
+    const H = a(),
+      J = C(() => e() === "audio");
+    return H
+      ? T`
+          <media-slider-preview class="plyr__slider__preview" ?no-clamp=${J}>
+            <media-slider-thumbnail .src=${H} class="plyr__slider__preview__thumbnail">
+              <span class="plyr__slider__preview__time-container">
+                ${d}
+                <media-slider-value class="plyr__slider__preview__time"></media-slider-value>
+              </span>
+            </media-slider-thumbnail>
+          </media-slider-preview>
+        `
+      : T`
+          <span class="plyr__tooltip">
+            ${d}
+            <media-slider-value></media-slider-value>
+          </span>
+        `;
+  }
+  function D() {
+    const H = t();
+    return Number.isFinite(H)
+      ? i()?.map(
+          (J) => T`
+        <span
+          class="plyr__progress__marker"
+          @mouseenter=${b.bind(J)}
+          @mouseleave=${f}
+          style=${`left: ${(J.time / H) * 100}%;`}
+        ></span>
+      `
+        )
+      : null;
+  }
+  return T`
+    <div class="plyr__controls__item plyr__progress__container">
+      <div class="plyr__progress">
+        <media-time-slider
+          class="plyr__slider"
+          data-plyr="seek"
+          pause-while-dragging
+          key-step=${C(r)}
+          aria-label=${h}
+          @media-seeking-request=${g}
+        >
+          <div class="plyr__slider__track"></div>
+          <div class="plyr__slider__thumb"></div>
+          <div class="plyr__slider__buffer"></div>
+          ${C(w)}${C(D)}
+        </media-time-slider>
+      </div>
+    </div>
+  `;
+}
+function zr(n) {
+  return C(() => {
+    const t = n === "mute" || n === "mute+volume",
+      e = n === "volume" || n === "mute+volume";
+    return T`
+      <div class="plyr__controls__item plyr__volume">
+        ${[t ? Wr() : null, e ? Zr() : null]}
+      </div>
+    `;
+  });
+}
+function Zr() {
+  const { translations: n } = q(),
+    t = L(n, "Volume");
+  return T`
+    <media-volume-slider class="plyr__slider" data-plyr="volume" aria-label=${t}>
+      <div class="plyr__slider__track"></div>
+      <div class="plyr__slider__thumb"></div>
+    </media-volume-slider>
+  `;
+}
+function to() {
+  const n = y(),
+    { translations: t, invertTime: e, toggleTime: s, displayDuration: i } = q(),
+    a = $(u(e));
+  function r(h) {
+    !s() || i() || (Qt(h) && !$e(h)) || a.set((c) => !c);
+  }
+  function o() {
+    return C(() => (i() ? ji() : null));
+  }
+  return C(() => {
+    const { streamType: h } = n.$state,
+      c = L(t, "LIVE"),
+      d = L(t, "Current time"),
+      g = C(() => !i() && a());
+    return h() === "live" || h() === "ll-live"
+      ? T`
+          <media-live-button
+            class="plyr__controls__item plyr__control plyr__live-button"
+            data-plyr="live"
+          >
+            <span class="plyr__live-button__text">${c}</span>
+          </media-live-button>
+        `
+      : T`
+          <media-time
+            type="current"
+            class="plyr__controls__item plyr__time plyr__time--current"
+            tabindex="0"
+            role="timer"
+            aria-label=${d}
+            ?remainder=${g}
+            @pointerup=${r}
+            @keydown=${r}
+          ></media-time>
+          ${o()}
+        `;
+  });
+}
+function ji() {
+  const { translations: n } = q(),
+    t = L(n, "Duration");
+  return T`
+    <media-time
+      type="duration"
+      class="plyr__controls__item plyr__time plyr__time--duration"
+      role="timer"
+      tabindex="0"
+      aria-label=${t}
+    ></media-time>
+  `;
+}
+function eo() {
+  return C(() => {
+    const n = y(),
+      { translations: t, download: e } = q(),
+      { title: s, source: i } = n.$state,
+      a = i(),
+      r = e(),
+      o = $a({ title: s(), src: a, download: r }),
+      h = L(t, "Download");
+    return o
+      ? T`
+          <a
+            class="plyr__controls__item plyr__control"
+            href=${o.url + `?download=${o.name}`}
+            download=${o.name}
+            target="_blank"
+          >
+            <slot name="download-icon" />
+            <span class="plyr__tooltip">${h}</span>
+          </a>
+        `
+      : null;
+  });
+}
+function so() {
+  return C(() => {
+    const { clickToPlay: n, clickToFullscreen: t } = q();
+    return [
+      n()
+        ? T`
+            <media-gesture
+              class="plyr__gesture"
+              event="pointerup"
+              action="toggle:paused"
+            ></media-gesture>
+          `
+        : null,
+      t()
+        ? T`
+            <media-gesture
+              class="plyr__gesture"
+              event="dblpointerup"
+              action="toggle:fullscreen"
+            ></media-gesture>
+          `
+        : null,
+    ];
+  });
+}
+function io() {
+  const n = y(),
+    t = $(void 0),
+    e = C(() => bs(t()?.text));
+  return (
+    l(() => {
+      const s = n.$state.textTrack();
+      if (!s) return;
+      function i() {
+        t.set(s?.activeCues[0]);
+      }
+      return i(), p(s, "cue-change", i);
+    }),
+    T`
+    <div class="plyr__captions" dir="auto">
+      <span class="plyr__caption">${e}</span>
+    </div>
+  `
+  );
+}
+function ao() {
+  const { translations: n } = q(),
+    t = L(n, "Settings");
+  return T`
+    <div class="plyr__controls__item plyr__menu">
+      <media-menu>
+        <media-menu-button class="plyr__control" data-plyr="settings">
+          <slot name="settings-icon" />
+          <span class="plyr__tooltip">${t}</span>
+        </media-menu-button>
+        <media-menu-items class="plyr__menu__container" placement="top end">
+          <div><div>${[ro(), co(), po(), ho()]}</div></div>
+        </media-menu-items>
+      </media-menu>
+    </div>
+  `;
+}
+function ge({ label: n, children: t }) {
+  const e = $(!1);
+  return T`
+    <media-menu @open=${() => e.set(!0)} @close=${() => e.set(!1)}>
+      ${no({ label: n, open: e })}
+      <media-menu-items>${t}</media-menu-items>
+    </media-menu>
+  `;
+}
+function no({ open: n, label: t }) {
+  const { translations: e } = q(),
+    s = C(() => `plyr__control plyr__control--${n() ? "back" : "forward"}`);
+  function i() {
+    const a = L(e, "Go back to previous menu");
+    return C(() => (n() ? T`<span class="plyr__sr-only">${a}</span>` : null));
+  }
+  return T`
+    <media-menu-button class=${s} data-plyr="settings">
+      <span class="plyr__menu__label" aria-hidden=${go(n)}>
+        ${L(e, t)}
+      </span>
+      <span class="plyr__menu__value" data-part="hint"></span>
+      ${i()}
+    </media-menu-button>
+  `;
+}
+function ro() {
+  return ge({ label: "Audio", children: oo() });
+}
+function oo() {
+  const { translations: n } = q();
+  return T`
+    <media-audio-radio-group empty-label=${L(n, "Default")}>
+      <template>
+        <media-radio class="plyr__control" data-plyr="audio">
+          <span data-part="label"></span>
+        </media-radio>
+      </template>
+    </media-audio-radio-group>
+  `;
+}
+function ho() {
+  return ge({ label: "Speed", children: lo() });
+}
+function lo() {
+  const { translations: n, speed: t } = q();
+  return T`
+    <media-speed-radio-group .rates=${t} normal-label=${L(n, "Normal")}>
+      <template>
+        <media-radio class="plyr__control" data-plyr="speed">
+          <span data-part="label"></span>
+        </media-radio>
+      </template>
+    </media-speed-radio-group>
+  `;
+}
+function co() {
+  return ge({ label: "Captions", children: uo() });
+}
+function uo() {
+  const { translations: n } = q();
+  return T`
+    <media-captions-radio-group off-label=${L(n, "Disabled")}>
+      <template>
+        <media-radio class="plyr__control" data-plyr="captions">
+          <span data-part="label"></span>
+        </media-radio>
+      </template>
+    </media-captions-radio-group>
+  `;
+}
+function po() {
+  return ge({ label: "Quality", children: mo() });
+}
+function mo() {
+  const { translations: n } = q();
+  return T`
+    <media-quality-radio-group auto-label=${L(n, "Auto")}>
+      <template>
+        <media-radio class="plyr__control" data-plyr="quality">
+          <span data-part="label"></span>
+        </media-radio>
+      </template>
+    </media-quality-radio-group>
+  `;
+}
+function go(n) {
+  return C(() => (n() ? "true" : "false"));
+}
+function L(n, t) {
+  return C(() => me(n, t));
+}
+class Hi extends _(Er, Ti) {
+  onSetup() {
+    (this.forwardKeepAlive = !1), (this.a = y());
+  }
+  onConnect() {
+    this.a.player.el?.setAttribute("data-layout", "plyr"),
+      x(() => this.a.player.el?.removeAttribute("data-layout")),
+      Sr(this, this.a),
+      l(() => {
+        this.$props.customIcons()
+          ? new _r([this]).connect()
+          : new Ir([this]).connect();
+      });
+  }
+  render() {
+    return C(this.Zm.bind(this));
+  }
+  Zm() {
+    const { viewType: t } = this.a.$state;
+    return t() === "audio" ? Dr() : t() === "video" ? jr() : null;
+  }
+}
+Hi.tagName = "media-plyr-layout";
+function be(n, t) {
+  It(() => {
+    if (!n.connectScope) return;
+    const e = n.querySelector("template");
+    e &&
+      l(() => {
+        const s = n.getOptions();
+        Ta(e, s.length, (i, a) => {
+          const { label: r, value: o } = s[a],
+            h = i.querySelector('[data-part="label"]');
+          i.setAttribute("value", o),
+            h &&
+              (P(r)
+                ? (h.textContent = r)
+                : l(() => {
+                    h.textContent = r();
+                  })),
+            t?.(i, s[a], a);
+        });
+      });
+  });
+}
+class Ri extends _(HTMLElement, Nt) {
+  onConnect() {
+    be(this);
+  }
+}
+Ri.tagName = "media-audio-radio-group";
+class Ni extends _(HTMLElement, Gt) {
+  onConnect() {
+    be(this);
+  }
+}
+Ni.tagName = "media-captions-radio-group";
+class Gi extends _(HTMLElement, le) {}
+Gi.tagName = "media-menu-button";
+class Vi extends _(HTMLElement, At) {}
+Vi.tagName = "media-menu";
+class Fi extends _(HTMLElement, er) {}
+Fi.tagName = "media-menu-item";
+class Bi extends _(HTMLElement, vi) {}
+Bi.tagName = "media-menu-items";
+class Wi extends _(HTMLElement, Ft) {
+  onConnect() {
+    be(this, (t, e) => {
+      const s = e.bitrate,
+        i = t.querySelector('[data-part="bitrate"]');
+      s &&
+        i &&
+        l(() => {
+          i.textContent = s() || "";
+        });
+    });
+  }
+}
+Wi.tagName = "media-quality-radio-group";
+class Qi extends _(HTMLElement, Vt) {
+  onConnect() {
+    be(this);
+  }
+}
+Qi.tagName = "media-speed-radio-group";
+class is extends _(HTMLElement, ts) {
+  constructor() {
+    super(...arguments), (this.Wm = document.createElement("img"));
+  }
+  onSetup() {
+    this.$state.img.set(this.Wm);
+  }
+  onConnect() {
+    const { src: t, alt: e, crossOrigin: s } = this.$state;
+    this.Wm.parentNode !== this && this.prepend(this.Wm),
+      l(() => {
+        m(this.Wm, "alt", e()),
+          m(this.Wm, "crossorigin", s()),
+          m(this.Wm, "src", t() || "");
+      }),
+      l(() => {
+        const { loading: i, hidden: a } = this.$state;
+        this.Wm.style.display = i() || a() ? "none" : "";
+      });
+  }
+}
+(is.tagName = "media-poster"), (is.attrs = { crossOrigin: "crossorigin" });
+class Ui extends _(HTMLElement, gi) {}
+Ui.tagName = "media-slider-preview";
+const bo = Pa('<img loading="eager" decoding="async" aria-hidden="true">');
+class fe extends _(HTMLElement, Ve) {
+  constructor() {
+    super(...arguments), (this.Wm = this.nn());
+  }
+  onSetup() {
+    (this.a = y()), this.$state.img.set(this.Wm);
+  }
+  onConnect() {
+    const { src: t, crossOrigin: e } = this.$state;
+    this.Wm.parentNode !== this && this.prepend(this.Wm),
+      l(() => {
+        m(this.Wm, "src", t()), m(this.Wm, "crossorigin", e());
+      });
+  }
+  nn() {
+    return xa(bo);
+  }
+}
+(fe.tagName = "media-thumbnail"), (fe.attrs = { crossOrigin: "crossorigin" });
+class Ki extends fe {
+  onSetup() {
+    super.onSetup(), (this.ia = qt(_t.state));
+  }
+  onConnect() {
+    super.onConnect(), l(this.Yh.bind(this));
+  }
+  Yh() {
+    const { duration: t, clipStartTime: e } = this.a.$state;
+    this.time = e() + this.ia.pointerRate() * t();
+  }
+}
+Ki.tagName = "media-slider-thumbnail";
+class as extends _(HTMLElement, Be) {
+  onConnect() {
+    l(() => {
+      this.textContent = this.getValueText();
+    });
+  }
+}
+(as.tagName = "media-slider-value"),
+  (as.attrs = { padMinutes: { converter: ya } });
+class Xi extends _(HTMLElement, oe) {}
+Xi.tagName = "media-time-slider";
+class Yi extends _(HTMLElement, We) {}
+Yi.tagName = "media-volume-slider";
+class Ji extends _(HTMLElement, es) {
+  onConnect() {
+    l(() => {
+      this.textContent = this.$state.timeText();
+    });
+  }
+}
+(Ji.tagName = "media-time"),
+  M(Hi),
+  M(is),
+  M(_i),
+  M(Ei),
+  M(Si),
+  M(Mi),
+  M(Ai),
+  M(qi),
+  M(xi),
+  M(Ci),
+  M(Yi),
+  M(Xi),
+  M(Ui),
+  M(Ki),
+  M(as),
+  M(Vi),
+  M(Gi),
+  M(Bi),
+  M(Fi),
+  M(Ri),
+  M(Ni),
+  M(Qi),
+  M(Wi),
+  M(Ji),
+  M(fe);
+let Bt = null,
+  ht = Pe.record,
+  fo = [
+    "playing",
+    "paused",
+    "ended",
+    "currentTime",
+    "seeking",
+    "duration",
+    "volume",
+    "muted",
+    "loop",
+    "poster",
+  ],
+  zi = {
+    ratechange: "rate-change",
+    ready: "can-play",
+    timeupdate: "time-update",
+    volumechange: "volume-change",
+  },
+  yo = [
+    "airplay",
+    "captions-off",
+    "captions-on",
+    "download",
+    "enter-fullscreen",
+    "exit-fullscreen",
+    "fast-forward",
+    "muted",
+    "pause",
+    "pip",
+    "play",
+    "restart",
+    "rewind",
+    "settings",
+    "volume",
+  ];
+class ve {
+  constructor(t, e = {}) {
+    if (
+      ((this.target = t),
+      (this.config = e),
+      (this.fullscreen = new Zi(this)),
+      (this.playing = ht.playing),
+      (this.paused = ht.paused),
+      (this.ended = ht.ended),
+      (this.currentTime = ht.currentTime),
+      (this.seeking = ht.seeking),
+      (this.duration = ht.duration),
+      (this.volume = ht.volume),
+      (this.muted = ht.muted),
+      (this.loop = ht.loop),
+      (this.poster = ht.poster),
+      (this.wn = null),
+      (this.xn = null),
+      (this.Ya = we()),
+      (this.vn = []),
+      P(t) ? (t = document.querySelector(t)) : Pt(t) || (t = t[0]),
+      !Pt(t))
+    )
+      throw Error(
+        `[plyr] target must be of type \`HTMLElement\`, found \`${typeof t}\``
+      );
+    const s = t.getAttribute("data-plyr-config");
+    if (s)
+      try {
+        e = { ...e, ...JSON.parse(s) };
+      } catch {}
+    const {
+      enabled: i = !0,
+      debug: a = "error",
+      autoPause: r = !0,
+      ratio: o = null,
+      hideControls: h = !0,
+      resetOnEnd: c = !1,
+      disableContextMenu: d = !0,
+      iconUrl: g = null,
+      iconPrefix: b = "plyr",
+      keyboard: f = { focused: !0, global: !1 },
+      i18n: w = null,
+      ...D
+    } = e;
+    if (
+      ((this.player = document.createElement("media-player")),
+      (this.provider = document.createElement("media-provider")),
+      (this.layout = document.createElement("media-plyr-layout")),
+      !i)
+    )
+      return;
+    for (const O of fo)
+      Object.defineProperty(this, O, {
+        get: () => this.player[O],
+        set: (F) => void (this.player[O] = F),
+      });  
+
+      
+    if (
+      (P(a) ? (this.player.logLevel = a) : a && (this.player.logLevel = "warn"),
+      r && this.Ya.add(p(this.player, "play", this.gc.bind(this))),
+      (this.ratio = o),
+      (this.layout.translations = w),
+      h || (this.player.controls.canIdle = !1),
+      c && this.Ya.add(p(this.player, "ended", this.Gf.bind(this))),
+      g)
+    ) {
+      this.layout.customIcons = !0;
+      const O = `sprite-${b}`,
+        F = document.getElementById(O),
+        ct = () => {
+          for (const at of yo) {
+            const dt = "http://www.w3.org/2000/svg",
+              Z = document.createElementNS(dt, "svg");
+            m(Z, "fill", "none"),
+              m(Z, "slot", `${at}-icon`),
+              m(Z, "aria-hidden", "true"),
+              m(Z, "viewBox", "0 0 18 18");
+            const ut = document.createElementNS(dt, "use");
+            ut.setAttributeNS(
+              "http://www.w3.org/1999/xlink",
+              "href",
+              `#${b}-${at}`
+            ),
+              Z.append(ut),
+              this.layout.append(Z);
+          }
+        };
+      F
+        ? ct()
+        : fetch(g)
+            .then((at) => at.text())
+            .then((at) => {
+              const dt = document.createElement("div");
+              m(dt, "id", O),
+                m(dt, "hidden", ""),
+                (dt.innerHTML = at),
+                document.body.insertAdjacentElement("afterbegin", dt),
+                ct();
+            })
+            .catch((at) => {
+              this.layout.customIcons = !1;
+            });
+    }
+    f.global
+      ? (this.player.keyTarget = "document")
+      : f.focused
+      ? (this.player.keyTarget = "player")
+      : (this.player.keyDisabled = !0),
+      t.removeAttribute("controls");
+    const H = t.getAttribute("title");
+    H && this.player.setAttribute("title", H);
+    const J = t.getAttribute("width"),
+      bt = t.getAttribute("height");
+    (J || bt) &&
+      (J && (this.player.style.width = J),
+      bt && (this.player.style.height = bt),
+      (this.player.style.aspectRatio = "unset"));
+    for (const O of t.attributes) {
+      const F = O.name.replace("data-", ""),
+        ct = ps(F);
+      ct in this.player
+        ? this.player.setAttribute(F, O.value)
+        : ct in this.layout && this.layout.setAttribute(F, O.value);
+    }
+    for (const [O, F] of Object.entries(D))
+      O in this.player
+        ? (this.player[O] = F)
+        : O in this.layout && (this.layout[O] = F);
+    if (
+      (this.player.append(this.provider, this.layout),
+      !Is(t) && !Ds(t) && !Ba(t))
+    )
+      t.append(this.player);
+    else {
+      for (const O of [...t.children]) this.provider.append(O);
+      t.replaceWith(this.player);
+    }
+    const lt = t.getAttribute("data-plyr-provider"),
+      z = t.getAttribute("data-plyr-embed-id");
+    lt && /youtube|vimeo/.test(lt) && z && (this.player.src = `${lt}/${z}`);
+  }
+  static setup(t, e) {
+    return (
+      P(t) && (t = document.querySelectorAll(t)),
+      [...t].map((s) => new ve(s, e))
+    );
+  }
+  static supported(t, e) {
+    return !0;
+  }
+  get type() {
+    return this.player.provider?.type ?? "";
+  }
+  get isHTML5() {
+    return /audio|video|hls/.test(this.type);
+  }
+  get isEmbed() {
+    return /youtube|vimeo/.test(this.type);
+  }
+  get buffered() {
+    const { bufferedEnd: t, seekableEnd: e } = this.player.state;
+    return e > 0 ? t / e : 0;
+  }
+  get stopped() {
+    return this.paused && this.currentTime === 0;
+  }
+  get hasAudio() {
+    if (!this.isHTML5) return !0;
+    const t = this.player.provider.media;
+    return !!(
+      t.mozHasAudio ||
+      t.webkitAudioDecodedByteCount ||
+      t.audioTracks?.length ||
+      this.player.audioTracks.length
+    );
+  }
+  get speed() {
+    return this.player.playbackRate;
+  }
+  set speed(t) {
+    this.player.remoteControl.changePlaybackRate(t);
+  }
+  get currentTrack() {
+    return this.player.textTracks.selectedIndex;
+  }
+  set currentTrack(t) {
+    this.player.remoteControl.changeTextTrackMode(t, "showing");
+  }
+  get pip() {
+    return this.player.state.pictureInPicture;
+  }
+  set pip(t) {
+    t
+      ? this.player.enterPictureInPicture()
+      : this.player.exitPictureInPicture();
+  }
+  get quality() {
+    return this.player.state.quality?.height ?? null;
+  }
+  set quality(t) {
+    let e = this.player.qualities,
+      s = -1;
+    if (t !== null) {
+      let i = 1 / 0;
+      for (let a = 0; a < e.length; a++) {
+        const r = Math.abs(e[a].height - t);
+        r < i && ((s = a), (i = r));
+      }
+    }
+    this.player.remoteControl.changeQuality(s);
+  }
+  get source() {
+    return this.wn;
+  }
+  set source(t) {
+    const {
+      type: e = "video",
+      sources: s = "",
+      title: i = "",
+      poster: a = "",
+      thumbnails: r = "",
+      tracks: o = [],
+    } = t ?? {};
+    (this.player.src = s),
+      (this.player.viewType = e),
+      (this.player.title = i),
+      (this.player.poster = a),
+      (this.layout.thumbnails = r),
+      this.player.textTracks.clear();
+    for (const h of o) this.player.textTracks.add(h);
+    this.wn = t;
+  }
+  get ratio() {
+    return this.xn;
+  }
+  set ratio(t) {
+    t && (t = t.replace(/\s*:\s*/, " / ")),
+      st(this.player, "aspect-ratio", t ?? "unset"),
+      (this.xn = t);
+  }
+  get download() {
+    return this.layout.download;
+  }
+  set download(t) {
+    this.layout.download = t;
+  }
+  gc() {
+    Bt !== this && Bt?.pause(), (Bt = this);
+  }
+  Gf() {
+    (this.currentTime = 0), (this.paused = !0);
+  }
+  play() {
+    return this.player.play();
+  }
+  pause() {
+    return this.player.pause();
+  }
+  togglePlay(t = this.paused) {
+    return t ? this.player.play() : this.player.pause();
+  }
+  toggleCaptions(t = !this.player.textTracks.selected) {
+    const e = this.player.remoteControl;
+    t ? e.showCaptions() : e.disableCaptions();
+  }
+  toggleControls(t = !this.player.controls.showing) {
+    const e = this.player.controls;
+    t ? e.show() : e.hide();
+  }
+  restart() {
+    this.currentTime = 0;
+  }
+  stop() {
+    this.pause(), (this.player.currentTime = 0);
+  }
+  forward(t = this.config.seekTime ?? 10) {
+    this.currentTime += t;
+  }
+  rewind(t = this.config.seekTime ?? 10) {
+    this.currentTime -= t;
+  }
+  increaseVolume(t = 5) {
+    this.volume += t;
+  }
+  decreaseVolume(t = 5) {
+    this.volume -= t;
+  }
+  airplay() {
+    return this.player.requestAirPlay();
+  }
+  on(t, e) {
+    this.yd(t, e);
+  }
+  once(t, e) {
+    this.yd(t, e, { once: !0 });
+  }
+  off(t, e) {
+    this.yd(t, e, { remove: !0 });
+  }
+  yd(t, e, s = {}) {
+    let i = t,
+      a = null;
+    switch (t) {
+      case "captionsenabled":
+      case "captionsdisabled":
+        (i = "text-track-change"), (a = t === "captionsenabled");
+        break;
+      case "controlsshown":
+      case "controlshidden":
+        (i = "controls-change"), (a = t === "controlsshown");
+        break;
+      case "enterfullscreen":
+      case "exitfullscreen":
+        (i = "fullscreen-change"), (a = t === "enterfullscreen");
+        break;
+    }
+    const r = zi[i] ?? i,
+      o = (h) => {
+        if (!(va(a) && !!h.detail !== a)) {
+          if (r !== t) {
+            e(new B(t, { ...h, trigger: h }));
+            return;
+          }
+          e(h);
+        }
+      };
+    if (s.remove) {
+      let h = -1;
+      do
+        if (
+          ((h = this.vn.findIndex((c) => c.type === t && c.callback === e)),
+          h >= 0)
+        ) {
+          const { listener: c } = this.vn[h];
+          this.player.removeEventListener(r, c), this.vn.splice(h, 1);
+        }
+      while (h >= 0);
+    } else
+      this.vn.push({ type: t, callback: e, listener: o }),
+        this.player.addEventListener(r, o, { once: s.once });
+  }
+  supports(t) {
+    return !!t && xs(null, t);
+  }
+  destroy() {
+    for (const { type: t, listener: e } of this.vn)
+      this.player.removeEventListener(zi[t] ?? t, e);
+    (this.wn = null),
+      (this.vn.length = 0),
+      Bt === this && (Bt = null),
+      this.Ya.empty(),
+      this.player.destroy();
+  }
+}
+class Zi {
+  constructor(t) {
+    this.yn = t;
+  }
+  get f() {
+    return this.yn.player;
+  }
+  get enabled() {
+    return this.f.state.canFullscreen;
+  }
+  get active() {
+    return this.f.state.fullscreen;
+  }
+  enter() {
+    return this.f.requestFullscreen();
+  }
+  exit() {
+    return this.f.exitFullscreen();
+  }
+  toggle() {
+    return this.active ? this.exit() : this.enter();
+  }
+}
+window.Plyr = ve;
+export {
+  Ns as ARIAKeyShortcuts,
+  Ls as AudioTrackList,
+  Ra as LibASSTextRenderer,
+  Es as LocalMediaStorage,
+  js as MEDIA_KEY_SHORTCUTS,
+  Cs as MediaControls,
+  As as MediaRemoteControl,
+  ve as Plyr,
+  Zi as PlyrFullscreenAdapter,
+  Ms as TextRenderers,
+  Lt as TextTrack,
+  _s as TextTrackList,
+  $s as TimeRange,
+  Os as VideoQualityList,
+  _o as findActiveCue,
+  zt as getTimeRangesEnd,
+  vs as getTimeRangesStart,
+  ys as isCueActive,
+  W as isTrackCaptionKind,
+  Zt as isVideoQualitySrc,
+  Me as mediaContext,
+  Pe as mediaState,
+  qo as parseJSONCaptionsFile,
+  Te as softResetMediaState,
+  qe as sortVideoQualities,
+  Jt as watchActiveTextTrack,
+  Lo as watchCueTextChange,
+};

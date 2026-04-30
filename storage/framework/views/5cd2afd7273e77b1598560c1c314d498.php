@@ -1,0 +1,218 @@
+<?php $__env->startSection('style'); ?>
+  <style>
+      table.dataTable.nowrap th, table.dataTable.nowrap td {
+            white-space: inherit;
+        }
+  </style>
+<?php $__env->stopSection(); ?>
+<?php $__env->startSection('title','Dashboard'); ?>
+<?php $__env->startSection('content'); ?>
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="card bg-dark text-white border shadow text-center">
+                <div class="card-body">
+                    <h1>Voyage Marine Admission care</h1>
+                      </div>
+            </div>
+        </div>
+    </div>
+    <?php echo $__env->make('backend.admin.components.module.dashboard.dashboard_course_table', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
+    <?php echo $__env->make('backend.admin.components.module.dashboard.admin_tools', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
+    
+   
+
+
+
+
+ <a href="<?php echo e(route('admin.prospectus.index')); ?>" class="btn btn-primary">
+    Go to Prospectus Page
+</a>
+ <a href="<?php echo e(route('admin.publications.index')); ?>" class="btn btn-primary">
+    Go to Publications Page
+</a>
+
+
+
+
+
+
+   <?php if(Auth::user()->type == 'super_admin'): ?>
+        
+        <div class="row">
+        <div class="col-md-8 mb-3">
+            <div class="row">
+                <div class="col-md-12 mb-3">
+                    <div class="col-12">
+                        <div class="card border shadow">
+                            <div class="card-header bg-dark">
+                                <h4 class="header-title text-white">Total website visitors</h4>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="visitorCountChart" style="width: 100%;height: 200px;"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="card border shadow">
+                        <div class="card-header bg-dark">
+                            <h4 class="header-title text-white">Registered Student </h4>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="userChart" style="width: 100%;height: 200px;"></canvas>
+                        </div>
+                    </div>
+                </div>
+                
+
+
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="row mb-4">
+                <div class="col-12">
+                    <div class="card border shadow">
+                        <div class="card-header bg-dark">
+                            <h4 class="header-title text-white">Total website visitors</h4>
+                        </div>
+                        <div class="card-body">
+                            <h1><?php echo e($totalVisitor ?? '0'); ?></h1>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row mb-4">
+                <div class="col-12">
+                    <div class="card border shadow">
+                        <div class="card-header bg-dark">
+                            <h4 class="header-title text-white">Top Course</h4>
+                        </div>
+                        <div class="card-body">
+                            <?php $__currentLoopData = $topCourse; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $course): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <div class="mr-3" style="width: 100px;height: 50px;overflow:hidden">
+                                        <img style="width:100%;height: 100%" src="<?php echo e(asset($course->image) ?? defaultImage()); ?>" alt="">
+                                    </div> &nbsp;
+                                    <div class="ml-2 text-left"><?php echo e($course->title ?? ''); ?></div>
+                                </div>
+                            <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <?php endif; ?>
+</div>
+<?php $__env->stopSection(); ?>
+<?php $__env->startSection('script'); ?>
+
+   
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        var ctx = document.getElementById('userChart').getContext('2d');
+        var userChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: <?= json_encode($months) ?>,
+                datasets: [{
+                    label: 'Number of Users',
+                    data: <?= json_encode($userCounts) ?>,
+                    backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                    borderColor: 'rgba(75, 192, 192, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+
+
+
+        var visitorData = <?= json_encode($visitorData) ?>;
+        var dateLabels = [];
+        var visitorCounts = [];
+
+        visitorData.forEach(function(item) {
+            dateLabels.push(item.date);
+            visitorCounts.push(item.count);
+        });
+
+        var ctx = document.getElementById('visitorCountChart').getContext('2d');
+        var visitorCountChart = new Chart(ctx, {
+            type: 'line', // Line chart is suitable for displaying trends over time
+            data: {
+                labels: dateLabels,
+                datasets: [{
+                    label: 'Visitor Count',
+                    data: visitorCounts,
+                    borderColor: 'rgba(75, 192, 192, 1)',
+                    borderWidth: 1,
+                    fill: false
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    </script>
+<?php $__env->stopSection(); ?>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<?php echo $__env->make('backend.admin.layouts.app', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?><?php /**PATH C:\xampp\htdocs\marinevoyagebd\resources\views/backend/admin/pages/dashboard/dashboard.blade.php ENDPATH**/ ?>
